@@ -19,7 +19,7 @@
 - random: self를 제외한 무작위 24개 점을 고정 선택하고, 실제 거리로 정렬한 앞8개와 전체24개를 쓴다. nearest kNN 조건과 비교한다.
 - full(E): 중심 feature + 이웃 feature 차이 요약 + 거리 요약이다. 8/24는 각 점이 보는 이웃 수다. 8/24개의 물체나 part로 분리하는 방식이 아니다.
 - local의 정보 제거 ablation은 descriptor를 같은 166차원으로 두고 제거 block을 0으로 채워 총 파라미터 수를 유지했다. 다만 활성 입력/일부 weight의 gradient는 달라진다.
-- PartField도 이미 공간 문맥을 사용한다. “기존에는 주변 정보를 전혀 안 봤다”라고 설명하면 안 된다. 추가 local aggregation의 관측 효과를 검증한 것이다.
+- PartField는 이미 공간 문맥을 사용하며, 이 비교는 추가 local aggregation의 효과를 측정한다.
 
 ## 부록용 세부 ablation
 
@@ -48,12 +48,12 @@
 | E_scene_distance_max | unseen | 13.5323 | 88.7932 | 50.1215 | 0.0515 |
 | E_scene_absolute_neighbor | unseen | 13.4692 | 88.7873 | 50.1990 | 0.0515 |
 
-## 주장 가능한 범위
+## 결과 해석과 한계
 
 - E는 center-only/random보다 높은 평균 aIoU를 보였다. 가까운 이웃 feature 보강의 관측상 이점을 뒷받침한다.
 - 8+24는 k8 또는 k24만 쓴 경우보다 약간 높다. 두 크기가 반드시 필요하다고 단정할 크기의 차이는 아니다.
-- 거리 통계를 제거한 feature-only와 E는 사실상 같은 평균 성능이다. 따라서 거리 통계가 개선의 핵심이거나 꼭 필요하다는 주장은 하지 않는다. feature-only도 이웃 선택에는 공간 거리 kNN을 사용한다.
-- distance-only는 중심 feature가 남아 있다. “feature를 아예 사용하지 않았다”라고 쓰면 안 된다.
+- 거리 통계를 제거한 feature-only와 E는 사실상 같은 평균 성능이다. 이 결과는 거리 통계의 필수성이나 독립적인 개선 효과를 뒷받침하지 않는다. feature-only도 이웃 선택에는 공간 거리 kNN을 사용한다.
+- distance-only 조건은 중심 feature를 유지하고 이웃 특징 차이 요약만 제외한다.
 - 평균 상승은 개별 표본 전체의 개선이나 통계적 유의성을 뜻하지 않는다.
 
 수치: [local_ablation_main.csv](local_ablation_main.csv), [local_ablation_appendix.csv](local_ablation_appendix.csv). 각 조건 설명은 CSV의 description 열에 있다.

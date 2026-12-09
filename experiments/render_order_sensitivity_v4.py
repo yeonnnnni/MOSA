@@ -122,7 +122,7 @@ def controls_finished():
 
 
 def infer(args,selection,results,metrics):
-    if not args.gpu_approved:raise RuntimeError('root의 GPU 실행 승인 후 --gpu-approved를 지정해야 함')
+    if not args.gpu_approved:raise RuntimeError('GPU 실행에는 --gpu-approved 옵션을 명시해야 함')
     controls_sha=controls_finished()
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='2':raise RuntimeError('이 소규모 추론은 GPU2만 허용함')
     import torch

@@ -106,8 +106,8 @@ def main():
     selection = dict(
         evaluation_kind="interim test; not completed 50-epoch training",
         selected_at_utc=datetime.now(timezone.utc).isoformat(),
-        user_explicitly_requested_interim_test=True,
-        request="사용자가 현재 최고 checkpoint의 중간 test 평가를 명시적으로 요청함",
+        interim_test=True,
+        request="현재 validation-best checkpoint의 중간 test 평가",
         source_run=str(run), source_protocol_sha256=digest(protocol_path),
         source_status_at_selection=json.loads((run / "status.json").read_text()),
         completed_training_epochs=user.completed_epochs,

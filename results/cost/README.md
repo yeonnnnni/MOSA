@@ -26,7 +26,7 @@ End-to-end는 PartField + text + affordance decoder + sigmoid 전체다. E에는
 
 ## Feature와 이웃을 재사용할 때의 head 비용
 
-이 표는 PartField feature와 E의 kNN 이웃을 미리 계산해 GPU에 올려둔 상태다. PartField와 이웃 생성·디스크 읽기 비용이 빠지므로 전체 추론 비용으로 표기하면 안 된다. Cached head 측정 전 PartField 모듈을 제거하고 gc.collect()/empty_cache()를 실행했다. Text 인코딩은 포함한다.
+이 표는 PartField feature와 E의 kNN 이웃을 미리 계산해 GPU에 올려둔 상태다. 측정 범위는 PartField와 이웃 생성·디스크 읽기를 제외한 head 추론이다. Cached head 측정 전 PartField 모듈을 제거하고 gc.collect()/empty_cache()를 실행했다. Text 인코딩은 포함한다.
 
 | 설정 | 물체 수 | C cached head ms | E cached head ms | C peak GiB | E peak GiB | E head + online kNN ms |
 |---|---:|---:|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ End-to-end는 PartField + text + affordance decoder + sigmoid 전체다. E에는
 | Unseen | 2 | 4.62 | 5.38 | 1.366 | 1.371 | 16.98 |
 | Unseen | 3 | 4.66 | 5.71 | 1.375 | 1.385 | 22.94 |
 
-해석: local 자체의 cached head 증가는 약 0.57–1.06 ms다. 현재 구현에서는 CPU kNN을 매번 다시 만드는 비용이 더 크다. 따라서 반복 실험에서 feature와 이웃 캐시를 재사용하면 빠르지만, 이를 모델 전체의 속도 향상으로 해석하지 않는다.
+local의 cached head 추가 비용은 약 0.57–1.06 ms다. CPU kNN을 매번 다시 계산하는 비용은 이보다 크다. Feature와 이웃 캐시의 재사용은 반복 실행 비용을 줄이지만, 이는 전체 추론 속도와 별도의 측정 조건이다.
 
 ## PartField 특징 추출 비용
 
@@ -46,11 +46,11 @@ End-to-end는 PartField + text + affordance decoder + sigmoid 전체다. E에는
 | Unseen | 2 | 45.70 | 46.32 |
 | Unseen | 3 | 45.94 | 46.69 |
 
-같은 설정의 C/E는 PartField source checkpoint SHA256이 같으며 동일 모듈을 사용한다. 약 1 ms 내외의 추출시간 차이는 새로운 구조의 차이가 아니라 서로 다른 측정 시점의 실행 변동으로 보아야 한다. PartField stage의 메모리는 전체 모델이 GPU에 올라가 있는 상태의 peak이므로 PartField만의 가중치 메모리로 쓰면 안 된다.
+같은 설정의 C/E는 PartField source checkpoint SHA256이 같으며 동일 모듈을 사용한다. 약 1 ms 내외의 추출시간 차이는 동일 모듈을 서로 다른 시점에 측정한 실행 변동이다. PartField stage의 peak memory는 전체 모델과 해당 단계의 입력·중간 결과를 포함한다.
 
-## 학습시간: 기존 관측값만 참고
+## 추가 학습시간
 
-아래는 이전 12 epoch 추가 학습 로그의 전체 실행시간이다. PartField feature 추출은 제외되고 validation/checkpoint 기록이 포함된다. 서로 다른 시점과 동시 실행 부하가 있었으므로 동일 조건의 독립 속도 비교로 주장하지 않는다. 신규 학습은 실행하지 않았다.
+아래는 이전 12 epoch 추가 학습 로그의 전체 실행시간이다. PartField feature 추출은 제외되고 validation/checkpoint 기록이 포함된다. 이 값은 서로 다른 시점과 동시 실행 부하에서 관측한 기록으로, 동일 조건의 독립 속도 비교와는 다르다.
 
 | 설정 | C 12 epoch 관측 분 | E 12 epoch 관측 분 |
 |---|---:|---:|

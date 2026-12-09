@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-08T17:12:38.769797+00:00",
-  "purpose": "팀원용 정량 자료; 저장된 평가 집계만 복사",
+  "purpose": "정량 결과 출처 기록; 저장된 평가 집계만 복사",
   "files": [
     {
       "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/summary.json",
@@ -11,8 +11,10 @@
     {
       "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/report.md",
       "package_path": "source_reports/main_test/report.md",
-      "sha256": "3d8426466778ac296d52ed922248fab835493ddc9d5f5b0d093e203a5fe28dc5",
-      "bytes": 16554
+      "sha256": "fd2f2aa5931cdb83bf1889e84f2c176b50ad438358ce5895cf7b1c2925a5dbcf",
+      "bytes": 16342,
+      "original_sha256": "3d8426466778ac296d52ed922248fab835493ddc9d5f5b0d093e203a5fe28dc5",
+      "original_bytes": 16554
     },
     {
       "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/results.csv",
@@ -323,8 +325,10 @@
     {
       "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/report.md",
       "package_path": "source_reports/count_layout_v4/report.md",
-      "sha256": "855e164298fb873849dc1230a101ea81d4a7c94c89a199f14f6ff001bd70ea9b",
-      "bytes": 62975
+      "sha256": "8a374db84f7d0c4d6a90b701ed2f2603adc073a003bb6e0b1be9e4ca3b270c77",
+      "bytes": 62949,
+      "original_sha256": "855e164298fb873849dc1230a101ea81d4a7c94c89a199f14f6ff001bd70ea9b",
+      "original_bytes": 62975
     },
     {
       "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count2_seen_count/results.json",
@@ -377,8 +381,10 @@
     {
       "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/report.md",
       "package_path": "source_reports/matched_single_v6/report.md",
-      "sha256": "65cad631634f4d7b1b9c9208a6612b4ac61dc0be6ca539708efbce6b2909888e",
-      "bytes": 9561
+      "sha256": "489bbdb50954b521224873cc6fdb85fcf44240ae6e7af11d5b7f972e12a64553",
+      "bytes": 9502,
+      "original_sha256": "65cad631634f4d7b1b9c9208a6612b4ac61dc0be6ca539708efbce6b2909888e",
+      "original_bytes": 9561
     },
     {
       "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/report.json",
@@ -437,8 +443,10 @@
     {
       "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/report.md",
       "package_path": "source_reports/layout_mix_v5/report.md",
-      "sha256": "96a22212b0c0321ef1d0542f807065e16f1af5a596ccba27068da39bfabf92f4",
-      "bytes": 1010
+      "sha256": "065de5b3c196a244d2a0cd3e599441926fa83f67a623cd3465bdcbdeac60935a",
+      "bytes": 974,
+      "original_sha256": "96a22212b0c0321ef1d0542f807065e16f1af5a596ccba27068da39bfabf92f4",
+      "original_bytes": 1010
     },
     {
       "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/fairness_audit.json",

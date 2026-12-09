@@ -20,14 +20,14 @@ def main():
     manifest = read(AUDIT / "manifest.json", {"jobs": {}})
     entries.extend((job["variant"], job["setting"], Path(job["out"])) for job in manifest["jobs"].values())
     lines = ["# Espresso 재현 설정 감사 및 검증", "", f"갱신: {datetime.now().astimezone().isoformat()}", "",
-        "사용자 승인으로 19시 제한을 해제하고 PartField 미세조정의 seen/unseen 실험을 각각 50 epoch까지 진행한다. "
+        "PartField 미세조정의 seen/unseen 실험을 각각 총 50 epoch까지 진행한다. "
         "현재 GPU 배정과 진행 상태는 아래 표 및 manifest, resume_config, provenance에 기록한다. "
         "Espresso 저자 코드가 공개되지 않은 상태이므로 수치가 근접해도 동일 구현을 증명하지는 못한다.", "",
         "## 평가 원칙", "",
         "- 기존 Espresso: LASO-only seen/unseen 각 50 epoch 완료. test aIoU 18.59/16.91%.",
         "- 비교 실행은 동일 seed 42, 공식 encoder 초기화, 전체 LASO 학습셋, batch 64, 50 epoch를 유지한다.",
         "- 정상 실행은 50 epoch를 목표로 하며 validation aIoU로 checkpoint와 설정을 비교한다. 오류나 중단이 생기면 사유를 별도로 기록한다.",
-        "- test는 설정 선택에 사용하지 않는다. 사용자가 요청한 중간 test와 50 epoch 완료 후 평가를 구분하며, 중간 test 결과로 이후 설정이나 checkpoint 선정 기준을 바꾸지 않는다.",
+        "- test는 설정 선택에 사용하지 않는다. 중간 test와 50 epoch 완료 후 평가를 구분하며, 중간 test 결과로 이후 설정이나 checkpoint 선정 기준을 바꾸지 않는다.",
         "- 비교 실험은 공식 encoder 초기화에서 시작한다. vision_finetune seen의 병렬 전환은 같은 실행의 epoch 8 checkpoint에서 재개하고 unseen은 공식 encoder에서 새로 시작한다.",
         "- vision_finetune은 PartField 가중치를 학습하고 매번 online 추출한다. Vision 통계 모드는 eval, microbatch32를 두 번 누적해 global batch64를 유지한다. 학습 vision만 2GPU에 분산하며 validation/test는 single GPU microbatch32이다.",
         "- 새 비교 실행의 source/와 manifest.json에 실행 당시 코드, 설정, 변경 이유를 보존한다. 최초 baseline에는 소스 복사본이 없어 별도 기록 한계가 있다.", "",

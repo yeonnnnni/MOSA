@@ -4,11 +4,11 @@
 
 **S_n**: n개 장면에서 대상 물체가 갖는 크기와 위치를 그대로 유지한 2,048점 단독 입력으로 추가 학습한다. PartField 특징도 이 단독 입력에서 다시 추출하며, 학습 중 PartField/decoder 위치 인코딩의 재정규화를 우회한다.
 
-**M_n**: 기존 n개 물체 장면으로 추가 학습한 E 구조 모델이다. 이미 선택한 checkpoint를 바꾸지 않는다. 두 모델 모두 E full, 동일 LASO-only source baseline, 같은 annotation·질문·12epoch·macro64·원래 장면 n 기준 microbatch 분할을 사용한다.
+**M_n**: 기존 n개 물체 장면으로 추가 학습한 E 구조 모델이다. 평가에는 이미 선택된 checkpoint를 사용했다. 두 모델 모두 E full, 동일 LASO-only source baseline, 같은 annotation·질문·12epoch·macro64·원래 장면 n 기준 microbatch 분할을 사용한다.
 
 **선택·평가:** 둘 다 같은 전체 장면 n-Val 873개로 checkpoint를 선택한다. Test에서는 둘 다 표준 whole-scene 입력을 사용하며, 같은 8,490표본의 같은 point set·질문·GT에서 채점한다. 다른 물체 점들의 GT는 모두 0이다.
 
-**해석 범위:** 크기·위치를 맞춘 단독 학습 대조군이지만, 다중 입력 문맥과 distractor 음성점에 대한 loss 구성이 함께 달라진다. 순수한 문맥의 인과 효과로 단정할 수 없다. 이전의 `count_scale_controls_v4`는 고정 모델의 추론 입력을 바꾼 실험이고, 이번 S_n은 새로 학습한 모델이다.
+**해석 범위:** 크기·위치를 맞춘 단독 학습 대조군이지만, 다중 입력 문맥과 distractor 음성점에 대한 loss 구성이 함께 달라진다. 순수한 문맥의 인과 효과로 단정할 수 없다. `count_scale_controls_v4`는 고정 모델의 추론 입력을 바꾼 실험이고, S_n은 별도로 학습한 모델이다.
 
 ## 주 비교: 학습한 물체 수와 같은 Test 조건
 
@@ -29,7 +29,7 @@
 
 ## Test 물체 수 2~6으로 전이
 
-각 칸은 **S aIoU / M aIoU (Δ)**다. 같은 학습 모델을 Test count별로 나누어 평가한 값이며, Test 점수로 모델을 다시 고르지 않는다.
+각 칸은 **S aIoU / M aIoU (Δ)**다. 같은 학습 모델을 Test count별로 나누어 평가한 값이며, 모델은 Test 이전에 고정했다.
 
 ### seen
 
@@ -98,9 +98,9 @@
 - 완료한 비교쌍은 결과·metric·checkpoint·source·manifest SHA와 sample ID/annotation/geometry/count/gap/대상 슬롯/물체 순서의 정렬을 확인한다. 같은 SHA의 manifest를 사용하므로 두 모델의 Test point set과 정답 정의가 같다.
 - 완료한 비교쌍의 학습 예산·annotation 노출·optimizer update·train/Val manifest 및 같은 n-Val 873개 선택 여부를 S/M protocol에서 대조한다. S best를 CPU mmap으로 읽어 표준 scene Val frame과 단독 train frame 기록도 검사한다. 표준 v1 loader CPU strict reload mock에서는 학습용 정규화 우회가 scene 추론에 남지 않았다.
 - 원본 annotation을 여러 count/gap에 반복하므로 모든 장면이 통계적으로 독립인 것은 아니다. JSON에 각 그룹의 고유 annotation 수와 ±0.1%p 구간·분위수·진단 지표를 함께 남겼다. ±0.1%p는 편의 기준이다.
-- 좌표를 맞추어도 입력점 수, PartField 문맥, local RMS 정규화의 기준, attention 구성, distractor 음성점 loss와 dropout RNG 소비가 달라질 수 있다. 이를 완전히 동일하게 통제한 순수 문맥 실험이라고 주장하지 않는다.
+- 좌표를 맞추어도 입력점 수, PartField 문맥, local RMS 정규화의 기준, attention 구성, distractor 음성점 loss와 dropout RNG 소비가 달라질 수 있다. 따라서 이 비교에서는 문맥 외의 요인도 함께 달라진다.
 - 대상 crop 지표는 전체 장면 예측 후 대상 점만 채점한 진단이며, GT를 입력에 넣어 분리 추론한 결과가 아니다.
-- 기존 E main, M_n 및 Val로 고정한 checkpoint는 변경하지 않았다. Test 비교를 통한 새 모델 선택이나 seed 반복은 하지 않는다.
+- 기존 E main, M_n 및 Val로 고정한 checkpoint는 변경하지 않았다. 이 비교는 고정된 checkpoint의 단일 seed 평가다.
 
 
 결과 출처:

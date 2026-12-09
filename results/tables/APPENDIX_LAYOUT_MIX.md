@@ -1,8 +1,8 @@
 # 부록: 일렬 배치 학습과 일렬·꺾인 배치 혼합 학습
 
-메인 E를 Ours로 유지하며, 이 표는 추가 분석이다. line-only3물체 학습 모델과 line/bent 혼합3물체 학습 모델을 같은 source·12epoch·annotation 노출 예산 및 **공통 line-only Val873개**로 비교했다. Test 성능으로 선택 조건을 바꾸지 않았다.
+메인 E가 Ours이며, 이 표는 E 구조의 배치 분포 ablation이다. line-only3물체 학습 모델과 line/bent 혼합3물체 학습 모델을 같은 source·12epoch·annotation 노출 예산 및 **공통 line-only Val873개**로 비교했다. Test 성능으로 선택 조건을 바꾸지 않았다.
 
-`count`는 별도8,490표본 Test(2~6물체·기본 일렬 배치)다. `layout`은 별도3,456표본 Test(3물체·배치2종·순열6종·간격2종;144annotation)이며 메인14,496개 Test와 다르다. suite가 다른 행을 같은 평가셋으로 평균내거나 메인 결과와 직접 뺄셈하지 않는다.
+`count`는 별도8,490표본 Test(2~6물체·기본 일렬 배치)다. `layout`은 별도3,456표본 Test(3물체·배치2종·순열6종·간격2종;144annotation)이며 메인14,496개 Test와 다르다. 각 suite는 서로 다른 평가집합이므로 평균과 메인 결과 대비 차이는 suite별로 구분된다.
 
 | 설정 | 학습 배치 | Test suite | 분류 | aIoU | AUC | SIM | MAE | n |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -43,6 +43,6 @@
 | unseen | line_bent_mix_train3 | layout | bent | 9.4530 | 86.4875 | 36.4894 | 0.0415 | 1728 |
 | unseen | line_bent_mix_train3 | layout | line | 9.6305 | 87.7013 | 37.2899 | 0.0406 | 1728 |
 
-Seen과 Unseen의 배치 Test 모두 혼합 학습은 bent를 개선하지만 line 성능이 소폭 낮아졌다. 기본 count Test에서의 개선 방향은 count별로 다르다. 어느 배치에서도 항상 높다고 주장하지 않는다.
+Seen과 Unseen의 배치 Test 모두 혼합 학습은 bent를 개선하지만 line 성능이 소폭 낮아졌다. 기본 count Test에서의 개선 방향은 count별로 다르다. 혼합 학습의 개선은 모든 배치에 일관되게 나타나지는 않는다.
 
 정확한 수치: [appendix_layout_mix.csv](appendix_layout_mix.csv). [원본 실행 보고](source_reports/layout_mix_v5/report.md), [통제 감사](source_reports/layout_mix_v5/fairness_audit.json).

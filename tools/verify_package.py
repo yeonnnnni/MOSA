@@ -1,4 +1,4 @@
-"""제출 package의 파일 SHA256과 데이터/가중치 제외 규칙을 확인한다. 표준 라이브러리만 사용한다."""
+"""코드 package의 파일 SHA256과 데이터/가중치 제외 규칙을 확인한다. 표준 라이브러리만 사용한다."""
 import argparse
 import hashlib
 import json

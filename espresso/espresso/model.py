@@ -89,7 +89,7 @@ class RecapCLIPText(nn.Module):
     def __init__(self, name=HUB):
         super().__init__()
         import open_clip
-        # 제출본: 고정 revision 자산의 로컬 경로만 재설정한다.
+        # 고정 revision 자산의 로컬 경로를 설정한다.
         from pathlib import Path
         import json
         manifest = Path(__file__).resolve().parents[2] / "runs/asset_manifest.json"

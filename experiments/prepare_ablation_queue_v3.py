@@ -104,7 +104,7 @@ def make_plan(out):
                             seed=42, seed_repeats=False,
                             new_training_jobs=sum(j['kind']=='training' for j in jobs),
                             diagnostic_jobs=sum(j['kind']=='diagnostic' for j in jobs),
-                            note='핵심 실험 우선; 기존 GPU 작업 종료 후 큐가 자동 배정. 실제 실행시간에 따라 15시 이후에도 남은 비교를 진행.'))
+                            note='핵심 실험 우선; 기존 GPU 작업 종료 후 대기열을 자동 배정하고 남은 비교를 순차 실행.'))
 
 
 if __name__ == '__main__':

@@ -173,7 +173,7 @@ class TriPlanePC2Encoder(torch.nn.Module):
             self.pc_encoder = PVCNNEncoder(point_encoder_out_dim, 
             device=self.device, in_channels=in_channels, use_2d_feat=use_2d_feat)  # Encode it to a volume vector.
         elif cfg.point_encoder_type == 'pointnet':
-            # TODO the pointnet was buggy, investigate
+            # Upstream reports issues with this optional PointNet branch.
             self.pc_encoder = ConvPointnet(c_dim=point_encoder_out_dim, 
                                            dim=in_channels, hidden_dim=32, 
                                            plane_resolution=self.z_triplane_resolution, 
@@ -236,7 +236,6 @@ class TriPlanePC2Encoder(torch.nn.Module):
             raise NotImplementedError()
 
         if self.unet_encoder is not None:
-            # TODO eval adding a skip connection
             # Unet expects B, 3, C, H, W
             pc_feat_tri_plane_stack_pre = torch.stack([pc_feat_1, pc_feat_2, pc_feat_3], dim=1)
             # dpc_feat_tri_plane_stack = self.unet_encoder(pc_feat_tri_plane_stack_pre)

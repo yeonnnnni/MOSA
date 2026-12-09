@@ -112,7 +112,7 @@ def main():
                     if relative in ("test_metrics.json", "test_predictions.npz"):
                         source.unlink()
             (archive / "resume_note.json").write_text(json.dumps({
-                "reason": "사용자 요청: 조기 종료 해제 후 총 50 epoch 완주",
+                "reason": "조기 종료 해제 후 총 50 epoch 학습 재개",
                 "resume_checkpoint": "ckpt/last.pt", "patience": 0,
                 "prior_test_role": "재개 전 중간 평가이며 학습 설정이나 checkpoint 선택에 사용하지 않음",
                 "previous_session": previous,

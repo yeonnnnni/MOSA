@@ -1,8 +1,8 @@
-# 제출 코드 검증
+# 코드 검증
 
 2026-12-09에 아래 항목을 확인했다.
 
-- Python source 239개 AST 검사 통과.
+- Python source 240개 AST 검사 통과.
 - local 초기 동등성·gradient·이웃/descriptor, Test 표본 순서·집계·checkpoint 선택 검사 등 unittest 12개 통과.
 - A trainer의 gradient accumulation CPU 검사: loss 오차 최대 2.22e-16, gradient 오차 최대 4.34e-19. CUDA 초기화 없음.
 - 주요 경로 모듈 13개 import, checkpoint 이동·SHA 일치 검색·잘못된 SHA 거부·허용 출력 경계 검사 통과.

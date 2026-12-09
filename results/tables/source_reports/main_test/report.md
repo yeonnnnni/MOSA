@@ -120,8 +120,7 @@ aIoU/AUC/SIM은 %, MAE는 원래 값이다. Seen/Unseen은 각각의 원본 base
 
 ## 실행 상태
 
-ETA는 충분한 완료 표본이 있을 때만 현재 속도로 추정하며, GPU 공유·I/O·마지막 집계 시간에 따라 달라진다.
-전체 큐 종료시각은 이 추정으로 보장하지 않는다.
+다음 표는 평가 작업의 완료 상태와 실행시간 기록이다.
 
 | 작업 | GPU | 상태 | 완료 표본 | 경과 | 예상 종료(KST) |
 | --- | --- | --- | --- | --- | --- |
@@ -178,7 +177,7 @@ ETA는 충분한 완료 표본이 있을 때만 현재 속도로 추정하며, G
 
 ## 별도 참고: 기존 full Val
 
-아래는 학습 run에 저장된 full Val 7,290개 수치이며 위 Test 표와 다른 평가셋이다. checkpoint는 Quick Val로 선택되었고, 아래 값을 Test로 대체하거나 혼합하지 않는다.
+아래는 학습 run에 저장된 full Val 7,290개 수치이며 위 Test 표와 다른 평가셋이다. checkpoint는 Quick Val로 선택되었으며, 아래 값은 Test와 별도의 validation 결과다.
 
 | 조건 | 구분 | full Val aIoU | n |
 | --- | --- | ---: | ---: |
@@ -231,8 +230,8 @@ ETA는 충분한 완료 표본이 있을 때만 현재 속도로 추정하며, G
 
 ## 해석과 기록
 
-- A도 같은 feature cache 평가 경로로 다시 평가. 과거 online A 수치를 이 Test 표에 혼합하지 않음.
-- 이번 Test 평가를 보고 checkpoint를 재선택하지 않는다. 성능이 낮은 조건도 같은 표에 보존한다.
+- A도 같은 feature cache 평가 경로로 평가했다. 이 Test 표는 과거 online A 평가와 별도다.
+- checkpoint는 Test 전에 고정했으며, 표에는 평가한 모든 조건의 결과가 포함된다.
 - 완료한 원자료는 각 result_dir의 results.json이며, 표본별 지표는 evaluator가 별도 저장한다.
 - 이 집계기는 CPU에서 로그만 읽고 모델·학습·checkpoint·queue를 변경하지 않는다.
 - CSV와 summary.json은 같은 시점의 결과를 저장하며, 개별 표본 예측은 이 집계 파일에 포함하지 않는다.

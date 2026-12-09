@@ -378,7 +378,7 @@ def run(args):
     from experiments.cache_scene_v3_training import SceneFeatureCache
 
     if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("0", "1", "2"):
-        raise RuntimeError("사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지")
+        raise RuntimeError("실행 설정: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지")
     validate_output_path(args.out)
     if args.out.exists() and any(args.out.iterdir()) and not args.resume:
         raise FileExistsError("기존 출력을 보존함. 이어서 실행하려면 --resume 지정")

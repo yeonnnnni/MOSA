@@ -89,4 +89,4 @@ The single-object baseline jointly trains PartField, the text encoder, and the g
 | `results/` | Completed evaluation metrics, selected-case predictions, and cost measurements |
 | `assets/paper_figures/` | Original assets for Figures 1–5 of the final paper |
 
-Source provenance, implementation differences, and verification scope are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [PATCHES.md](PATCHES.md), and [VERIFICATION.md](VERIFICATION.md). The submission archive excludes datasets, checkpoints, feature caches, virtual environments, and credentials. File hashes are recorded in `FILE_MANIFEST.sha256`; the Git commit associated with a distributed archive is recorded in `SOURCE_COMMIT.txt`.
+Source provenance, implementation differences, and verification scope are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [PATCHES.md](PATCHES.md), and [VERIFICATION.md](VERIFICATION.md). The code archive excludes datasets, checkpoints, feature caches, virtual environments, and credentials. File hashes are recorded in `FILE_MANIFEST.sha256`; the Git commit associated with a distributed archive is recorded in `SOURCE_COMMIT.txt`.

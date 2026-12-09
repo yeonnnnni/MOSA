@@ -196,16 +196,14 @@ def markdown(payload):
         '새 구성에는 별도 예측·평가가 필요하며 GT 경계를 쓰는 단독 입력은 원인 진단임을 밝힌다.',
         '- 현재 object trainer는 추가 feature 5종과 단일 물체 학습을 그대로 지원하지 않는다. '
         '단일 물체에서는 object target mask를 2,048개의 1로 바꾸어야 하며, 이 정답은 대상 선택을 구분할 negative 물체가 없다는 한계가 있다. '
-        '후속용 새 trainer를 사용하고 실행 중인 기존 trainer를 수정하지 않는다.', '',
-        '## 예상 비용과 실행 우선순위', '',
-        '현재 새 구성 완료 실행의 평균은 Seen 약23.66분, Unseen 약20.26분이었다. '
-        '40개 후속 학습은 GPU0/1/2에서 약4.5~6시간, 전체 Test와 크기 진단에 추가20~40분을 잡는 것이 합리적이다. '
-        '학습별 점 수·conditioning·CPU/디스크 경합에 따라 달라지며 GPU3는 사용하지 않는다.', '',
-        '현재 queue가 18시20분 전후에 끝난다는 추정이 유지되면 후속 결과는 12월8일 23시~12월9일 01시 전후가 예상된다. '
-        '12월9일 23시59분 마감 전 문서·발표 작업 시간을 확보할 수 있지만, 예약 자체가 완료를 보장하지는 않는다.', '',
-        '우선순위는 선택 구성과 matched no-local/aux 비교, k8/k24·feature/distance·center/random, '
-        '2→3 및 3→2 일반화와 크기 진단, 나머지 feature 통계·간격·단일 학습 순서가 적절하다. '
-        '기존 8개 E subset 대조군은 이번 감사 결과에 따라 재학습 없이 활용한다.', '',
+        '후속 실험은 별도 trainer를 사용한다.', '',
+        '## 초기 비용 추정과 비교 범위', '',
+        '초기 완료 실행의 평균은 Seen 약23.66분, Unseen 약20.26분이었다. '
+        '40개 조건의 학습 비용 추정은 GPU 3개에서 약4.5~6시간, 전체 Test와 크기 진단은 추가20~40분이었다. '
+        '이는 실측 완료시간이 아닌 추정치이며 점 수·conditioning·CPU/디스크 경합에 따라 달라진다.', '',
+        '비교 범위는 선택 구성과 matched no-local/aux, k8/k24·feature/distance·center/random, '
+        '2→3 및 3→2 일반화와 크기 진단, feature 통계·간격·단일 학습을 포함한다. '
+        '기존 8개 E subset 대조군에는 저장된 평가 결과를 사용한다.', '',
         '재실행 명령:', '', '```bash',
         "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 /home/user/anaconda3/envs/LASO/bin/python \\",
         '  /home/user/Desktop/JY_workspace/affordance/experiments/audit_object_followup_baselines_v3.py \\',

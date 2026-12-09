@@ -1,8 +1,8 @@
 {
-  "scope": "제출본 전용 경로 이식. 원본 live 코드에는 수정하지 않음. tensor 연산·loss·학습 설정 변경 없음.",
+  "scope": "경로 이식 변경. tensor 연산·loss·학습 설정은 유지함.",
   "environment": {
-    "AFFORDANCE_OUTPUT_ROOT": "기본 제출본/outputs; 출력 경로 포함 검사 유지",
-    "AFFORDANCE_CHECKPOINT_DIR": "기본 제출본/weights; 원래 basename 또는 inventory의 SHA256별 filename",
+    "AFFORDANCE_OUTPUT_ROOT": "기본 프로젝트/outputs; 출력 경로 포함 검사 유지",
+    "AFFORDANCE_CHECKPOINT_DIR": "기본 프로젝트/weights; 원래 basename 또는 inventory의 SHA256별 filename",
     "AFFORDANCE_CHECKPOINT_MANIFEST": "기본 provenance/checkpoints.json",
     "AFFORDANCE_SOURCE_ROOT": "manifest의 원본 LASO 경로 override; source_sha256 검사 유지"
   },
@@ -258,7 +258,7 @@
         "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
         "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
         "@@ -380,4 +381,3 @@\n",
-        "         raise RuntimeError(\"사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
+        "         raise RuntimeError(\"실행 설정: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
         "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
         "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
         "+    validate_output_path(args.out)",
@@ -278,7 +278,7 @@
         "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
         "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
         "@@ -420,4 +421,3 @@\n",
-        "         raise RuntimeError(\"사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
+        "         raise RuntimeError(\"실행 설정: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
         "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
         "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
         "+    validate_output_path(args.out)",
@@ -298,7 +298,7 @@
         "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
         "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
         "@@ -466,4 +467,3 @@\n",
-        "         raise RuntimeError(\"사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
+        "         raise RuntimeError(\"실행 설정: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
         "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
         "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
         "+    validate_output_path(args.out)",

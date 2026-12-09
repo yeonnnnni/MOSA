@@ -5,7 +5,7 @@
 - S_n: 장면 속 대상 물체의 크기·위치를 그대로 둔 2,048점 단독 입력으로 추가 학습한다. PartField도 단독 입력에서 다시 추출했다. 전체 장면에서 얻은 feature를 단순 crop한 대조군이 아니다.
 - M_n: 위 count 실험의 n개 장면 학습 모델을 그대로 사용했다.
 - 같은 source A/E구조/annotation·질문·12epoch·optimizer update 예산을 사용했다.
-- 둘 다 같은 전체 장면 n-Val873개로 checkpoint를 선택했다. 따라서 S_n도 checkpoint 선택 때 다중 장면 Val에 노출됐다. 개발 전체에서 다중 장면을 전혀 보지 않았다는 주장에는 사용할 수 없다.
+- 둘 다 같은 전체 장면 n-Val873개로 checkpoint를 선택했다. 따라서 S_n도 checkpoint 선택 때 다중 장면 Val에 노출됐다. 따라서 개발 과정 전체에서 다중 장면을 배제한 조건은 아니다.
 - Test는 양쪽 모두 같은 전체 장면이며, count2~6·3간격의8,490표본을 쓴다.
 
 ## 학습의 기준 장면 수와 Test 장면 수가 같은 경우
@@ -44,8 +44,8 @@
 
 ## 해석과 한계
 
-크기·위치를 맞춘 단독 학습보다 다중 장면 학습이 해당 Test count에서 더 높은 성능을 보였다. 하지만 문맥 외에도 전체 입력점수, distractor GT0에 대한 loss, PartField/local 문맥, attention 구성이 함께 달라진다. 순수한 다른 물체 문맥 하나의 인과 효과로 해석하지 않는다.
+크기·위치를 맞춘 단독 학습보다 다중 장면 학습이 해당 Test count에서 더 높은 성능을 보였다. 하지만 문맥 외에도 전체 입력점수, distractor GT0에 대한 loss, PartField/local 문맥, attention 구성이 함께 달라진다. 따라서 이 비교는 다른 물체 문맥만의 인과 효과를 분리하지 않는다.
 
-고정된 6물체 Test에서 학습 count를2→5로 늘리면 M−S 차이는 커진다. 반면 고정된2개 학습 모델을 Test2→6으로 바꾸면 M−S 차이가 줄 수 있다. 두 질문은 서로 다르며 작은 차이를 saturation의 증거로 섞지 않는다.
+고정된 6물체 Test에서 학습 count를2→5로 늘리면 M−S 차이는 커진다. 반면 고정된2개 학습 모델을 Test2→6으로 바꾸면 M−S 차이가 줄 수 있다. 두 비교는 서로 다른 요인을 바꾸므로 작은 성능 차이만으로 saturation을 입증하지 못한다.
 
 CSV는 절대값S/M과 차이(delta)를 별도 열로 보존했다. [전체 매트릭스](appendix_matched_single_matrix_long.csv), [원본 report](source_reports/matched_single_v6/report.md).

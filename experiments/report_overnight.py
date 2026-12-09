@@ -230,7 +230,7 @@ def render_report(run, output):
     excluded = protocol.get("test_excluded_previous_scene_source_ids", [])
     count_rows.append(["이전 장면 평가에서 사용하여 제외한 source ID", f"{len(set(excluded)):,}", "protocol에 기록된 고유 ID 수"])
     lines += [table(["항목", "수", "근거"], count_rows),
-              "합성 장면은 category를 명시한 LASO query와 알려진 mask를 사용하는 제한된 과제다. 제안서의 일반 행동 문장·Affogato benchmark를 그대로 재현한 결과가 아니다.",
+              "합성 장면은 category를 명시한 LASO query와 알려진 mask를 사용하는 제한된 설정이다. 일반 행동 문장을 사용하는 Affogato benchmark와 평가 조건이 다르다.",
               "**공식 LASO test는 이전 실험에서도 평가에 사용했다.** 이전 장면 source를 제외해 만든 새 합성 test와 공식 LASO test의 재사용 여부를 구분한다. 새 장면도 baseline의 사전학습에 노출되지 않았다는 보장은 없다.",
               "## 실제 학습 노출과 후보 상태"]
     progress = []

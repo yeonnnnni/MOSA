@@ -51,13 +51,13 @@ def report():
             frames[key] = pd.read_csv(p / 'cases.csv')
     lines = [
         '# LASO 합성 다중 물체 baseline 평가와 실패 분석', '',
-        '평가일: 2026-12-08. 합의한 새 규칙을 적용한 첫 전체 평가임. '
+        '평가일: 2026-12-08. v3 장면 구성 규칙을 적용한 전체 평가임. '
         '추가 학습이나 local_aug를 적용하지 않고, 기존 LASO 단일 물체 학습을 마친 Espresso 재구현 baseline을 그대로 사용했음.', '',
         '**모델 입력은 장면 전체 점군과 LASO 원문 Question0뿐임.** '
         'GT 물체 경계·object ID는 정답 구성과 분석에만 사용했으며, 물체를 먼저 분리해 추론하지 않았음.', '',
         '## 1. 데이터와 checkpoint', '',
         '장면은 x축 방향으로 물체를 차례로 배치했음. 인접 표면점의 간격을 정확히 맞추기 위해 y/z 평행이동도 사용함. '
-        '물체 중심이 한 직선에 놓이거나 바닥 높이가 같다는 조건은 아님. 사용자가 검토한 그림과 같은 배치 방식임.', '',
+        '물체 중심이 한 직선에 놓이거나 바닥 높이가 같다는 조건은 아님. v3 장면 구성 규칙에 따른 배치 방식임.', '',
         '- 물체 2개 또는 3개, 각 물체 원본 2,048점 유지: 전체 4,096/6,144점.',
         '- 개별 회전·추가 크기 증강 없음. 배포 LASO 좌표에 평행이동만 적용하고 장면 전체를 공통 배율로 정규화함.',
         '- 전체 bbox 중심을 원점으로, 가장 긴 변을 1.8로 맞춤. 현실의 물체 크기 관계는 복원하지 않음.',
@@ -75,7 +75,7 @@ def report():
             [s.title(), results[(s,'test')]['selected_epoch'], f'`{BASE}/checkpoints/laso_finetuned_baseline/{s}/best.pt`']
             for s in ('seen','unseen')]), '',
         '이 checkpoint는 현재 다른 GPU에서 진행 중인 Affogato 초기화 실험과 별개임. '
-        '이번에는 PartField·text·decoder 모두 eval 상태로 고정함. 이후 메서드 실험에서도 PartField는 이 미세조정된 가중치를 고정한다는 사용자 결정을 유지함.', '',
+        '이번에는 PartField·text·decoder 모두 eval 상태로 고정함. 이후 메서드 실험에서도 PartField의 미세조정된 가중치를 고정함.', '',
         '## 2. 전체 성능', '',
         'aIoU·AUC·SIM은 %이며 클수록 좋음. MAE는 0~1이며 작을수록 좋음. '
         'aIoU는 기존 LASO 구현의 20개 threshold 평균 IoU임. **주 지표는 장면 전체 aIoU**임.', '',

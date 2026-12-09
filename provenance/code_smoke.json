@@ -93,6 +93,6 @@
       "test"
     ]
   },
-  "source": "제출본에 대한 CPU 정적·명령 검사",
+  "source": "CPU 정적 검사 및 실행 명령 검증",
   "gpu_used": false
 }

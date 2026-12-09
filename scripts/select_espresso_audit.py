@@ -197,7 +197,7 @@ def collect(root, timestamp):
             completed_at = datetime.fromtimestamp(evidence[str(status_file.resolve())][2] / 1e9, TZ)
             record.update(variant=variant, completion_time_proxy=completed_at.isoformat())
             if completed_at > CUTOFF:
-                excluded.append(dict(**descriptor, reason="status 수정 시각 기준 19시 이후 완료",
+                excluded.append(dict(**descriptor, reason="status 수정 시각 기준 평가 cutoff 이후 완료",
                                      completion_time_proxy=completed_at.isoformat()))
                 states[variant][setting] = "after_cutoff"
                 continue
@@ -245,7 +245,7 @@ def collect(root, timestamp):
     reference = min(references, key=lambda run: (-run["best_val_aIoU"], run["variant"] != "baseline", run["name"]))
     blocked = bool(unfinished) and timestamp < CUTOFF
     payload.update(status="preview", write_allowed=not blocked,
-                   write_block_reason="19시 이전이며 미완료 frozen 실행이 남아 있음" if blocked else None,
+                   write_block_reason="평가 cutoff 이전이며 미완료 frozen 실행이 남아 있음" if blocked else None,
                    selected_variant=winner["variant"], selected_mean_val_aIoU=winner["mean_val_aIoU"],
                    selected_runs=[run["name"] for run in selected],
                    selected_run_paths=[run["path"] for run in selected],
@@ -280,7 +280,7 @@ def verify_checkpoints(payload):
 def write_selection(path, payload, evidence, timestamp):
     require(payload.get("status") != "error", "validation 기록 오류로 선택 파일을 쓸 수 없음")
     require(not payload["unfinished_frozen_runs"] or timestamp >= CUTOFF,
-            "19시 전에 미완료 frozen 실행이 남아 있어 선택 확정 금지")
+            "평가 cutoff 전에 미완료 frozen 실행이 남아 있어 선택 확정 금지")
     path = Path(path).absolute()
     require(not path.exists() and not path.is_symlink(), f"기존 파일을 덮어쓰지 않음: {path}")
     verified = verify_checkpoints(payload)
@@ -354,7 +354,7 @@ def self_test():
         except AuditError:
             pass
         else:
-            raise AssertionError("19시 이전 확정 거부 실패")
+            raise AssertionError("평가 cutoff 이전 확정 거부 실패")
         assert not (root / "refused.json").exists()
         result, evidence = collect(root, after)
         output = root / "selection.json"
@@ -400,7 +400,7 @@ def self_test():
         os.utime(reference / "status.json", (after.timestamp(), after.timestamp()))
         cutoff_result, _ = collect(root, after)
         assert cutoff_result["frozen_reference_seen"]["run"] == str(better)
-        assert any(row.get("name") == reference.name and "19시 이후" in row["reason"] for row in cutoff_result["excluded"])
+        assert any(row.get("name") == reference.name and "평가 cutoff 이후" in row["reason"] for row in cutoff_result["excluded"])
         winner, _ = choose_pair([dict(variant="baseline", mean_val_aIoU=19),
                                  dict(variant="candidate", mean_val_aIoU=19 + 2e-6)])
         assert winner["variant"] == "candidate"

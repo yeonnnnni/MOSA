@@ -1,4 +1,4 @@
-# 제출 코드용 환경 설정. source scripts/env.sh 로 사용한다.
+# 실행 환경 설정. source scripts/env.sh 로 사용한다.
 export AFFORDANCE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 export PYTHONPATH="$AFFORDANCE_ROOT/espresso:$AFFORDANCE_ROOT${PYTHONPATH:+:$PYTHONPATH}"
 export AFFORDANCE_DATA_ROOT="${AFFORDANCE_DATA_ROOT:-$AFFORDANCE_ROOT/data}"

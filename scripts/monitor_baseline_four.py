@@ -77,7 +77,7 @@ def snapshot(out, processes):
             alive, cpu = False, 0.0
         complete = progress.get("state") == "complete" or progress.get("done", False)
         stopped = progress.get("state") == "stopped"
-        state = "사용자 요청 중단" if stopped else "완료" if complete else "학습 중" if alive else "중단·로그 확인 필요"
+        state = "수동 중단" if stopped else "완료" if complete else "학습 중" if alive else "중단·로그 확인 필요"
         validation = rows(directory / "val_log.jsonl")
         latest = validation[-1] if validation else {}
         training = rows(directory / "train_log.jsonl")
@@ -118,11 +118,11 @@ def snapshot(out, processes):
                     step_seconds=train.get("step_seconds", train.get("seconds_per_step")),
                     data_wait_seconds=train.get("data_wait_seconds"))
     report.extend(["", "예상 완료 시각은 현재 속도로 50 epoch를 채울 때의 추정치이며 검증·저장 시간과 자원 경합에 따라 달라짐. "
-                   "사용자 요청으로 Espresso의 조기 종료를 해제하고 24 epoch 마지막 checkpoint에서 재개함. "
-                   "Espresso 두 기준 실행은 50 epoch를 완료함. PointRefer는 이후 사용자 요청으로 중단하고 checkpoint를 보존함. "
+                   "Espresso의 조기 종료를 해제하고 24 epoch 마지막 checkpoint에서 재개함. "
+                   "Espresso 두 기준 실행은 50 epoch를 완료함. PointRefer는 이후 중단하고 checkpoint를 보존함. "
                    "Espresso의 재개 전 중간 test 결과와 checkpoint는 각 실행의 history/에 보존함.", "",
-                   "W&B는 학습과 분리한 프로세스가 숫자 로그를 전송함. 인증은 저장된 키를 사용하고 "
-                   "실제 개인 workspace 주소는 `ljy5786-`임.", ""])
+                   "W&B는 학습과 분리한 프로세스가 숫자 로그를 전송함. "
+                   "원격 기록에는 실행 환경의 W&B 설정을 사용함.", ""])
     for name, value in result["jobs"].items():
         if value["wandb_url"]:
             report.append(f"- [{name}]({value['wandb_url']})")

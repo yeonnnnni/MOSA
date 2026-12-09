@@ -1,5 +1,5 @@
 {
-  "scope": "제출 copy의 경로·실행 도구 수정. live source 변경 없음.",
+  "scope": "경로 설정과 실행 도구의 이식성 변경.",
   "changes": [
     {
       "path": "experiments/evaluate_scene_v3_test.py",

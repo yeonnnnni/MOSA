@@ -70,7 +70,7 @@ def alive(pid):
 
 def initialize(root, parent):
     if (root/'cancellation.json').exists():
-        raise RuntimeError('사용자가 취소한 후속 예약이므로 다시 시작하지 않음')
+        raise RuntimeError('취소된 후속 예약이므로 다시 시작하지 않음')
     root.mkdir(parents=True, exist_ok=True)
     with locked(root):
         path = root/'plan.json'
@@ -93,7 +93,7 @@ def initialize(root, parent):
 
 def verify_ready(root):
     if (root/'cancellation.json').exists():
-        raise RuntimeError('사용자가 취소한 후속 예약이므로 실행하지 않음')
+        raise RuntimeError('취소된 후속 예약이므로 실행하지 않음')
     ready = read(root/'ready.json')
     if ready.get('cpu_checks_passed') is not True:
         raise ValueError('CPU 사전 검사가 완료되지 않음')

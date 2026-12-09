@@ -364,7 +364,6 @@ async function init() {
     const requested = Number(location.hash.replace('#case-', ''));
     await chooseCase(state.cases.some((c) => c.index === requested) ? requested : 3609, true);
     requestAnimationFrame(animate);
-    // 문서 QA용 읽기 전용 진단값. 좌표나 모델 점수는 여기서 변경하지 않는다.
     Object.defineProperty(window, 'mosaDiagnostics', { get: () => ({ case: state.selected?.index, query: state.selected?.query_en, comparison: state.comparison, filter: state.caseFilter, collectionSize: filteredCases().length, cases: state.cases.length, viewers: state.viewers.length, points: state.viewers.map((v) => v.count), camera: { yaw: state.yaw, pitch: state.pitch, distance: state.distance }, glErrors: state.viewers.map((v) => v.gl.getError()) }) });
   } catch (error) { dom.status.textContent = `Could not initialize the explorer: ${error.message}. Please reload.`; console.error(error); }
 }

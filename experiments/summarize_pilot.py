@@ -191,10 +191,10 @@ def render_report(data, aggregation, output, verified_tests):
     def delta(metric, first="B0", second="M1"):
         return m[second][metric]["mean"] - m[first][metric]["mean"]
     lines = [
-        "# GPU 2 첫 비교 실험 결과와 다음 판단", "", "작성일: 2026-12-02", "",
-        "이 문서는 실제 저장된 학습·평가 결과를 정리한 연구 기록이다. 발표 슬라이드나 대본은 만들지 않았다. "
-        "최종 메서드를 고르기 위한 첫 pilot이며, 제안서의 원래 Affogato 장면 실험 재현과 구분한다.", "",
-        "## 1. 지금 확인한 결론", "",
+        "# 초기 합성 장면 비교 실험", "", "작성일: 2026-12-02", "",
+        "저장된 학습·평가 결과에 기반한 초기 pilot 보고서이다. "
+        "LASO 합성 장면을 대상으로 하며 Affogato 장면 실험과 구분한다.", "",
+        "## 1. 평가 결과", "",
         f"동일한 LASO category 제약 장면에서 B0의 정답 물체 AUC는 {fmt(m['B0']['target_auc']['mean'])}, "
         f"장면 GT로 학습한 B1은 {fmt_stats(m['B1']['target_auc'])}, "
         f"target-only anchor를 추가한 M1은 {fmt_stats(m['M1']['target_auc'])}였다.", "",
@@ -308,10 +308,8 @@ def render_report(data, aggregation, output, verified_tests):
               "같은 점의 scale·위치를 나눈 추가 추론은 [정규화 진단](./normalization_diagnostic.md)에 기록했다. "
               "물체 수 사이의 sampling 효과는 별도 통제가 필요하다.",
               "- 낮은 aIoU와 높은 AUC는 함께 나타날 수 있다. 점수의 순위와 실제 threshold 영역을 함께 확인해야 한다.",
-              "- M1의 최종 채택은 보류한다. B1 대비 anchor 효과, LASO 보존, 물체별 성공을 함께 만족하는지 확인한다. "
-              "추가 원인 진단 결과는 별도 기록으로 관리한다.", "",
-              "팀원에게 빠르게 공유할 내용은 [실측 공유 메모](./team_share_actual_results.md), "
-              "실행 환경과 checkpoint 사용법은 [재실행 안내](./experiment_reproduction.md)에 있다.", "",
+              "- Anchor 효과는 B1 대비 개선, LASO 성능 보존, 물체별 결과를 함께 고려해 해석한다. "
+              "원인 진단 결과는 별도 평가 기록에 있다.", "",
               "## 7. 파일과 재실행 정보", "",
               f"실험 폴더 절대 경로: [pilot_20261202]({run}).", "",
               "| 자료 | 위치 |", "|---|---|"]

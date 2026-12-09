@@ -169,7 +169,7 @@ def main():
     selection = dict(
         **selected, evaluation_kind="interim probe; not final 50-epoch result",
         selected_by="validation aIoU only", configured_training_epochs=config["epochs"],
-        full_training_completed=False, user_requested_interim_evaluation=True,
+        full_training_completed=False, interim_evaluation=True,
         source_run=str(run), source_checkpoint_path=str(run / "ckpt/best.pt"),
         frozen_checkpoint=str(checkpoint), checkpoint_sha256=checkpoint_sha,
         snapshot_started_at_utc=snapshot_started_at, snapshot_fixed_at_utc=snapshot_fixed_at,

@@ -32,7 +32,7 @@ JOBS = [("seen", "C", "C_scene_none_seen"), ("seen", "E", "E_scene_full_seen_s42
 
 
 def test_result_path(test_root, setting, name, legacy_folder):
-    """원래 결과 폴더와 제출본 run_main의 MODEL_setting 폴더를 허용한다."""
+    """원래 결과 폴더와 run_main의 MODEL_setting 폴더를 허용한다."""
     candidates = [Path(test_root) / legacy_folder / "results.json",
                   Path(test_root) / f"{name}_{setting}" / "results.json"]
     for candidate in candidates:
@@ -111,7 +111,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")
-    assert visible in {"0", "1", "2"}, "사용자가 허용한 물리 GPU 0/1/2 하나만 지정해야 함"
+    assert visible in {"0", "1", "2"}, "측정 설정에 맞춰 물리 GPU 0/1/2 하나만 지정해야 함"
     assert torch.cuda.is_available() and torch.cuda.device_count() == 1
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)

@@ -1,6 +1,6 @@
 # 부록: 학습 물체 수와 Test 물체 수
 
-메인 E(2/3물체 혼합 학습)는 Ours로 유지한다. 아래는 E와 같은 구조를 특정 물체 수로 추가 학습한 별도 ablation이며, 메인 14,496 Test와 다른 **8,490 Test**를 쓴다. 566개 원본 annotation에서 Test2~6×3간격을 생성했으며 count별 1,698개다. 이 표와 메인 표의 절대 점수를 같은 Test로 비교하면 안 된다.
+메인 E(2/3물체 혼합 학습)가 Ours다. 아래는 E와 같은 구조를 특정 물체 수로 추가 학습한 별도 ablation이며, 메인 14,496 Test와 다른 **8,490 Test**를 쓴다. 566개 원본 annotation에서 Test2~6×3간격을 생성했으며 count별 1,698개다. 이 평가집합은 메인 Test와 다르므로 두 표의 절대 점수는 직접 대응하지 않는다.
 
 학습 조건은 source A·12epoch·annotation 노출·optimizer update 예산을 맞추었다. count별 같은 수의 Val873개로 checkpoint를 선택하고, 같은 전체 장면 Test에서 평가했다. 물체당2,048점을 유지하므로 count별 총 점수와 실제 계산량은 다르다. 학습 count를 늘린다고 원본 annotation 수/epoch를 함께 늘린 실험이 아니다.
 
@@ -27,6 +27,6 @@
 
 ## 해석 범위
 
-큰 count로 학습하면 큰 count의 Test에 더 잘 전이되는 경향이 있지만, 작은 count의 Test에서는 오히려 성능이 낮아진다. 관측한 범위에서 단 하나의 학습 count가 모든 Test count에 최선은 아니다. 5개까지 학습한 결과로 “몇 개를 넣어도 일반화가 보장된다”거나 saturation이 확인됐다고 주장하지 않는다. 물체 크기·위치와 입력 점수도 동시에 변하므로 아래 matched-single 대조 실험으로 보완했다.
+큰 count로 학습하면 큰 count의 Test에 더 잘 전이되는 경향이 있지만, 작은 count의 Test에서는 오히려 성능이 낮아진다. 관측한 범위에서 단 하나의 학습 count가 모든 Test count에 최선은 아니다. 학습 물체 수 5개까지의 결과는 임의의 물체 수에 대한 일반화나 saturation을 입증하지 않는다. 물체 크기·위치와 입력 점수도 동시에 변하므로 아래 matched-single 대조 실험으로 보완했다.
 
 [모든 지표 CSV](appendix_count_train_test_all_metrics.csv), [원본 report](source_reports/count_layout_v4/report.md).

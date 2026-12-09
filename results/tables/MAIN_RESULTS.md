@@ -2,7 +2,7 @@
 
 ## 주요 결과
 
-**단일 물체에서 학습한 모델을 그대로 장면에 적용하면 낮은 성능을 보이며, 다중 물체 추가 학습이 큰 개선을 만들었다. 같은 다중 학습에 local을 추가한 E는 C보다 작은 추가 개선을 보였다.** E를 Ours로 고정했다.
+**단일 물체에서 학습한 모델을 그대로 장면에 적용하면 낮은 성능을 보이며, 다중 물체 추가 학습이 큰 개선을 만들었다. 같은 다중 학습에 local을 추가한 E는 C보다 작은 추가 개선을 보였다.** E가 Ours다.
 
 | 조건 | 출발점 | 추가 학습 데이터 | local |
 |---|---|---|---|
@@ -46,9 +46,9 @@ aIoU·AUC·SIM은 %이며 높을수록 좋고, MAE는 0~1 원래 단위이며 �
 - 2물체·3물체는 각각 7,248개다. 간격별로 4,832개이며, heldout은 4,596개, observed는 9,900개다.
 - checkpoint는 사전 고정 Quick Val의 aIoU로 선택했다. Test 최고 checkpoint를 골라 보고한 것이 아니다. 추가 학습은 12epoch이고, 표의 epoch는 그중 선택된 시점이다.
 - Seen B는 초기 epoch0이 Val에서 선택되어 A와 같은 예측이다. 추가 학습을 생략하거나 임의로 수치를 복사한 것이 아니다.
-- Seen/Unseen은 원래 LASO 학습 분할을 따르는 별도 모델 설정이며, Test 장면 manifest는 같다. Unseen 전체 평균을 전부 heldout 조합의 성능이라고 부르면 안 된다.
-- 모든 A~E는 같은 source의 PartField cache를 공유하는 같은 평가 경로로 측정했다. 과거 online PartField 결과를 이 표에 섞지 않는다. cache와 online의 bitwise 동일성을 주장하지 않는다.
+- Seen/Unseen은 원래 LASO 학습 분할을 따르는 별도 모델 설정이며, Test 장면 manifest는 같다. Unseen 전체 평균은 heldout 및 observed 조합을 모두 포함한다.
+- 모든 A~E는 같은 source의 PartField cache를 공유하는 같은 평가 경로로 측정했다. 이 표는 과거 online PartField 평가와 별도이며, cache와 online 출력의 bitwise 동일성은 보장되지 않는다.
 - 단일 seed42 실험이며 seed 반복·통계적 유의성 검정은 수행하지 않았다. 평균 상승은 모든 표본의 개선을 뜻하지 않는다.
-- 이 표는 LASO 기반 합성 장면에 대한 비교다. 기존 논문 표의 단일 물체 Test나 Affogato 결과와 동일 조건으로 직접 비교할 수 없다. Espresso-3D는 비공식 재구현 baseline이며 공식 코드를 그대로 실행한 수치라고 쓰지 않는다.
+- 이 표는 LASO 기반 합성 장면에 대한 비교다. 기존 논문 표의 단일 물체 Test나 Affogato 결과와 동일 조건으로 직접 비교할 수 없다. 이 수치는 Espresso-3D 비공식 재구현 baseline을 사용한 결과다.
 
 CSV: [main_A_to_E_test.csv](main_A_to_E_test.csv), 효과 크기: [main_effects.csv](main_effects.csv). 원본 전체 집계: [source_reports/main_test/summary.json](source_reports/main_test/summary.json).

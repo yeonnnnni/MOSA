@@ -329,7 +329,7 @@ def generate(root):
     if queue_eta['reliable']:
         lines += ['전체 계산량 기준 종료 범위: ' + ' ~ '.join(timestamp(v).strftime('%H:%M') for v in queue_eta['finish_kst_range']) + ' KST. 선행 작업 대기까지 보장하는 일정은 아님.', '']
     else:
-        lines += ['전체 종료시각과 15시까지의 완료 범위는 아직 확정하지 않음. 일부 조건의 실행 시간 측정이 부족함.', '']
+        lines += ['전체 종료시각은 아직 확정하지 않음. 일부 조건의 실행 시간 측정이 부족함.', '']
     lines += ['## 완료한 학습 결과', '',
               '모두 같은 full Val 7,290개에 대한 결과임. Quick Val 1,200개는 checkpoint 선택에만 쓰며 아래 수치와 직접 비교하지 않음. aIoU·AUC·SIM은 %, MAE는 0~1임.', '',
               '| 조건 | 구분 | 추가 학습 | 완료/선택 epoch | aIoU | AUC | SIM | MAE | 2개 aIoU | 3개 aIoU | heldout aIoU | 학습·평가 시간 | 최대 GPU GiB |',

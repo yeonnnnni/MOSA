@@ -79,7 +79,7 @@ def load_reference(data_root):
     data_root = Path(data_root).resolve()
     path = data_root / "anno_val.pkl"
     raw = path.read_bytes()
-    # 사용자가 제공한 로컬 LASO annotation이다. 외부 임의 pickle을 받지 않는다.
+    # 신뢰된 로컬 LASO annotation만 사용한다. 외부 임의 pickle을 받지 않는다.
     annotations = pickle.loads(raw)
     shape_ids = np.asarray([str(row["shape_id"]) for row in annotations])
     if len(annotations) != 1215 or len(np.unique(shape_ids)) != 516:

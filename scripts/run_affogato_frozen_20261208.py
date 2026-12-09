@@ -95,7 +95,7 @@ def main():
         summary={s:json.loads((out/f'laso_{s}/test_metrics.json').read_text()) for s in ['seen','unseen']}
         summary['paper_targets']=manifest['paper_targets']
         summary['limitations']=['논문 서플 PartField freeze 적용; 본문 fine-tuning과 상충',
-            f'제출 마감을 고려한 Affogato {a.pretrain_epochs} epoch; 논문은 50 epoch',
+            f'Affogato 사전학습 {a.pretrain_epochs} epoch; 논문은 50 epoch',
             'Affogato 공식 test ID 미공개로 자체 holdout 사용', 'decoder 및 optimizer 세부는 공개되지 않아 재구현 가정 사용']
         dump(out/'final_comparison.json',summary)
         manifest.update(state='complete',finished_at=now());dump(out/'pipeline.json',manifest)

@@ -282,7 +282,7 @@ def run(args):
     from experiments.cache_scene_v3_training import SceneFeatureCache
     from experiments.cache_local_neighbors_v3 import LocalNeighborCache
     if os.environ.get("CUDA_VISIBLE_DEVICES") not in ("0", "1", "2"):
-        raise RuntimeError("사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지")
+        raise RuntimeError("실행 설정: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지")
     started = time.perf_counter()
     validate_output_path(args.out)
     info = checkpoint_info(args.checkpoint, args.setting, args.expected_checkpoint_sha256)
