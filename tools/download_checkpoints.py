@@ -30,7 +30,7 @@ def select(manifest, group, names):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, default=Path(__file__).resolve().parents[1] / 'provenance/checkpoints.json')
-    parser.add_argument('--group', default='main', choices=['main','local','count','matched_single','layout','affogato50','all'])
+    parser.add_argument('--group', default='main', choices=['main','all'])
     parser.add_argument('--name', action='append', default=[])
     parser.add_argument('--out', type=Path, default=Path('weights'))
     parser.add_argument('--plan', action='store_true')

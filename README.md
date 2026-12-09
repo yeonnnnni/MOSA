@@ -4,7 +4,7 @@
 
 코드: https://github.com/yeonnnnni/MOSA · checkpoint 목록: [CHECKPOINTS.md](CHECKPOINTS.md) · 논문: [PDF](docs/assets/paper.pdf)
 
-GitHub Pages는 `main` branch의 `docs/`를 사용한다. 기존 실험 폴더와 제출 ZIP에서 분리해 만든 공개본이다. 연구 결과의 메인 방법은 LASO-only multi-object + local이며, Affogato 초기화는 보조 비교다. checkpoint 공개 상태는 별도로 기록한다.
+GitHub Pages는 `main` branch의 `docs/`를 사용한다. 기존 실험 폴더와 제출 ZIP에서 분리해 만든 공개본이다. 연구 결과의 메인 방법은 LASO-only multi-object + local이며, Affogato 초기화는 보조 비교다. checkpoint 공개 상태는 별도로 기록한다. 가중치 공개 범위는 메인 A/B/C/D/E의 Seen/Unseen 10개이며, ablation·보조 실험 가중치는 제외한다.
 
 ---
 
