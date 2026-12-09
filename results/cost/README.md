@@ -13,7 +13,7 @@
 - Peak memory는 PyTorch max_memory_allocated이며 모델 가중치와 GPU상주 입력/feature/neighbor buffer를 포함한다. 같은 6개 진단 입력 buffer가 두 모델에 상주하는 동일 조건이다. max_memory_reserved는 CSV/JSON에 별도 제공한다. 드라이버가 보고하는 전체 VRAM과 다르다.
 - PartField 전체 파라미터 106,890,240개, C 전체 448,359,554개 / E 전체 448,414,062개. E의 추가 local 파라미터는 54,508개다.
 
-## 슬라이드에 사용할 주요 표
+## 전체 추론 비용
 
 End-to-end는 PartField + text + affordance decoder + sigmoid 전체다. E에는 원래 forward의 CPU cKDTree 이웃 탐색도 포함된다.
 
@@ -78,5 +78,5 @@ End-to-end는 PartField + text + affordance decoder + sigmoid 전체다. E에는
 
 ```bash
 source scripts/env.sh
-CUDA_VISIBLE_DEVICES=0 /home/user/anaconda3/envs/LASO/bin/python doc/team_slide_handoff_20261209/cost/benchmark_ce_cost.py --out /tmp/affordance_ce_cost_recheck --warmup 3 --repeats 10
+CUDA_VISIBLE_DEVICES=0 python tools/benchmark_ce_cost.py --test-root "$AFFORDANCE_WORK_ROOT/test" --manifest "$SCENE_ROOT/test.json" --cache-root "$AFFORDANCE_WORK_ROOT/cache" --neighbor-root "$AFFORDANCE_WORK_ROOT/neighbors/test" --out "$AFFORDANCE_WORK_ROOT/ce_cost" --warmup 3 --repeats 10
 ```

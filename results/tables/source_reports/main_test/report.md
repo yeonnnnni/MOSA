@@ -6,7 +6,7 @@
 
 사전 고정된 Val 선택 checkpoint를 전체 Test 14,496개에서 평가. Test로 방법·checkpoint를 선택하지 않음.
 모든 결과는 같은 Test 14,496개다. 완료 표시·표본 수·설정과 plan의 checkpoint hash를 검사하고, selection.json이 있으면 고정된 checkpoint SHA·선택 epoch·Test manifest 및 선택 파일 무결성도 대조한다.
-Test 성능의 최고 모델을 자동 선정하거나 성능순으로 정렬하지 않는다. 진행 중 수치는 빈칸으로 둔다.
+모든 checkpoint는 validation으로 선택했으며 Test 성능으로 재선택하지 않았다.
 
 ## 전체 Test 결과
 
