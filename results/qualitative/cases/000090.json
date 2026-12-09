@@ -1,0 +1,117 @@
+{
+  "index": 90,
+  "sample_id": "test_a000015_n2_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "door",
+  "target_class_ko": "문",
+  "affordance": "pull",
+  "affordance_ko": "당기기",
+  "query_en": "if you want to pull the door ,which points on the door will you pull with your finger ?",
+  "query_ko": "문을 당기려면, 손가락으로 문의 어느 점을 당길까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "faucet",
+      "class_ko": "수도꼭지",
+      "target": false
+    },
+    {
+      "class": "door",
+      "class_ko": "문",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.4456190349833503,
+      "AUC_percent": 90.68988066045446,
+      "SIM_percent": 1.4132780954241753,
+      "MAE": 0.024707334116101265
+    },
+    "B": {
+      "aIoU_percent": 0.4456190349833503,
+      "AUC_percent": 90.68988066045446,
+      "SIM_percent": 1.4132780954241753,
+      "MAE": 0.024707334116101265
+    },
+    "C": {
+      "aIoU_percent": 66.51742877622473,
+      "AUC_percent": 100.0,
+      "SIM_percent": 44.191861152648926,
+      "MAE": 0.004810376092791557
+    },
+    "D": {
+      "aIoU_percent": 0.5677114945586614,
+      "AUC_percent": 93.56233992697946,
+      "SIM_percent": 1.7608052119612694,
+      "MAE": 0.026110626757144928
+    },
+    "E": {
+      "aIoU_percent": 72.87688292041616,
+      "AUC_percent": 100.0,
+      "SIM_percent": 62.83899545669556,
+      "MAE": 0.002562644425779581
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "high",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_05.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "high",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_000090",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "b7da88b31ccab3d5b77c1c501ddbf907b34c645ea4b998d37c89e1d726322db8",
+  "gt_sha256": "61b1e1c30812ad67ed4f9be046915fc812dc2e65c70bc271f3fbc648f0713d2e",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

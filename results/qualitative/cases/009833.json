@@ -1,0 +1,116 @@
+{
+  "index": 9833,
+  "sample_id": "test_a001638_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "contain",
+  "affordance_ko": "담기",
+  "query_en": "if you want to put something in the cabinet, at which points in the cabinet would you put it ?if you",
+  "query_ko": "수납장에 물건을 넣으려면, 수납장 안의 어느 점에 놓을까? 만약 당신이…",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "bag",
+      "class_ko": "가방",
+      "target": false
+    },
+    {
+      "class": "clock",
+      "class_ko": "시계",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.15706380208333331,
+      "AUC_percent": 39.30257726528306,
+      "SIM_percent": 0.13053622096776962,
+      "MAE": 0.1297202855348587
+    },
+    "B": {
+      "aIoU_percent": 0.15706380208333331,
+      "AUC_percent": 39.30257726528306,
+      "SIM_percent": 0.13053622096776962,
+      "MAE": 0.1297202855348587
+    },
+    "C": {
+      "aIoU_percent": 0.9863365391922915,
+      "AUC_percent": 89.70930996923929,
+      "SIM_percent": 14.192205667495728,
+      "MAE": 0.03292233124375343
+    },
+    "D": {
+      "aIoU_percent": 0.15706380208333331,
+      "AUC_percent": 38.60660854665433,
+      "SIM_percent": 0.07570423767901957,
+      "MAE": 0.1232268437743187
+    },
+    "E": {
+      "aIoU_percent": 1.6010960296469572,
+      "AUC_percent": 93.94624319681544,
+      "SIM_percent": 22.516649961471558,
+      "MAE": 0.03004504181444645
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "random",
+      "ordinal": 4,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_random_04.png"
+    }
+  ],
+  "folder": "individual/seen_test_009833",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "8072cb6ef12d0984394d43f13761313a07aac35f88fb010337d17157646a30b0",
+  "gt_sha256": "d6aebf8dbf8463ecc9b750b3c133a8a2eab9eb3ac5a9f19966efad79b75adef4",
+  "original_question_note": "원문 오류: 끝에 미완성 구절 if you가 붙어 있음. 번역에도 표시했음.",
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

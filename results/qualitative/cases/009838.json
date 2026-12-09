@@ -1,0 +1,128 @@
+{
+  "index": 9838,
+  "sample_id": "test_a001639_n3_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "bag",
+      "class_ko": "가방",
+      "target": false
+    },
+    {
+      "class": "clock",
+      "class_ko": "시계",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.8952265161217179,
+      "AUC_percent": 97.58800521512386,
+      "SIM_percent": 1.3765126466751099,
+      "MAE": 0.025222694501280785
+    },
+    "B": {
+      "aIoU_percent": 0.8952265161217179,
+      "AUC_percent": 97.58800521512386,
+      "SIM_percent": 1.3765126466751099,
+      "MAE": 0.025222694501280785
+    },
+    "C": {
+      "aIoU_percent": 31.51810004406836,
+      "AUC_percent": 99.97962842242502,
+      "SIM_percent": 8.119530975818634,
+      "MAE": 0.012393186800181866
+    },
+    "D": {
+      "aIoU_percent": 1.8229850031281212,
+      "AUC_percent": 98.39675684485005,
+      "SIM_percent": 1.8565885722637177,
+      "MAE": 0.024032020941376686
+    },
+    "E": {
+      "aIoU_percent": 79.3174078525641,
+      "AUC_percent": 100.0,
+      "SIM_percent": 36.864498257637024,
+      "MAE": 0.0021529183723032475
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "high",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_01.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "high",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_01.png"
+    },
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "high",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_01.png"
+    }
+  ],
+  "folder": "individual/seen_test_009838",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "2f92b31974f1bd6b463074496076652915dde7475c75da0aaff19ab7cce2b3e6",
+  "gt_sha256": "cf516ccb7b015af861bb8a4721819aea33f1c33540c1733abc6a14b0ee1b4d10",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

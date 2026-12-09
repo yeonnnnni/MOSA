@@ -1,0 +1,116 @@
+{
+  "index": 2188,
+  "sample_id": "test_a000364_n3_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "bowl",
+  "target_class_ko": "그릇",
+  "affordance": "contain",
+  "affordance_ko": "담기",
+  "query_en": "if you want to put something in the bowl ,at which points in the bowl would you put it ?",
+  "query_ko": "그릇에 물건을 넣으려면, 그릇 안의 어느 점에 놓을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "earphone",
+      "class_ko": "헤드폰",
+      "target": false
+    },
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": true
+    },
+    {
+      "class": "microwave",
+      "class_ko": "전자레인지",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 17.69589373529709,
+      "AUC_percent": 99.30200139259372,
+      "SIM_percent": 59.3008816242218,
+      "MAE": 0.045711204409599304
+    },
+    "B": {
+      "aIoU_percent": 17.69589373529709,
+      "AUC_percent": 99.30200139259372,
+      "SIM_percent": 59.3008816242218,
+      "MAE": 0.045711204409599304
+    },
+    "C": {
+      "aIoU_percent": 30.336677612613077,
+      "AUC_percent": 99.71630511700198,
+      "SIM_percent": 76.12069845199585,
+      "MAE": 0.030438607558608055
+    },
+    "D": {
+      "aIoU_percent": 19.86274165592301,
+      "AUC_percent": 99.34709760493733,
+      "SIM_percent": 61.13574504852295,
+      "MAE": 0.04092742130160332
+    },
+    "E": {
+      "aIoU_percent": 30.922068561230247,
+      "AUC_percent": 99.68241205175003,
+      "SIM_percent": 75.58203935623169,
+      "MAE": 0.03003266453742981
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "random",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_random_01.png"
+    }
+  ],
+  "folder": "individual/seen_test_002188",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "46c7b4c855e267036eb359e633ed1a3c81cd8b4a93eda26278a57c1552fbce40",
+  "gt_sha256": "d16ad792a63c795aa2e275043509762a766a4cdc973f9c455fb6b52e967a3f48",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

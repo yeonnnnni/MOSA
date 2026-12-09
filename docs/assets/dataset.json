@@ -1,0 +1,115 @@
+{
+  "query": "if you were sitting on this chair ,on which points would you sit ?",
+  "sources": {
+    "mug": {
+      "image": "assets/laso_source_mug.png",
+      "points": 2048,
+      "sha256": "668b6bbbb401906f11cb287dfc6b887aa78e699daa61dfa501a0fa45b6e4311e"
+    },
+    "bag": {
+      "image": "assets/laso_source_bag.png",
+      "points": 2048,
+      "sha256": "c1d767f105a2b213ef5d163aae026ba4063dc8d7b668420765c3353d86fad744"
+    },
+    "chair": {
+      "image": "assets/laso_source_chair.png",
+      "points": 2048,
+      "sha256": "62e5f65e4f6eee4a76af408109199032ecac57832e559ed423d2839af49e75ea"
+    }
+  },
+  "scenes": [
+    {
+      "count": 2,
+      "gap": "touch",
+      "ratio": 0.0,
+      "objects": [
+        "chair",
+        "mug"
+      ],
+      "points": 4096,
+      "image": "assets/scene_2_touch_gt.png",
+      "source_id": "test_a001147_n2_touch",
+      "xyz_sha256": "d4d141ea8d4385038ef87592c2d5f27f4cf37e493ffdf5551ec24eeda694d5ab",
+      "gt_sha256": "410e8d8532900c88f820199b24c8f05391bcf91710ecb0b04f4d2f71355c6cb1",
+      "image_sha256": "53db7bf9ab486d498ec4e7c10cf779e7df4cbc18d288559d59ec8e74fb9e13fa"
+    },
+    {
+      "count": 2,
+      "gap": "close",
+      "ratio": 0.03,
+      "objects": [
+        "chair",
+        "mug"
+      ],
+      "points": 4096,
+      "image": "assets/scene_2_close_gt.png",
+      "source_id": "test_a001147_n2_close",
+      "xyz_sha256": "f5ed3c3d0a8e6de47b9960acf89bae74227c76be354a9dd04bbd714e1cbd74aa",
+      "gt_sha256": "410e8d8532900c88f820199b24c8f05391bcf91710ecb0b04f4d2f71355c6cb1",
+      "image_sha256": "f40bd36815e3ca30aec817ea174c072ab68c8efd55377c8b8815174bb06e63c7"
+    },
+    {
+      "count": 2,
+      "gap": "moderate",
+      "ratio": 0.2,
+      "objects": [
+        "chair",
+        "mug"
+      ],
+      "points": 4096,
+      "image": "assets/scene_2_moderate_gt.png",
+      "source_id": "test_a001147_n2_moderate",
+      "xyz_sha256": "a40fc4169478c29a49a4d54a11fa195ab1e63c625d24d2aa6a35f08db315e14d",
+      "gt_sha256": "410e8d8532900c88f820199b24c8f05391bcf91710ecb0b04f4d2f71355c6cb1",
+      "image_sha256": "4fd9c71e6eea4d06e1f1ad522430adbe2d29225cd796953da47f252b34d178f9"
+    },
+    {
+      "count": 3,
+      "gap": "touch",
+      "ratio": 0.0,
+      "objects": [
+        "mug",
+        "bag",
+        "chair"
+      ],
+      "points": 6144,
+      "image": "assets/scene_3_touch_gt.png",
+      "source_id": "test_a001147_n3_touch",
+      "xyz_sha256": "8b3ce6ca6601a6aecc2966d51a30ca0d672b6d30eb9800c55cb11f0f76f96b42",
+      "gt_sha256": "2f0558ea2b4b25a342775ae9a57945fdb8188ada0e2ba07a9fa47669eb679cf6",
+      "image_sha256": "be594f5410f32797ffe48e23a72ba1959bf635dfaf7daa964405a1687e7960f2"
+    },
+    {
+      "count": 3,
+      "gap": "close",
+      "ratio": 0.03,
+      "objects": [
+        "mug",
+        "bag",
+        "chair"
+      ],
+      "points": 6144,
+      "image": "assets/scene_3_close_gt.png",
+      "source_id": "test_a001147_n3_close",
+      "xyz_sha256": "fa34c62ddc286177a5d4ce6a192f317e8ba27e73218da10bb61495e9d06afe35",
+      "gt_sha256": "2f0558ea2b4b25a342775ae9a57945fdb8188ada0e2ba07a9fa47669eb679cf6",
+      "image_sha256": "e284588455e5f9641fdc77102d78059cf9ffd94657d7670dafe483e4fd40b153"
+    },
+    {
+      "count": 3,
+      "gap": "moderate",
+      "ratio": 0.2,
+      "objects": [
+        "mug",
+        "bag",
+        "chair"
+      ],
+      "points": 6144,
+      "image": "assets/scene_3_moderate_gt.png",
+      "source_id": "test_a001147_n3_moderate",
+      "xyz_sha256": "bec008545c91705e64ecbc221dee96fe7252dfbddfa8ae93d39f51517b67b5dd",
+      "gt_sha256": "2f0558ea2b4b25a342775ae9a57945fdb8188ada0e2ba07a9fa47669eb679cf6",
+      "image_sha256": "913f2d9eca72ce801eb2a398a9cad3d99ee4ef3490edefe5163e974c2dca4bb6"
+    }
+  ]
+}

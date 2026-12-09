@@ -1,0 +1,304 @@
+{
+  "done": true,
+  "npz_files": 49,
+  "contains_coordinates": false,
+  "contains_gt_arrays": false,
+  "contains_feature_cache": false,
+  "contains_checkpoints": false,
+  "npz_audits": [
+    {
+      "path": "qualitative/selected_predictions.npz",
+      "kind": "stored prediction scores only",
+      "keys": 313,
+      "sha256": "5ea38a07d17e8cfd80918d797bd9052e8129bc7eff25c1d7115fdf8a4ea2f7e5"
+    },
+    {
+      "path": "main_test/S_touch_only_scene_full_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "f1cd3b688745f35ad122903e2c08669a368582403c27657d46547a4f9a5b19d7"
+    },
+    {
+      "path": "main_test/E_scene_full_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "d27539b67d1acb37b80481faa95a9cfd023b0bd6410d16dfb6a44a859f09b8ee"
+    },
+    {
+      "path": "main_test/S_three_only_scene_full_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "c220f4e881331f9b8270416cdd866e0e413387ac8f65430d4b1965775f6166dd"
+    },
+    {
+      "path": "main_test/E_scene_max_only_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "f4c88cd4f88b190a02a8cc4be1fb0dc79f83a2bc4aed53bb81f75dfb63c20b59"
+    },
+    {
+      "path": "main_test/S_touch_only_scene_full_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "00556de2446d4e2fab76b932ca6935395714f77fae3facfbfa3cfe4bc2d9e5c8"
+    },
+    {
+      "path": "main_test/E_scene_k24_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "ebf81d71dde755a303d0725bc1594334c1a7d3026cf736c4e9cc7b13745548c6"
+    },
+    {
+      "path": "main_test/S_two_only_scene_none_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "c1903342a1f96fb41b0de31871de98426c8ed36b3ab69392a238fcfc61316862"
+    },
+    {
+      "path": "main_test/S_two_only_scene_full_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "8b362f4be1a54d35aaf509895d65a7244695fc729cab58e5c54a636e8466c4b6"
+    },
+    {
+      "path": "main_test/E_scene_distance_only_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "f5a45f29b6d0d38d56cbc0c87df32b6cb6b671e2fe33f4795ec1eb260b7a9aa1"
+    },
+    {
+      "path": "main_test/D_single_full_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "13a7c82d4bd0f8042dc562913d48f19c89d6ec71743344918361f72c2f31251d"
+    },
+    {
+      "path": "main_test/E_scene_mean_only_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "ca18806008025facd208967ab6023d3a3fbf14754324682ab22bfed61ac2d7a6"
+    },
+    {
+      "path": "main_test/S_two_only_scene_none_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "3b55f931e9ac7b5e22a0541f515ac5f087928ef633d0505bb4d8bdc3ea1937ce"
+    },
+    {
+      "path": "main_test/E_scene_random_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "d85dac035d6b4ca3c5d424271fdfd311fbeab0fe9bb45fcbff3141c37cf61fc2"
+    },
+    {
+      "path": "main_test/E_scene_no_center_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "96b15ca2d46a5f416a9b9326658bbb863ba3915a019bf21e820acaefba02c970"
+    },
+    {
+      "path": "main_test/E_scene_k8_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "52745274fc2a0efb98c4e6c45ad502b803c3bb83377d9a90d4dbbdc154bd7dba"
+    },
+    {
+      "path": "main_test/E_scene_center_only_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "dc7c49c328817b7db1d47138486aa88ef359b6f68ddda07c2edf9efcb2582326"
+    },
+    {
+      "path": "main_test/E_scene_distance_rms_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "e76c7b1459a1a3a3a46ae2cf04c565e9fbe23eadb766d6ef824608449d0a3dfe"
+    },
+    {
+      "path": "main_test/S_moderate_only_scene_full_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "00659c8660547fb263b462aac8bbcbe5a600078b2a9a2802bc0abb6c92a5a5ea"
+    },
+    {
+      "path": "main_test/C_scene_none_seen/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "cd57261a296dfef730bd6053e7dd4b541728604e1b0022d29b5c4bb7b3121574"
+    },
+    {
+      "path": "main_test/E_scene_feature_only_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "b53db21e177da4040f4a1f66a307bf140fe3a394c8a901676f51fa314e33f37e"
+    },
+    {
+      "path": "main_test/E_scene_distance_max_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "1d1df3f63e7d3096a0fa671b6d515be1bac42096b842d4c0049cca8468165c65"
+    },
+    {
+      "path": "main_test/E_scene_distance_mean_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "121a4ee0acec12671a96d68f15914855086f9c3959f372b47829d09db043b842"
+    },
+    {
+      "path": "main_test/S_three_only_scene_full_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "bca7767f01a6c111d3322c6eff39bad1cd1fd8b74f933ea62e8314e170c32873"
+    },
+    {
+      "path": "main_test/B_single_none_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "2680584cf196337b87ff5d9e235f77cda2a24d04b5ff813c4c5f1face97ac53f"
+    },
+    {
+      "path": "main_test/E_scene_absolute_neighbor_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "91e3c51dd2aebfb6a3e19333bee051ded5348832b7bb0b895f25601f4929ae15"
+    },
+    {
+      "path": "main_test/E_scene_random_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "430738c788421c5118164bad7359b898a2f01109eb518fe71962e49871c94e61"
+    },
+    {
+      "path": "main_test/E_scene_max_only_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "9f27cb02b4416d78ecc6c89367145b50f519d588883460551895920b3950ebc8"
+    },
+    {
+      "path": "main_test/S_moderate_only_scene_full_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "aa0bd54289e084a54810d361caa65eaaecb753e66a86917815c1368f0eba050b"
+    },
+    {
+      "path": "main_test/E_scene_distance_rms_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "281844b0738cc2cd4e540a0554ffedf9e02cccd1b786499750f5441b4183a73e"
+    },
+    {
+      "path": "main_test/E_scene_mean_only_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "f451edbe2d2a01665da341d77db70d737bde965706313cb48ea276f03a6cf917"
+    },
+    {
+      "path": "main_test/S_two_only_scene_full_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "c68191c984a43f2d64e86dc395ea4cf183ba0580837348f49851178ba3a84fb0"
+    },
+    {
+      "path": "main_test/A_unseen/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "95dc0bf20eda1a2d8baf71ec20b4d7dffeb92f6072f37b2350c15d2867222c2b"
+    },
+    {
+      "path": "main_test/E_scene_k8_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "73d90eed25cdd07902898fe8a5ae0baa4fdd8bd5df7d41b9ab26de34bd19bd41"
+    },
+    {
+      "path": "main_test/C_scene_none_unseen/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "6a038202cf8623588cd02f710aa5a8d901bda87f4cedbfd9f36aed1eee391f70"
+    },
+    {
+      "path": "main_test/B_single_none_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "54c5aa2df23be4b4d2f347750e320f149794a0734f4e0608be986130854435f7"
+    },
+    {
+      "path": "main_test/E_scene_feature_only_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "f0b60ce484fbe127da86be4cd26bb12275097ea773048258c3d557a829fb0a26"
+    },
+    {
+      "path": "main_test/E_scene_distance_max_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "c7c704044f22c567614fb18058796d518576c6473adf7f00621c9a2df78773c5"
+    },
+    {
+      "path": "main_test/E_scene_distance_mean_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "cf972a5e5c692e55bd11b1cbdd6eaac7e01b52350c46bc599f9eae241b51761c"
+    },
+    {
+      "path": "main_test/E_scene_no_center_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "ccdb499ac82e27f60a11b67fcb7ee528c9d791569bccfff27448116e2620df9f"
+    },
+    {
+      "path": "main_test/D_single_full_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "ca5c157c896da908cf974d5d5348080c43a9eec6acf4fc83937242a0d26aecf0"
+    },
+    {
+      "path": "main_test/E_scene_k24_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "0aab4d5e6666430b3623bbebad9e703e3c157d9ec1af14ead1bc217eda8b1032"
+    },
+    {
+      "path": "main_test/S_three_only_scene_none_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "4b806424b64df9c404ef34b6cff927083097460428b56718c9f88742740a40ed"
+    },
+    {
+      "path": "main_test/E_scene_center_only_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "c49647946f4502b3604ca3937ab7761ac8ad784b4d06988fedee6e4cbcaf8b75"
+    },
+    {
+      "path": "main_test/A_seen/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "2680584cf196337b87ff5d9e235f77cda2a24d04b5ff813c4c5f1face97ac53f"
+    },
+    {
+      "path": "main_test/S_three_only_scene_none_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "8f1a4feb3ff6fed6341b9d4e16f2a64ec04155bc39a6fb9e1b22448cd8764179"
+    },
+    {
+      "path": "main_test/E_scene_distance_only_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "7d26067791c4276716395b8527ffc13933565e8b5dfbf90961ea09ea7707266a"
+    },
+    {
+      "path": "main_test/E_scene_absolute_neighbor_seen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "7287dbb76665dd06627487c44d5e1a19f7f10b05eb69ba2fd7dabe8faece1cec"
+    },
+    {
+      "path": "main_test/E_scene_full_unseen_s42/sample_metrics.npz",
+      "kind": "sample metrics and identifiers only",
+      "keys": 7,
+      "sha256": "578cd32468c77a5425902021ea5f83a25358c23376a56788a31aeb56b4445a1f"
+    }
+  ]
+}

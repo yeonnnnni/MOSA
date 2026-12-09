@@ -1,0 +1,117 @@
+{
+  "index": 13274,
+  "sample_id": "test_a002212_n2_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "table",
+  "target_class_ko": "책상",
+  "affordance": "support",
+  "affordance_ko": "물건 올리기",
+  "query_en": "if you want to put something on the table ,at which points on the table would you put the object ?",
+  "query_ko": "책상에 물건을 올려놓으려면, 책상의 어느 점에 놓을까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": true
+    },
+    {
+      "class": "dishwasher",
+      "class_ko": "식기세척기",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 14.568400760157335,
+      "AUC_percent": 95.21658247233802,
+      "SIM_percent": 44.04338002204895,
+      "MAE": 0.08871988207101822
+    },
+    "B": {
+      "aIoU_percent": 14.568400760157335,
+      "AUC_percent": 95.21658247233802,
+      "SIM_percent": 44.04338002204895,
+      "MAE": 0.08871988207101822
+    },
+    "C": {
+      "aIoU_percent": 17.746501122996804,
+      "AUC_percent": 96.8607990579422,
+      "SIM_percent": 61.884605884552,
+      "MAE": 0.05367902293801308
+    },
+    "D": {
+      "aIoU_percent": 11.627716239381595,
+      "AUC_percent": 94.75082550112067,
+      "SIM_percent": 41.78321957588196,
+      "MAE": 0.08910776674747467
+    },
+    "E": {
+      "aIoU_percent": 15.597005905201442,
+      "AUC_percent": 96.99489405503479,
+      "SIM_percent": 58.62402319908142,
+      "MAE": 0.05769972875714302
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "random",
+      "ordinal": 8,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_random_08.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "random",
+      "ordinal": 8,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_random_08.png"
+    }
+  ],
+  "folder": "individual/seen_test_013274",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "fc0e4a47486e7e19908bfff85e645fa5de2d7e529c72ccfec653455adb44fcb6",
+  "gt_sha256": "c41969e3d212190e4240c0b12c9ee4aaf681f87e3592cd46860c2fc06ebcfa2b",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

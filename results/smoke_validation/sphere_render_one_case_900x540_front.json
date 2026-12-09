@@ -1,0 +1,21 @@
+{
+  "done": true,
+  "mode": "CPU direct point-sphere rendering; no model inference",
+  "cases": 1,
+  "individual_pngs": 9,
+  "source_array_hashes_match": true,
+  "maximum_aIoU_percent_error": 0.0,
+  "stored_results_have_no_coordinates_or_gt_arrays": true,
+  "data_required": "LASO 원본을 별도 받아야 함. 예측 score만으로 object 형태를 복원할 수 없음.",
+  "image_sha256": {
+    "seen_test_008724/front/shape.png": "701ced22b69edd39122c247187eb5f60e2c8e604a22e63380bdc7c1382f58295",
+    "seen_test_008724/front/shape_gray.png": "0bd5bed726a5f51126693933162bbe2bcaf23580f012b3e8ab0ba71202bad968",
+    "seen_test_008724/front/GT.png": "118812f67deade42796b92c2a3c9c009c7de21bafadeba51d67a5c98e2d70fbe",
+    "seen_test_008724/front/GT_binary.png": "121a0639fe156466a86ef668b223650a22677989c3ec96cb96bba48d63152787",
+    "seen_test_008724/front/A.png": "a05e912f30d4bc1f38b671fa71611c3bef6c5a5d9c6d17ea44fe304e0319b0c8",
+    "seen_test_008724/front/B.png": "a05e912f30d4bc1f38b671fa71611c3bef6c5a5d9c6d17ea44fe304e0319b0c8",
+    "seen_test_008724/front/C.png": "fda7ed7aab08ed738e89a797614378a941ab5f5e12ba5dc51b6e45f66d9d8a9d",
+    "seen_test_008724/front/D.png": "cd899b5925b542ea6efc0e1f0e1c510a7aba1d339300d000b1a42415f4f2153f",
+    "seen_test_008724/front/E.png": "6a2690322a7f611e45327063036c5ad2cc699e271578052cd83d72b3563a865b"
+  }
+}

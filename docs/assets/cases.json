@@ -1,0 +1,1785 @@
+[
+  {
+    "index": 3609,
+    "sample_id": "test_a000601_n3_touch",
+    "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+    "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "touch",
+    "target_class": "chair",
+    "affordance": "sit",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.20610807069585596,
+        "AUC_percent": 64.31483730849533,
+        "SIM_percent": 1.4097915962338448,
+        "MAE": 0.1389717012643814
+      },
+      "B": {
+        "aIoU_percent": 0.20610807069585596,
+        "AUC_percent": 64.31483730849533,
+        "SIM_percent": 1.4097915962338448,
+        "MAE": 0.1389717012643814
+      },
+      "C": {
+        "aIoU_percent": 68.34653990465185,
+        "AUC_percent": 99.91245501004752,
+        "SIM_percent": 75.14328956604004,
+        "MAE": 0.015317353419959545
+      },
+      "D": {
+        "aIoU_percent": 0.21348551611290487,
+        "AUC_percent": 65.69770110438789,
+        "SIM_percent": 1.311594620347023,
+        "MAE": 0.13071699440479279
+      },
+      "E": {
+        "aIoU_percent": 69.42210008364523,
+        "AUC_percent": 99.92415379706803,
+        "SIM_percent": 76.32158994674683,
+        "MAE": 0.013502698391675949
+      }
+    },
+    "xyz_sha256": "f58294734a70daeb7db9687ee50c3e4935f10f3801821625fe89cfb0279bd872",
+    "gt_sha256": "dfc5ab4f2378bef24b3c25cc1db2afa385c5aadd34300f0aaac24492746b3acb",
+    "file": "case_3609.bin",
+    "point_radius": 0.010835400680822097,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "Scene adaptation recovers the queried chair seat instead of responding to the neighboring hat.",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 9,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_09.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 9,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_09.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "bag",
+        "target": false
+      },
+      {
+        "category": "hat",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 5641,
+    "sample_id": "test_a000940_n2_close",
+    "query_en": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+    "query_ko": "의자에 물건을 올려놓으려면, 의자의 어느 점에 놓을까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "chair",
+    "affordance": "support",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 20.56316099546679,
+        "AUC_percent": 96.66276194194975,
+        "SIM_percent": 36.52982413768768,
+        "MAE": 0.06264792382717133
+      },
+      "B": {
+        "aIoU_percent": 20.56316099546679,
+        "AUC_percent": 96.66276194194975,
+        "SIM_percent": 36.52982413768768,
+        "MAE": 0.06264792382717133
+      },
+      "C": {
+        "aIoU_percent": 2.1540989731443254,
+        "AUC_percent": 87.58932057789926,
+        "SIM_percent": 11.449046432971954,
+        "MAE": 0.05885474383831024
+      },
+      "D": {
+        "aIoU_percent": 28.132299244482944,
+        "AUC_percent": 97.98524339450736,
+        "SIM_percent": 44.920510053634644,
+        "MAE": 0.05867385491728783
+      },
+      "E": {
+        "aIoU_percent": 47.72315493035551,
+        "AUC_percent": 99.45740596121307,
+        "SIM_percent": 60.451436042785645,
+        "MAE": 0.025135736912488937
+      }
+    },
+    "xyz_sha256": "89769b1efa14b3a72effdc23181400f538a028a6a5eca34b52886842952473b0",
+    "gt_sha256": "0ed0e60b6968abe9667e9d20c18d93793a5344db3221798d363d7c86f22b2d89",
+    "file": "case_5641.bin",
+    "point_radius": 0.02216509429123837,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "Local refinement shifts the response from the bed to the queried chair surface.",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 2,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_02.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "bed",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 9838,
+    "sample_id": "test_a001639_n3_close",
+    "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+    "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "close",
+    "target_class": "storagefurniture",
+    "affordance": "open",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.8952265161217179,
+        "AUC_percent": 97.58800521512386,
+        "SIM_percent": 1.3765126466751099,
+        "MAE": 0.025222694501280785
+      },
+      "B": {
+        "aIoU_percent": 0.8952265161217179,
+        "AUC_percent": 97.58800521512386,
+        "SIM_percent": 1.3765126466751099,
+        "MAE": 0.025222694501280785
+      },
+      "C": {
+        "aIoU_percent": 31.51810004406836,
+        "AUC_percent": 99.97962842242502,
+        "SIM_percent": 8.119530975818634,
+        "MAE": 0.012393186800181866
+      },
+      "D": {
+        "aIoU_percent": 1.8229850031281212,
+        "AUC_percent": 98.39675684485005,
+        "SIM_percent": 1.8565885722637177,
+        "MAE": 0.024032020941376686
+      },
+      "E": {
+        "aIoU_percent": 79.3174078525641,
+        "AUC_percent": 100.0,
+        "SIM_percent": 36.864498257637024,
+        "MAE": 0.0021529183723032475
+      }
+    },
+    "xyz_sha256": "2f92b31974f1bd6b463074496076652915dde7475c75da0aaff19ab7cce2b3e6",
+    "gt_sha256": "cf516ccb7b015af861bb8a4721819aea33f1c33540c1733abc6a14b0ee1b4d10",
+    "file": "case_9838.bin",
+    "point_radius": 0.016829486393581828,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "scene",
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 1,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_01.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 1,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_01.png"
+      },
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 1,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_01.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "storagefurniture",
+        "target": true
+      },
+      {
+        "category": "bag",
+        "target": false
+      },
+      {
+        "category": "clock",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 8642,
+    "sample_id": "test_a001440_n2_moderate",
+    "query_en": "suppose there is water in the bottle ,and you want to pour the water out of the bottle. from which points on the bottle will the water flow out?",
+    "query_ko": "병에 물이 있고 그 물을 따라내려 한다면, 병의 어느 점에서 물이 흘러나올까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "moderate",
+    "target_class": "bottle",
+    "affordance": "pour",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.2720619941868793,
+        "AUC_percent": 61.64744803543966,
+        "SIM_percent": 3.1745433807373047,
+        "MAE": 0.06595822423696518
+      },
+      "B": {
+        "aIoU_percent": 0.2720619941868793,
+        "AUC_percent": 61.64744803543966,
+        "SIM_percent": 3.1745433807373047,
+        "MAE": 0.06595822423696518
+      },
+      "C": {
+        "aIoU_percent": 78.01880161423077,
+        "AUC_percent": 99.99071799711965,
+        "SIM_percent": 73.99514317512512,
+        "MAE": 0.01548480149358511
+      },
+      "D": {
+        "aIoU_percent": 0.16338436368088408,
+        "AUC_percent": 43.96660042247768,
+        "SIM_percent": 1.0443871840834618,
+        "MAE": 0.07655301690101624
+      },
+      "E": {
+        "aIoU_percent": 76.23942031005477,
+        "AUC_percent": 99.99618949355438,
+        "SIM_percent": 71.71357870101929,
+        "MAE": 0.016540680080652237
+      }
+    },
+    "xyz_sha256": "de2150b5daea82a4bad30b67ff217245c5a35816f7d949c59af988be2eadccf8",
+    "gt_sha256": "a22556746bf61099c011329e9a685d3aacad871ef434ed53859f1af4ba52a7b4",
+    "file": "case_8642.bin",
+    "point_radius": 0.02003489961465467,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 2,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_02.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 2,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_02.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "refrigerator",
+        "target": false
+      },
+      {
+        "category": "bottle",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 9931,
+    "sample_id": "test_a001655_n2_close",
+    "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+    "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "storagefurniture",
+    "affordance": "open",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 10.974499337829416,
+        "AUC_percent": 90.11109946546483,
+        "SIM_percent": 2.3944415152072906,
+        "MAE": 0.02040303871035576
+      },
+      "B": {
+        "aIoU_percent": 10.974499337829416,
+        "AUC_percent": 90.11109946546483,
+        "SIM_percent": 2.3944415152072906,
+        "MAE": 0.02040303871035576
+      },
+      "C": {
+        "aIoU_percent": 74.75896263281903,
+        "AUC_percent": 100.0,
+        "SIM_percent": 40.2312695980072,
+        "MAE": 0.0024805597495287657
+      },
+      "D": {
+        "aIoU_percent": 9.374444422139048,
+        "AUC_percent": 91.5050833245991,
+        "SIM_percent": 2.7287455275654793,
+        "MAE": 0.01934940367937088
+      },
+      "E": {
+        "aIoU_percent": 83.77342587425595,
+        "AUC_percent": 100.0,
+        "SIM_percent": 59.58457589149475,
+        "MAE": 0.0012008947087451816
+      }
+    },
+    "xyz_sha256": "1a1d5d39b3ddcfe203343c3214760cacfd448a3e6d01608a67f8c5c5555fcaa8",
+    "gt_sha256": "c46ffbcba9a91b81e64c5094abc4a52d37b2ad51089755b1f519928be0326369",
+    "file": "case_9931.bin",
+    "point_radius": 0.014167925975689185,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 3,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_03.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 3,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_03.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "storagefurniture",
+        "target": true
+      },
+      {
+        "category": "keyboard",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 10321,
+    "sample_id": "test_a001720_n2_close",
+    "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+    "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "storagefurniture",
+    "affordance": "open",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 3.474085757819119,
+        "AUC_percent": 87.8209838165753,
+        "SIM_percent": 1.642727293074131,
+        "MAE": 0.04712126776576042
+      },
+      "B": {
+        "aIoU_percent": 3.474085757819119,
+        "AUC_percent": 87.8209838165753,
+        "SIM_percent": 1.642727293074131,
+        "MAE": 0.04712126776576042
+      },
+      "C": {
+        "aIoU_percent": 72.83335600159012,
+        "AUC_percent": 99.88225098438177,
+        "SIM_percent": 70.61667442321777,
+        "MAE": 0.0015735906781628728
+      },
+      "D": {
+        "aIoU_percent": 1.6818125916934208,
+        "AUC_percent": 80.51395090337044,
+        "SIM_percent": 1.028018444776535,
+        "MAE": 0.0755547434091568
+      },
+      "E": {
+        "aIoU_percent": 76.13199853552678,
+        "AUC_percent": 99.89449688200607,
+        "SIM_percent": 74.14077520370483,
+        "MAE": 0.0014277721056714654
+      }
+    },
+    "xyz_sha256": "e6baf2410a9e0376ec82920ad6fff823f5523a3c72e3d93ad065514cc18ed910",
+    "gt_sha256": "71f53abf916821d21f74581c580051077c281af3bce172d5189e859451d7b3e9",
+    "file": "case_10321.bin",
+    "point_radius": 0.01593055917482638,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 4,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_04.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 4,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_04.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "storagefurniture",
+        "target": true
+      },
+      {
+        "category": "keyboard",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 90,
+    "sample_id": "test_a000015_n2_touch",
+    "query_en": "if you want to pull the door ,which points on the door will you pull with your finger ?",
+    "query_ko": "문을 당기려면, 손가락으로 문의 어느 점을 당길까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "touch",
+    "target_class": "door",
+    "affordance": "pull",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.4456190349833503,
+        "AUC_percent": 90.68988066045446,
+        "SIM_percent": 1.4132780954241753,
+        "MAE": 0.024707334116101265
+      },
+      "B": {
+        "aIoU_percent": 0.4456190349833503,
+        "AUC_percent": 90.68988066045446,
+        "SIM_percent": 1.4132780954241753,
+        "MAE": 0.024707334116101265
+      },
+      "C": {
+        "aIoU_percent": 66.51742877622473,
+        "AUC_percent": 100.0,
+        "SIM_percent": 44.191861152648926,
+        "MAE": 0.004810376092791557
+      },
+      "D": {
+        "aIoU_percent": 0.5677114945586614,
+        "AUC_percent": 93.56233992697946,
+        "SIM_percent": 1.7608052119612694,
+        "MAE": 0.026110626757144928
+      },
+      "E": {
+        "aIoU_percent": 72.87688292041616,
+        "AUC_percent": 100.0,
+        "SIM_percent": 62.83899545669556,
+        "MAE": 0.002562644425779581
+      }
+    },
+    "xyz_sha256": "b7da88b31ccab3d5b77c1c501ddbf907b34c645ea4b998d37c89e1d726322db8",
+    "gt_sha256": "61b1e1c30812ad67ed4f9be046915fc812dc2e65c70bc271f3fbc648f0713d2e",
+    "file": "case_90.bin",
+    "point_radius": 0.012297697633897889,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 5,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_05.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 5,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_05.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "faucet",
+        "target": false
+      },
+      {
+        "category": "door",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 8583,
+    "sample_id": "test_a001430_n3_touch",
+    "query_en": "suppose there is water in the bottle ,and you want to pour the water out of the bottle. from which points on the bottle will the water flow out?",
+    "query_ko": "병에 물이 있고 그 물을 따라내려 한다면, 병의 어느 점에서 물이 흘러나올까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "touch",
+    "target_class": "bottle",
+    "affordance": "pour",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.11230468749999999,
+        "AUC_percent": 35.058600819470385,
+        "SIM_percent": 0.22888579405844212,
+        "MAE": 0.06996884942054749
+      },
+      "B": {
+        "aIoU_percent": 0.11230468749999999,
+        "AUC_percent": 35.058600819470385,
+        "SIM_percent": 0.22888579405844212,
+        "MAE": 0.06996884942054749
+      },
+      "C": {
+        "aIoU_percent": 69.02887674853916,
+        "AUC_percent": 99.98702987833423,
+        "SIM_percent": 61.35672330856323,
+        "MAE": 0.01415153220295906
+      },
+      "D": {
+        "aIoU_percent": 0.11230468749999999,
+        "AUC_percent": 27.185073380725548,
+        "SIM_percent": 0.105142907705158,
+        "MAE": 0.0701998695731163
+      },
+      "E": {
+        "aIoU_percent": 71.26072861771708,
+        "AUC_percent": 99.99348477609347,
+        "SIM_percent": 66.40517711639404,
+        "MAE": 0.011848793365061283
+      }
+    },
+    "xyz_sha256": "329584b5b317278269dba17e84d0fb080833117d56342de8157b1d4563274f17",
+    "gt_sha256": "f7f7f8f4397962ed1ca55a36ab14bb0482007b8e244f0e340bd69661310bb671",
+    "file": "case_8583.bin",
+    "point_radius": 0.009424061120990495,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 6,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_06.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 6,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_06.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "bottle",
+        "target": true
+      },
+      {
+        "category": "faucet",
+        "target": false
+      },
+      {
+        "category": "scissors",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 92,
+    "sample_id": "test_a000015_n2_moderate",
+    "query_en": "if you want to pull the door ,which points on the door will you pull with your finger ?",
+    "query_ko": "문을 당기려면, 손가락으로 문의 어느 점을 당길까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "moderate",
+    "target_class": "door",
+    "affordance": "pull",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 4.840051212033234,
+        "AUC_percent": 97.84684758323796,
+        "SIM_percent": 6.830070912837982,
+        "MAE": 0.0240340493619442
+      },
+      "B": {
+        "aIoU_percent": 4.840051212033234,
+        "AUC_percent": 97.84684758323796,
+        "SIM_percent": 6.830070912837982,
+        "MAE": 0.0240340493619442
+      },
+      "C": {
+        "aIoU_percent": 66.98152776241784,
+        "AUC_percent": 100.0,
+        "SIM_percent": 32.68851339817047,
+        "MAE": 0.00782501045614481
+      },
+      "D": {
+        "aIoU_percent": 4.412175337780008,
+        "AUC_percent": 97.63296278131983,
+        "SIM_percent": 6.130468100309372,
+        "MAE": 0.026480432599782944
+      },
+      "E": {
+        "aIoU_percent": 75.21083496353336,
+        "AUC_percent": 100.0,
+        "SIM_percent": 51.186877489089966,
+        "MAE": 0.003954547923058271
+      }
+    },
+    "xyz_sha256": "f28a7e0b9371fe8eae152cd646d33421281d9a44e99b854fd8d3facef4c01438",
+    "gt_sha256": "61b1e1c30812ad67ed4f9be046915fc812dc2e65c70bc271f3fbc648f0713d2e",
+    "file": "case_92.bin",
+    "point_radius": 0.012691676975047547,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 7,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_07.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 7,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_07.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "faucet",
+        "target": false
+      },
+      {
+        "category": "door",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 2359,
+    "sample_id": "test_a000393_n2_close",
+    "query_en": "if you want to grab the bag, at which points will your palm position be ?",
+    "query_ko": "가방을 잡으려면, 손바닥은 어느 점에 위치하게 될까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "bag",
+    "affordance": "grasp",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.15721486986589686,
+        "AUC_percent": 54.146754713702315,
+        "SIM_percent": 0.6880764849483967,
+        "MAE": 0.11069433391094208
+      },
+      "B": {
+        "aIoU_percent": 0.15721486986589686,
+        "AUC_percent": 54.146754713702315,
+        "SIM_percent": 0.6880764849483967,
+        "MAE": 0.11069433391094208
+      },
+      "C": {
+        "aIoU_percent": 70.65955055295412,
+        "AUC_percent": 99.89428563153474,
+        "SIM_percent": 32.50167369842529,
+        "MAE": 0.015862826257944107
+      },
+      "D": {
+        "aIoU_percent": 0.16539076459419874,
+        "AUC_percent": 56.99778434268833,
+        "SIM_percent": 0.8007066324353218,
+        "MAE": 0.11107563227415085
+      },
+      "E": {
+        "aIoU_percent": 70.34956690635347,
+        "AUC_percent": 99.90550873229647,
+        "SIM_percent": 34.29311513900757,
+        "MAE": 0.014761492609977722
+      }
+    },
+    "xyz_sha256": "40f26802daccedda5bb5e93e2670e0ee149f16d7dd000a6af2e7a1ce0a427c78",
+    "gt_sha256": "ee96a5bac28172b647705551adb124c288ded6a40ccb51c71389f28e4fb9eb4c",
+    "file": "case_2359.bin",
+    "point_radius": 0.016207481982765146,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 8,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_08.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 8,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_08.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "bag",
+        "target": true
+      },
+      {
+        "category": "microwave",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 8641,
+    "sample_id": "test_a001440_n2_close",
+    "query_en": "suppose there is water in the bottle ,and you want to pour the water out of the bottle. from which points on the bottle will the water flow out?",
+    "query_ko": "병에 물이 있고 그 물을 따라내려 한다면, 병의 어느 점에서 물이 흘러나올까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "bottle",
+    "affordance": "pour",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 0.18218239999485172,
+        "AUC_percent": 59.159773558211825,
+        "SIM_percent": 1.6179472208023071,
+        "MAE": 0.07018183171749115
+      },
+      "B": {
+        "aIoU_percent": 0.18218239999485172,
+        "AUC_percent": 59.159773558211825,
+        "SIM_percent": 1.6179472208023071,
+        "MAE": 0.07018183171749115
+      },
+      "C": {
+        "aIoU_percent": 69.87381279925955,
+        "AUC_percent": 99.99560326179353,
+        "SIM_percent": 60.852694511413574,
+        "MAE": 0.024070771411061287
+      },
+      "D": {
+        "aIoU_percent": 0.157470703125,
+        "AUC_percent": 44.90955420982799,
+        "SIM_percent": 0.5724670831114054,
+        "MAE": 0.08004601299762726
+      },
+      "E": {
+        "aIoU_percent": 69.12687479302099,
+        "AUC_percent": 99.98856848066315,
+        "SIM_percent": 61.823952198028564,
+        "MAE": 0.023194478824734688
+      }
+    },
+    "xyz_sha256": "902e370b820e1efbc57172f053fc4899394ed5a0feb2950393f6360e6a225bcd",
+    "gt_sha256": "a22556746bf61099c011329e9a685d3aacad871ef434ed53859f1af4ba52a7b4",
+    "file": "case_8641.bin",
+    "point_radius": 0.018545676411615447,
+    "tag": "Scene learning · improvement",
+    "before": "B",
+    "after": "C",
+    "observation": "",
+    "groups": [
+      "scene"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "high",
+        "ordinal": 10,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_10.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "high",
+        "ordinal": 10,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_10.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "refrigerator",
+        "target": false
+      },
+      {
+        "category": "bottle",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 5635,
+    "sample_id": "test_a000939_n2_close",
+    "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+    "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "chair",
+    "affordance": "sit",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 23.592082543394778,
+        "AUC_percent": 97.41786893658973,
+        "SIM_percent": 47.8275865316391,
+        "MAE": 0.06166284531354904
+      },
+      "B": {
+        "aIoU_percent": 23.592082543394778,
+        "AUC_percent": 97.41786893658973,
+        "SIM_percent": 47.8275865316391,
+        "MAE": 0.06166284531354904
+      },
+      "C": {
+        "aIoU_percent": 4.6117866758634625,
+        "AUC_percent": 90.16174293651798,
+        "SIM_percent": 16.069291532039642,
+        "MAE": 0.07959944754838943
+      },
+      "D": {
+        "aIoU_percent": 30.5351845537034,
+        "AUC_percent": 98.43178453825503,
+        "SIM_percent": 54.6573281288147,
+        "MAE": 0.05074544623494148
+      },
+      "E": {
+        "aIoU_percent": 48.14739845486552,
+        "AUC_percent": 99.32925583274448,
+        "SIM_percent": 58.00042152404785,
+        "MAE": 0.03610062971711159
+      }
+    },
+    "xyz_sha256": "89769b1efa14b3a72effdc23181400f538a028a6a5eca34b52886842952473b0",
+    "gt_sha256": "41f4e9a24e2fb980de7c3e7b3971f5a0179ff71f3fa5b8d7c34f3030fbab19e9",
+    "file": "case_5635.bin",
+    "point_radius": 0.02216509429123837,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 3,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_03.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "bed",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 7786,
+    "sample_id": "test_a001297_n3_close",
+    "query_en": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+    "query_ko": "의자에 물건을 올려놓으려면, 의자의 어느 점에 놓을까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "close",
+    "target_class": "chair",
+    "affordance": "support",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 12.221795165729263,
+        "AUC_percent": 93.41119594093291,
+        "SIM_percent": 33.01355242729187,
+        "MAE": 0.1201949492096901
+      },
+      "B": {
+        "aIoU_percent": 12.221795165729263,
+        "AUC_percent": 93.41119594093291,
+        "SIM_percent": 33.01355242729187,
+        "MAE": 0.1201949492096901
+      },
+      "C": {
+        "aIoU_percent": 0.678468152771216,
+        "AUC_percent": 77.3413110595218,
+        "SIM_percent": 6.085574254393578,
+        "MAE": 0.07631569355726242
+      },
+      "D": {
+        "aIoU_percent": 15.494695567426458,
+        "AUC_percent": 95.59260943445899,
+        "SIM_percent": 37.51559555530548,
+        "MAE": 0.10378694534301758
+      },
+      "E": {
+        "aIoU_percent": 41.96393486317603,
+        "AUC_percent": 99.43570351578393,
+        "SIM_percent": 69.12674307823181,
+        "MAE": 0.029139479622244835
+      }
+    },
+    "xyz_sha256": "80901b2b353de7f7e1b193672ae3828d7574dbc08b23adc4d7bf38ac7f298196",
+    "gt_sha256": "cc0400645a30ff2c7aaeb4014f0ba480059d1e25d7e53996c3893604a7e7cc21",
+    "file": "case_7786.bin",
+    "point_radius": 0.010642227200463636,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 4,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_04.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "display",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      },
+      {
+        "category": "vase",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 9837,
+    "sample_id": "test_a001639_n3_touch",
+    "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+    "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "touch",
+    "target_class": "storagefurniture",
+    "affordance": "open",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 2.8393533920305325,
+        "AUC_percent": 97.34965775749674,
+        "SIM_percent": 1.7305023968219757,
+        "MAE": 0.019971555098891258
+      },
+      "B": {
+        "aIoU_percent": 2.8393533920305325,
+        "AUC_percent": 97.34965775749674,
+        "SIM_percent": 1.7305023968219757,
+        "MAE": 0.019971555098891258
+      },
+      "C": {
+        "aIoU_percent": 13.888682339444166,
+        "AUC_percent": 99.88591916558019,
+        "SIM_percent": 6.511624902486801,
+        "MAE": 0.016575098037719727
+      },
+      "D": {
+        "aIoU_percent": 1.8889431822831166,
+        "AUC_percent": 97.25696707953064,
+        "SIM_percent": 1.66473388671875,
+        "MAE": 0.02754743956029415
+      },
+      "E": {
+        "aIoU_percent": 51.9921864267483,
+        "AUC_percent": 100.0,
+        "SIM_percent": 21.516478061676025,
+        "MAE": 0.004490179941058159
+      }
+    },
+    "xyz_sha256": "129ba500ea317d2cec8f959c544ad84fbd05b998618caf0af2ebea8d25b9ea9f",
+    "gt_sha256": "cf516ccb7b015af861bb8a4721819aea33f1c33540c1733abc6a14b0ee1b4d10",
+    "file": "case_9837.bin",
+    "point_radius": 0.017213200371325073,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 5,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_05.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "storagefurniture",
+        "target": true
+      },
+      {
+        "category": "bag",
+        "target": false
+      },
+      {
+        "category": "clock",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 9839,
+    "sample_id": "test_a001639_n3_moderate",
+    "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+    "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "moderate",
+    "target_class": "storagefurniture",
+    "affordance": "open",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 14.991667173911944,
+        "AUC_percent": 97.81311114732725,
+        "SIM_percent": 1.7056485638022423,
+        "MAE": 0.03502725064754486
+      },
+      "B": {
+        "aIoU_percent": 14.991667173911944,
+        "AUC_percent": 97.81311114732725,
+        "SIM_percent": 1.7056485638022423,
+        "MAE": 0.03502725064754486
+      },
+      "C": {
+        "aIoU_percent": 43.456603879201886,
+        "AUC_percent": 100.0,
+        "SIM_percent": 12.205646932125092,
+        "MAE": 0.008444126695394516
+      },
+      "D": {
+        "aIoU_percent": 8.040408322872254,
+        "AUC_percent": 97.62161831812254,
+        "SIM_percent": 1.4872046187520027,
+        "MAE": 0.04475339129567146
+      },
+      "E": {
+        "aIoU_percent": 79.970134755291,
+        "AUC_percent": 99.99999999999999,
+        "SIM_percent": 48.34022521972656,
+        "MAE": 0.0013432452687993646
+      }
+    },
+    "xyz_sha256": "8072cb6ef12d0984394d43f13761313a07aac35f88fb010337d17157646a30b0",
+    "gt_sha256": "cf516ccb7b015af861bb8a4721819aea33f1c33540c1733abc6a14b0ee1b4d10",
+    "file": "case_9839.bin",
+    "point_radius": 0.01458973797871079,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 6,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_06.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "storagefurniture",
+        "target": true
+      },
+      {
+        "category": "bag",
+        "target": false
+      },
+      {
+        "category": "clock",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 8022,
+    "sample_id": "test_a001337_n2_touch",
+    "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+    "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "touch",
+    "target_class": "chair",
+    "affordance": "sit",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 5.8637168459465805,
+        "AUC_percent": 90.37794768212741,
+        "SIM_percent": 44.84349489212036,
+        "MAE": 0.08972261101007462
+      },
+      "B": {
+        "aIoU_percent": 5.8637168459465805,
+        "AUC_percent": 90.37794768212741,
+        "SIM_percent": 44.84349489212036,
+        "MAE": 0.08972261101007462
+      },
+      "C": {
+        "aIoU_percent": 1.4656296587389765,
+        "AUC_percent": 82.18082008451158,
+        "SIM_percent": 9.35027152299881,
+        "MAE": 0.13002851605415344
+      },
+      "D": {
+        "aIoU_percent": 4.215871047075328,
+        "AUC_percent": 89.31981808944349,
+        "SIM_percent": 43.58725845813751,
+        "MAE": 0.07605213671922684
+      },
+      "E": {
+        "aIoU_percent": 32.39264601823753,
+        "AUC_percent": 98.93542670912898,
+        "SIM_percent": 66.84744358062744,
+        "MAE": 0.04672158882021904
+      }
+    },
+    "xyz_sha256": "43f166d4e8121817debf1ea86204903d11d1cc719c33c21f750eaefc8ab188ac",
+    "gt_sha256": "8ffa2ec329f998824a29e2f803da84eeb290b0c08e87f4a3f004bf6555b986c8",
+    "file": "case_8022.bin",
+    "point_radius": 0.017584468219351817,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 7,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_07.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "chair",
+        "target": true
+      },
+      {
+        "category": "laptop",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 7785,
+    "sample_id": "test_a001297_n3_touch",
+    "query_en": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+    "query_ko": "의자에 물건을 올려놓으려면, 의자의 어느 점에 놓을까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "touch",
+    "target_class": "chair",
+    "affordance": "support",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 15.514842313906566,
+        "AUC_percent": 96.27867793121605,
+        "SIM_percent": 36.59765124320984,
+        "MAE": 0.10227895528078079
+      },
+      "B": {
+        "aIoU_percent": 15.514842313906566,
+        "AUC_percent": 96.27867793121605,
+        "SIM_percent": 36.59765124320984,
+        "MAE": 0.10227895528078079
+      },
+      "C": {
+        "aIoU_percent": 0.5110618799814436,
+        "AUC_percent": 78.60268530263504,
+        "SIM_percent": 5.560529977083206,
+        "MAE": 0.07422631233930588
+      },
+      "D": {
+        "aIoU_percent": 19.585696489998615,
+        "AUC_percent": 97.4729914079889,
+        "SIM_percent": 41.83109998703003,
+        "MAE": 0.0868927612900734
+      },
+      "E": {
+        "aIoU_percent": 30.38402330778674,
+        "AUC_percent": 99.4234018620013,
+        "SIM_percent": 52.79180407524109,
+        "MAE": 0.03507664054632187
+      }
+    },
+    "xyz_sha256": "4632090078547cf294620373314f8fe18e57a0de313724d821a3212b58d160e4",
+    "gt_sha256": "cc0400645a30ff2c7aaeb4014f0ba480059d1e25d7e53996c3893604a7e7cc21",
+    "file": "case_7785.bin",
+    "point_radius": 0.010908993405054163,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 8,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_08.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "display",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      },
+      {
+        "category": "vase",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 7779,
+    "sample_id": "test_a001296_n3_touch",
+    "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+    "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "touch",
+    "target_class": "chair",
+    "affordance": "sit",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 19.289562531641575,
+        "AUC_percent": 96.74943570086108,
+        "SIM_percent": 40.61485230922699,
+        "MAE": 0.11248788982629776
+      },
+      "B": {
+        "aIoU_percent": 19.289562531641575,
+        "AUC_percent": 96.74943570086108,
+        "SIM_percent": 40.61485230922699,
+        "MAE": 0.11248788982629776
+      },
+      "C": {
+        "aIoU_percent": 18.240817052039777,
+        "AUC_percent": 96.19485117674562,
+        "SIM_percent": 38.96428346633911,
+        "MAE": 0.05317876860499382
+      },
+      "D": {
+        "aIoU_percent": 22.37404458213634,
+        "AUC_percent": 97.47121996984211,
+        "SIM_percent": 45.36830186843872,
+        "MAE": 0.08976038545370102
+      },
+      "E": {
+        "aIoU_percent": 47.57811357946998,
+        "AUC_percent": 99.54140051460365,
+        "SIM_percent": 72.94921875,
+        "MAE": 0.03065488673746586
+      }
+    },
+    "xyz_sha256": "4632090078547cf294620373314f8fe18e57a0de313724d821a3212b58d160e4",
+    "gt_sha256": "5f7c2b8365f340a63b280e601c0073f37417aeaea668095c41aa071982672445",
+    "file": "case_7779.bin",
+    "point_radius": 0.010908993405054163,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 9,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_09.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "display",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      },
+      {
+        "category": "vase",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 9835,
+    "sample_id": "test_a001639_n2_close",
+    "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+    "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "close",
+    "target_class": "storagefurniture",
+    "affordance": "open",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 11.58257467159359,
+        "AUC_percent": 98.47877935420743,
+        "SIM_percent": 4.802798852324486,
+        "MAE": 0.01751282624900341
+      },
+      "B": {
+        "aIoU_percent": 11.58257467159359,
+        "AUC_percent": 98.47877935420743,
+        "SIM_percent": 4.802798852324486,
+        "MAE": 0.01751282624900341
+      },
+      "C": {
+        "aIoU_percent": 49.88478858850378,
+        "AUC_percent": 100.0,
+        "SIM_percent": 7.556358724832535,
+        "MAE": 0.021748526021838188
+      },
+      "D": {
+        "aIoU_percent": 6.384414433724113,
+        "AUC_percent": 95.84148727984343,
+        "SIM_percent": 2.841723710298538,
+        "MAE": 0.026466958224773407
+      },
+      "E": {
+        "aIoU_percent": 76.85049434072872,
+        "AUC_percent": 100.0,
+        "SIM_percent": 34.323662519454956,
+        "MAE": 0.0036582285538315773
+      }
+    },
+    "xyz_sha256": "86e8f3c6c0188c756b99b460015351a9e326722e08a73f567e322f2b828d9f84",
+    "gt_sha256": "9a7fecea132ea8440248f06bb14c749a97a8b81e343a0639d5231b9c1262a1a6",
+    "file": "case_9835.bin",
+    "point_radius": 0.02441898009473097,
+    "tag": "Local refinement · improvement",
+    "before": "C",
+    "after": "E",
+    "observation": "",
+    "groups": [
+      "local"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "high",
+        "ordinal": 10,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_10.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "storagefurniture",
+        "target": true
+      },
+      {
+        "category": "bag",
+        "target": false
+      }
+    ]
+  },
+  {
+    "index": 8724,
+    "sample_id": "test_a001454_n2_touch",
+    "query_en": "if you grab the bottle ,at which points on the bottle handle will your palm touch ?",
+    "query_ko": "병을 잡는다면, 손바닥이 병 손잡이의 어느 점에 닿을까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "touch",
+    "target_class": "bottle",
+    "affordance": "grasp",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 42.41176668220207,
+        "AUC_percent": 89.30352610276464,
+        "SIM_percent": 51.77265405654907,
+        "MAE": 0.06978621333837509
+      },
+      "B": {
+        "aIoU_percent": 42.41176668220207,
+        "AUC_percent": 89.30352610276464,
+        "SIM_percent": 51.77265405654907,
+        "MAE": 0.06978621333837509
+      },
+      "C": {
+        "aIoU_percent": 0.2977129673853712,
+        "AUC_percent": 46.31377055178248,
+        "SIM_percent": 5.014703422784805,
+        "MAE": 0.15321418642997742
+      },
+      "D": {
+        "aIoU_percent": 47.232398213464705,
+        "AUC_percent": 91.82330612151563,
+        "SIM_percent": 52.44930386543274,
+        "MAE": 0.06267813593149185
+      },
+      "E": {
+        "aIoU_percent": 0.29750832225576784,
+        "AUC_percent": 46.51145640392399,
+        "SIM_percent": 4.463727027177811,
+        "MAE": 0.15035882592201233
+      }
+    },
+    "xyz_sha256": "097606ff790ec7a92123eec9c02e6e70339ee1e5db28780107e59703228e1d27",
+    "gt_sha256": "8cb8f87a082d92d3fe6b68cae1c2e9f15a4bd9efec5a34fd6ac4ed1d141b7b56",
+    "file": "case_8724.bin",
+    "point_radius": 0.013937812679322013,
+    "tag": "Scene learning · failure",
+    "before": "B",
+    "after": "C",
+    "observation": "Scene adaptation loses the bottle response and activates the neighboring knife blade. The model with local refinement also retains this failure.",
+    "groups": [
+      "failures"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "low",
+        "ordinal": 1,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_01.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "low",
+        "ordinal": 1,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_01.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "knife",
+        "target": false
+      },
+      {
+        "category": "bottle",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 13836,
+    "sample_id": "test_a002306_n2_touch",
+    "query_en": "if you want to grab this hat ,which points on the hat will your palm touch ?",
+    "query_ko": "이 모자를 잡으려면, 손바닥이 모자의 어느 점에 닿을까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "touch",
+    "target_class": "hat",
+    "affordance": "grasp",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 38.88605850081338,
+        "AUC_percent": 99.42196185547249,
+        "SIM_percent": 48.064422607421875,
+        "MAE": 0.07561425119638443
+      },
+      "B": {
+        "aIoU_percent": 38.88605850081338,
+        "AUC_percent": 99.42196185547249,
+        "SIM_percent": 48.064422607421875,
+        "MAE": 0.07561425119638443
+      },
+      "C": {
+        "aIoU_percent": 0.19219808787485582,
+        "AUC_percent": 59.44713710671158,
+        "SIM_percent": 2.781817875802517,
+        "MAE": 0.07678396999835968
+      },
+      "D": {
+        "aIoU_percent": 39.79705953946825,
+        "AUC_percent": 99.51532079191654,
+        "SIM_percent": 51.12164616584778,
+        "MAE": 0.06076477840542793
+      },
+      "E": {
+        "aIoU_percent": 0.19784619308419243,
+        "AUC_percent": 59.221997453380425,
+        "SIM_percent": 2.8664089739322662,
+        "MAE": 0.07631687819957733
+      }
+    },
+    "xyz_sha256": "1d75f231cb2a61eee624eb69f47001dfd0a830d1185d120a0e7986021975429c",
+    "gt_sha256": "8c48cccb6188e005b704a1de0ed92ee7ba14ee1b68472d019e909ab37ddce3e9",
+    "file": "case_13836.bin",
+    "point_radius": 0.017005031301932327,
+    "tag": "Scene learning · failure",
+    "before": "B",
+    "after": "C",
+    "observation": "The response shifts from the hat toward the trashcan rim.",
+    "groups": [
+      "failures"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "low",
+        "ordinal": 3,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_03.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "low",
+        "ordinal": 3,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_03.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "trashcan",
+        "target": false
+      },
+      {
+        "category": "hat",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 5044,
+    "sample_id": "test_a000840_n3_close",
+    "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+    "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+    "n_points": 6144,
+    "n_objects": 3,
+    "gap_key": "close",
+    "target_class": "chair",
+    "affordance": "sit",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 1.9110177475294217,
+        "AUC_percent": 76.22545680276357,
+        "SIM_percent": 7.930139452219009,
+        "MAE": 0.13596603274345398
+      },
+      "B": {
+        "aIoU_percent": 1.9110177475294217,
+        "AUC_percent": 76.22545680276357,
+        "SIM_percent": 7.930139452219009,
+        "MAE": 0.13596603274345398
+      },
+      "C": {
+        "aIoU_percent": 36.5205342573813,
+        "AUC_percent": 98.99989116545673,
+        "SIM_percent": 69.08981800079346,
+        "MAE": 0.029317786917090416
+      },
+      "D": {
+        "aIoU_percent": 1.4843558278605096,
+        "AUC_percent": 78.43612823127745,
+        "SIM_percent": 7.900889962911606,
+        "MAE": 0.10425955057144165
+      },
+      "E": {
+        "aIoU_percent": 6.657115505045611,
+        "AUC_percent": 91.24309202968361,
+        "SIM_percent": 22.959747910499573,
+        "MAE": 0.0720609501004219
+      }
+    },
+    "xyz_sha256": "303be8f8aac15c1f485483526984725a3db71d6ba57f568edfd1594da5cfe811",
+    "gt_sha256": "cfedbf7daef331267a76def50b76d3c58edecc6fae4693eb2827b3c14a57c218",
+    "file": "case_5044.bin",
+    "point_radius": 0.010245758712564446,
+    "tag": "Local refinement · failure",
+    "before": "C",
+    "after": "E",
+    "observation": "The chair-seat response weakens while the laptop keyboard becomes more active.",
+    "groups": [
+      "failures"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "low",
+        "ordinal": 2,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_low_02.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "laptop",
+        "target": false
+      },
+      {
+        "category": "vase",
+        "target": false
+      },
+      {
+        "category": "chair",
+        "target": true
+      }
+    ]
+  },
+  {
+    "index": 1346,
+    "sample_id": "test_a000224_n2_moderate",
+    "query_en": "if you pour water into the vase ,which points will the water first touch when it falls into the vase ?",
+    "query_ko": "꽃병에 물을 부으면, 떨어지는 물이 꽃병 안의 어느 점에 먼저 닿을까?",
+    "n_points": 4096,
+    "n_objects": 2,
+    "gap_key": "moderate",
+    "target_class": "vase",
+    "affordance": "contain",
+    "metrics": {
+      "A": {
+        "aIoU_percent": 36.82142673166695,
+        "AUC_percent": 99.67243644888968,
+        "SIM_percent": 60.24155616760254,
+        "MAE": 0.048233143985271454
+      },
+      "B": {
+        "aIoU_percent": 36.82142673166695,
+        "AUC_percent": 99.67243644888968,
+        "SIM_percent": 60.24155616760254,
+        "MAE": 0.048233143985271454
+      },
+      "C": {
+        "aIoU_percent": 26.42015244905845,
+        "AUC_percent": 99.6191817686226,
+        "SIM_percent": 33.84016752243042,
+        "MAE": 0.05817439407110214
+      },
+      "D": {
+        "aIoU_percent": 31.413038190260757,
+        "AUC_percent": 99.3699246556565,
+        "SIM_percent": 62.98514008522034,
+        "MAE": 0.04216461628675461
+      },
+      "E": {
+        "aIoU_percent": 2.623851693230561,
+        "AUC_percent": 87.09992027553781,
+        "SIM_percent": 6.57767653465271,
+        "MAE": 0.11458519846200943
+      }
+    },
+    "xyz_sha256": "094a20da278e6f8e1d650d951546bd8f44a7a5c17e97406627e28d963d338e10",
+    "gt_sha256": "cfcf2350b9604d50246ae44246d24f73953b45e4c1db482a0e7a480a411c9e2d",
+    "file": "case_1346.bin",
+    "point_radius": 0.014333482000525739,
+    "tag": "Local refinement · failure",
+    "before": "C",
+    "after": "E",
+    "observation": "The response moves away from the vase opening toward the neighboring bowl rim.",
+    "groups": [
+      "failures"
+    ],
+    "selection_memberships": [
+      {
+        "collection": "AE_selected",
+        "group": "low",
+        "ordinal": 8,
+        "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_08.png"
+      },
+      {
+        "collection": "ABCDE_AE_selected",
+        "group": "low",
+        "ordinal": 8,
+        "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_08.png"
+      },
+      {
+        "collection": "ABCDE_CE_selected",
+        "group": "low",
+        "ordinal": 5,
+        "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_low_05.png"
+      }
+    ],
+    "objects": [
+      {
+        "category": "vase",
+        "target": true
+      },
+      {
+        "category": "bowl",
+        "target": false
+      }
+    ]
+  }
+]

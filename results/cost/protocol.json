@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-12-08T17:12:55.421732+00:00",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "physical_gpu": "0",
+  "batch_size": 1,
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "python": "3.13.9",
+  "cpu_threads": 4,
+  "interop_threads": 1,
+  "warmup": 3,
+  "repeats": 10,
+  "precision": "FP32 model/input, CUDA BF16 autocast, TF32 enabled; 원래 평가 코드와 동일",
+  "source_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+  "source_manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "inputs": [
+    {
+      "index": 0,
+      "sample_id": "test_a000000_n2_touch",
+      "n_objects": 2,
+      "n_points": 4096,
+      "geometry_id": "test_ec245748cbad16b1d747a43c11e738e9_n2_touch",
+      "gap_key": "touch",
+      "query_en": "if you were to open the door ,from which points on the door would you open it ?"
+    },
+    {
+      "index": 19,
+      "sample_id": "test_a000003_n2_close",
+      "n_objects": 2,
+      "n_points": 4096,
+      "geometry_id": "test_592cafaa0c19ca2a2350bbd39dd26be2_n2_close",
+      "gap_key": "close",
+      "query_en": "if you were to open the door ,from which points on the door would you open it ?"
+    },
+    {
+      "index": 38,
+      "sample_id": "test_a000006_n2_moderate",
+      "n_objects": 2,
+      "n_points": 4096,
+      "geometry_id": "test_55941165e4a7ffce368b7a773edbca80_n2_moderate",
+      "gap_key": "moderate",
+      "query_en": "if you want to push the door ,at which points on the door will your palm touch ?"
+    },
+    {
+      "index": 3,
+      "sample_id": "test_a000000_n3_touch",
+      "n_objects": 3,
+      "n_points": 6144,
+      "geometry_id": "test_ec245748cbad16b1d747a43c11e738e9_n3_touch",
+      "gap_key": "touch",
+      "query_en": "if you were to open the door ,from which points on the door would you open it ?"
+    },
+    {
+      "index": 22,
+      "sample_id": "test_a000003_n3_close",
+      "n_objects": 3,
+      "n_points": 6144,
+      "geometry_id": "test_592cafaa0c19ca2a2350bbd39dd26be2_n3_close",
+      "gap_key": "close",
+      "query_en": "if you were to open the door ,from which points on the door would you open it ?"
+    },
+    {
+      "index": 41,
+      "sample_id": "test_a000006_n3_moderate",
+      "n_objects": 3,
+      "n_points": 6144,
+      "geometry_id": "test_55941165e4a7ffce368b7a773edbca80_n3_moderate",
+      "gap_key": "moderate",
+      "query_en": "if you want to push the door ,at which points on the door will your palm touch ?"
+    }
+  ],
+  "timing": "반복 전후 CUDA synchronize + perf_counter, CUDA events 보조 기록; warmup 제외",
+  "selection": "각 물체 수에서 touch/close/moderate 한 장면씩, 서로 다른 대상 형상; Test 점수 미사용",
+  "io": "모델/데이터 로딩, 입력 xyz의 최초 H2D, 디스크 I/O, metric 계산 제외",
+  "text": "매 호출 원문 질문 tokenizer + text encoder 실행; text feature cache 없음",
+  "memory": "PyTorch max_memory_allocated/reserved, 모델과 GPU상주 입력 포함; 드라이버 전체메모리와 다름",
+  "stages": {
+    "partfield": "PartField forward만; 모델 전체는 GPU에 상주하므로 peak는 전체모델 baseline을 포함",
+    "end_to_end": "PartField + text + decoder + sigmoid, E는 원래 forward의 CPU cKDTree 및 이웃 H2D 포함",
+    "cached_head": "GPU상주 FP16 cache를 FP32로 바꾼 feature + text + decoder + sigmoid; E 이웃 GPU상주, PF/kNN/I/O 제외",
+    "cached_head_online_knn": "GPU상주 feature + text + decoder + sigmoid; E 원래 CPU cKDTree/이웃 H2D 포함, PF/I/O 제외"
+  },
+  "limitations": [
+    "독립 학습 반복이 아닌 추론 반복; 대표 형상 6개의 시간 측정으로 전체 Test 평균시간을 의미하지 않음",
+    "다른 GPU의 실행으로 CPU/전력 공유 영향이 남을 수 있음",
+    "PartField 특징 캐시 추출시간은 별도 stage이며 cached_head를 end-to-end로 부르면 안 됨",
+    "학습시간은 신규 학습 없이 기존 관측값만 별도 보고"
+  ]
+}

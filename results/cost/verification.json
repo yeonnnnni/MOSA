@@ -1,0 +1,10 @@
+{
+  "finished": true,
+  "records": 84,
+  "validation_cases": 24,
+  "aggregate_rows": 28,
+  "all_source_partfield_sha_same_within_setting": true,
+  "all_neighbor_cache_exact_match": true,
+  "max_normalization_abs_error": 1.1920928955078125e-07,
+  "max_prediction_live_vs_cache_abs_error": 0.015643805265426636
+}

@@ -1,0 +1,117 @@
+{
+  "index": 2024,
+  "sample_id": "test_a000337_n2_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "knife",
+  "target_class_ko": "칼",
+  "affordance": "grasp",
+  "affordance_ko": "잡기",
+  "query_en": "if you want to grab this knife ,at which points on the handle will your palm touch ?",
+  "query_ko": "이 칼을 잡으려면, 손바닥이 손잡이의 어느 점에 닿을까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "display",
+      "class_ko": "모니터",
+      "target": false
+    },
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.8063133357002203,
+      "AUC_percent": 48.16641774461113,
+      "SIM_percent": 3.1856514513492584,
+      "MAE": 0.0960027426481247
+    },
+    "B": {
+      "aIoU_percent": 0.8063133357002203,
+      "AUC_percent": 48.16641774461113,
+      "SIM_percent": 3.1856514513492584,
+      "MAE": 0.0960027426481247
+    },
+    "C": {
+      "aIoU_percent": 25.81661590310983,
+      "AUC_percent": 97.42602536076473,
+      "SIM_percent": 38.21170926094055,
+      "MAE": 0.033650387078523636
+    },
+    "D": {
+      "aIoU_percent": 0.4638709502742898,
+      "AUC_percent": 41.950256932350044,
+      "SIM_percent": 2.0510241389274597,
+      "MAE": 0.08957195281982422
+    },
+    "E": {
+      "aIoU_percent": 27.50857210528112,
+      "AUC_percent": 96.93731126281864,
+      "SIM_percent": 38.89065980911255,
+      "MAE": 0.03483131527900696
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "random",
+      "ordinal": 10,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_random_10.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "random",
+      "ordinal": 10,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_random_10.png"
+    }
+  ],
+  "folder": "individual/seen_test_002024",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "cce8edef37758cbc4b5028c25773cd29ffaad248405084e2e862dc290cd8ba77",
+  "gt_sha256": "08835272ae96c721a5a154634b10cb79c374a311476d75edcaf98b148d802397",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

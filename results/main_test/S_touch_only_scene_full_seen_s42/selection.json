@@ -1,0 +1,140 @@
+{
+  "job_id": "test_S_touch_only_scene_full_seen_s42",
+  "condition": "S_touch_only_scene_full",
+  "setting": "seen",
+  "checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/S_touch_only_scene_full_seen_s42/ckpt/best.pt",
+  "checkpoint_sha256": "528131327193a08e85b8950a1c316ca87043566d4ae27847942099f59826af04",
+  "test_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+  "test_manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "selection_uses_test": false,
+  "source_run": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/S_touch_only_scene_full_seen_s42",
+  "training_results_sha256": "f37678f06c9a6193cf5b3ca430789c5f146c14692cee8184f93b18c6446006dc",
+  "selected_epoch": 12,
+  "selection_metric": "Quick Val 1,200개 aIoU 최대 (epoch 0 포함)",
+  "selected_quick_val_aIoU": 15.718811329225074,
+  "full_val": {
+    "overall": {
+      "aIoU": 16.687236279291906,
+      "AUC": 91.55502080627656,
+      "SIM": 55.036259341914985,
+      "MAE": 0.04826477822741949,
+      "n": 7290
+    },
+    "loss": 1.0285774155735805,
+    "seconds": 34.23590031199274,
+    "groups": {
+      "n2": {
+        "aIoU": 17.447675374665668,
+        "AUC": 90.93977611826382,
+        "SIM": 57.59461491751971,
+        "MAE": 0.05444385073494565,
+        "n": 3645
+      },
+      "n3": {
+        "aIoU": 15.92679718391815,
+        "AUC": 92.17026549428931,
+        "SIM": 52.47790376631025,
+        "MAE": 0.04208570571989332,
+        "n": 3645
+      }
+    },
+    "by_gap": {
+      "close": {
+        "aIoU": 16.73301588517497,
+        "AUC": 91.65231868558557,
+        "SIM": 55.33508958361519,
+        "MAE": 0.04807638925379966,
+        "n": 2430
+      },
+      "moderate": {
+        "aIoU": 16.585743788049907,
+        "AUC": 91.5433747532493,
+        "SIM": 54.98777230203286,
+        "MAE": 0.04830294338856448,
+        "n": 2430
+      },
+      "touch": {
+        "aIoU": 16.742949164650835,
+        "AUC": 91.46936897999481,
+        "SIM": 54.78591614009689,
+        "MAE": 0.04841500203989431,
+        "n": 2430
+      }
+    },
+    "by_condition": {
+      "n2_close": {
+        "aIoU": 17.439422715913807,
+        "AUC": 90.99019422155231,
+        "SIM": 57.83162077375278,
+        "MAE": 0.05418778918333804,
+        "n": 1215
+      },
+      "n2_moderate": {
+        "aIoU": 17.399270514115695,
+        "AUC": 90.9283074533408,
+        "SIM": 57.47314592674873,
+        "MAE": 0.05485542331771435,
+        "n": 1215
+      },
+      "n2_touch": {
+        "aIoU": 17.504332893967494,
+        "AUC": 90.90082667989832,
+        "SIM": 57.47907805205763,
+        "MAE": 0.054288339703784556,
+        "n": 1215
+      },
+      "n3_close": {
+        "aIoU": 16.026609054436143,
+        "AUC": 92.31444314961884,
+        "SIM": 52.838558393477605,
+        "MAE": 0.041964989324261286,
+        "n": 1215
+      },
+      "n3_moderate": {
+        "aIoU": 15.77221706198412,
+        "AUC": 92.15844205315781,
+        "SIM": 52.502398677317,
+        "MAE": 0.04175046345941462,
+        "n": 1215
+      },
+      "n3_touch": {
+        "aIoU": 15.981565435334186,
+        "AUC": 92.03791128009128,
+        "SIM": 52.09275422813615,
+        "MAE": 0.04254166437600406,
+        "n": 1215
+      }
+    },
+    "conditions_in_training_subset": {
+      "aIoU": 16.742949164650835,
+      "AUC": 91.46936897999481,
+      "SIM": 54.78591614009689,
+      "MAE": 0.04841500203989431,
+      "n": 2430
+    },
+    "conditions_outside_training_subset": {
+      "aIoU": 16.65937983661244,
+      "AUC": 91.59784671941745,
+      "SIM": 55.16143094282403,
+      "MAE": 0.04818966632118207,
+      "n": 4860
+    },
+    "heldout": {
+      "aIoU": 15.641979598288955,
+      "AUC": 90.23615963138953,
+      "SIM": 56.848869748821315,
+      "MAE": 0.05141469837426343,
+      "n": 2316
+    },
+    "observed": {
+      "aIoU": 17.173929981182308,
+      "AUC": 92.16911056925169,
+      "SIM": 54.192269454018906,
+      "MAE": 0.04679810853299034,
+      "n": 4974
+    }
+  },
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/seen/best.pt",
+  "source_checkpoint_sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
+  "frozen_at": "2026-12-08T05:10:41.595063+00:00"
+}

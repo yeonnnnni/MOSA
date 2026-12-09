@@ -1,0 +1,117 @@
+{
+  "index": 6582,
+  "sample_id": "test_a001097_n2_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "support",
+  "affordance_ko": "물건 올리기",
+  "query_en": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+  "query_ko": "의자에 물건을 올려놓으려면, 의자의 어느 점에 놓을까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 11.324057002805029,
+      "AUC_percent": 84.33792656465748,
+      "SIM_percent": 15.67789912223816,
+      "MAE": 0.11879297345876694
+    },
+    "B": {
+      "aIoU_percent": 11.324057002805029,
+      "AUC_percent": 84.33792656465748,
+      "SIM_percent": 15.67789912223816,
+      "MAE": 0.11879297345876694
+    },
+    "C": {
+      "aIoU_percent": 45.90584383288451,
+      "AUC_percent": 98.76301014953279,
+      "SIM_percent": 72.39642143249512,
+      "MAE": 0.020644009113311768
+    },
+    "D": {
+      "aIoU_percent": 27.547717972991727,
+      "AUC_percent": 90.54152390519145,
+      "SIM_percent": 26.857629418373108,
+      "MAE": 0.09051914513111115
+    },
+    "E": {
+      "aIoU_percent": 48.50007954610324,
+      "AUC_percent": 99.20020421728587,
+      "SIM_percent": 77.6955246925354,
+      "MAE": 0.019209865480661392
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "random",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_random_03.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "random",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_random_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_006582",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "521f457cf8befe1b1294fc40699d8b7215cae10e2c60e7e2e7742ff92e79533f",
+  "gt_sha256": "0f894740cb8e463c7b3f2a521dce9f7f8723731bfcf0c31edaee2f666e86d6a5",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

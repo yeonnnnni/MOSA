@@ -1,0 +1,195 @@
+{
+  "identity": {
+    "checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_k8_seen_s42/ckpt/best.pt",
+    "checkpoint_sha256": "ccc3e7b8b449fd551ea8160f33cce3a64e659a4dfee1f2ebdec333316ae6cab6",
+    "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/seen/best.pt",
+    "source_checkpoint_sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
+    "source_format": "frozen_partfield_local_ablation_v1",
+    "setting": "seen",
+    "selected_epoch": 11,
+    "variant": "k8",
+    "train_domain": "scene",
+    "scene_subset": null,
+    "seed": 42,
+    "manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+    "manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+    "feature_cache": "/4T/data/affordance/cache/scene_v3_20261208/seen/test",
+    "feature_cache_identity": {
+      "schema_version": 1,
+      "setting": "seen",
+      "checkpoint_sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
+      "manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+      "source_sha256": {
+        "experiments/cache_scene_v3_training.py": "862650b3e2e02dcb91f50b6712369556a40810ac9fd2422514993bce4bf2fa77",
+        "experiments/scene_dataset_v3.py": "a9979e9dd5a83f058daf9e07e1619f2022dc9a6af72594b6ee89ea840b71934a",
+        "experiments/cache_espresso_snapshot.py": "f8e07fe80f138088c2bb14e3e471fe5c8cf9a48bdef1b2c0c4c018b224fdd6cb",
+        "espresso/espresso/model.py": "927c3dd6be761307399065738aa63a91ed7895edcba5e9320c41bfef479ac469",
+        "espresso/partfield/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "espresso/partfield/model/PVCNN/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "espresso/partfield/model/PVCNN/conv_pointnet.py": "8eb6309d3d88e221e65b33307604cbb1d4dd82adda5b57f519cff99d48c235ff",
+        "espresso/partfield/model/PVCNN/encoder_pc.py": "2588b7118c23f9323893ef3f5d8e8a02f870237be86b5b4f1a7762a9868430d9",
+        "espresso/partfield/model/PVCNN/pc_encoder.py": "fc93e205ae71fa3165b3167a8c37722e7fd76f32aa341ba0bf224367d404b373",
+        "espresso/partfield/model/PVCNN/pv_module/__init__.py": "0eb50d8a91378f32bf48c9f614eb3fce697e2874d4c8f94038a6329045fb0de7",
+        "espresso/partfield/model/PVCNN/pv_module/ball_query.py": "d72fc31507d1c284f4c7590531f2ca9bebf1cc74205eafcbf29ce50226f75795",
+        "espresso/partfield/model/PVCNN/pv_module/frustum.py": "d5577debd0bcef13d6617e9c8fb2bd74541e3c43aa82af4ba5af542830d18d97",
+        "espresso/partfield/model/PVCNN/pv_module/functional/__init__.py": "ea57f2053618b7bd5d2fc1feabef13ae65ba070fba8468a088745702774d4bfb",
+        "espresso/partfield/model/PVCNN/pv_module/functional/devoxelization.py": "54be21354cca9d2c8c883294995e9dc1c51b3f4c3bca73d5f95a23b10b090502",
+        "espresso/partfield/model/PVCNN/pv_module/loss.py": "55ad82211de424e9596ccb57004a1389dffce3e65cd7213422acffe61d76c217",
+        "espresso/partfield/model/PVCNN/pv_module/pointnet.py": "12b95d0e8f6e2ca2267af4de4846cd0eda3e83cce1f473f545edb25bf7b82d6e",
+        "espresso/partfield/model/PVCNN/pv_module/pvconv.py": "5fe451cb38e1d15c9dbb18f6cd725ce9e9c9a792fd232c1db89efe37e3780f6b",
+        "espresso/partfield/model/PVCNN/pv_module/shared_mlp.py": "3f7012170788ae88af23296202e86a0e1c3dc18461dec771cd7a0606c309076c",
+        "espresso/partfield/model/PVCNN/pv_module/voxelization.py": "b1089977eaa50afeda7e3f17a5dba9673f162b8dc6f712d9380989e1a5057555",
+        "espresso/partfield/model/PVCNN/unet_3daware.py": "4d4b30b98ff216407bc775a4f58fe11e84702d52792bac3a368682b202ad3434",
+        "espresso/partfield/model/UNet/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "espresso/partfield/model/UNet/buildingblocks.py": "a0d0c0f0ebb90696d41eacaf29c64261edccca591f014f7e5720a964b2210eff",
+        "espresso/partfield/model/UNet/model.py": "4476f40dcb5a422b8fc45bcd31536513c09c3e36ca74fbd85ba071ba0b0d5e3f",
+        "espresso/partfield/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "espresso/partfield/model/model_utils.py": "0207c00f96ec979b217d40cc2541abc919d092ab9d620f45824d684784ca7da3",
+        "espresso/partfield/model/triplane.py": "11341f2675568cd6180f6f8731a311bb344b6b91243ce244f60168b45eabca42"
+      },
+      "data_sha256": {
+        "objects_test.pkl": "022e027bcafabb778a961d4bf22fdf9ccf42a2d5f6d0c5fd588841861ac881d9",
+        "anno_test.pkl": "17ff0c062335b4b4c72641af17591c9b86ff464c3ce9c2d0046e778e42c39f4a",
+        "Affordance-Question.csv": "d87a2419e5b381f21b3c26241108f794eee4754c633ce41cdf01eab2641a1f90"
+      },
+      "source_split": "test",
+      "source_root": "/4T/data/affordance/datasets/LASO_source",
+      "geometry_index_sha256": "3a5c68c745b85b4662dcbebccb808624bb7a9354cf57e82df1c9bdafecf587e8",
+      "array_shapes": {
+        "2": [
+          3105,
+          4096,
+          448
+        ],
+        "3": [
+          3105,
+          6144,
+          448
+        ]
+      },
+      "array_dtype": "float16",
+      "feature_dim": 448,
+      "batch_size": 8,
+      "normalization": "원본 xyz의 PartField 내부 bbox 중심·최장변 1.8 정규화",
+      "precision": {
+        "encoder": "bfloat16 autocast, float32 output",
+        "stored": "float16",
+        "tf32": true
+      },
+      "padding": false
+    },
+    "neighbor_cache": "/4T/data/affordance/cache/scene_v3_neighbors_20261208/test",
+    "neighbor_identity": {
+      "schema": 1,
+      "mode": "nearest",
+      "view": "scene",
+      "seed": 42,
+      "manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+      "source_sha256": {
+        "objects_test.pkl": "022e027bcafabb778a961d4bf22fdf9ccf42a2d5f6d0c5fd588841861ac881d9",
+        "anno_test.pkl": "17ff0c062335b4b4c72641af17591c9b86ff464c3ce9c2d0046e778e42c39f4a",
+        "Affordance-Question.csv": "d87a2419e5b381f21b3c26241108f794eee4754c633ce41cdf01eab2641a1f90"
+      },
+      "index_sha256": "cd10a831e45d2ab7a1ea8dacfa9c276ca92633604a12a3984f14329fe108d9bb",
+      "shapes": {
+        "4096": [
+          3105,
+          4096,
+          24
+        ],
+        "6144": [
+          3105,
+          6144,
+          24
+        ]
+      },
+      "normalization": "torch float32 mean center/RMS radius",
+      "single_coordinates": "LASO pc_normalize 후 RMS 정규화",
+      "source_code_sha256": {
+        "experiments/cache_local_neighbors_v3.py": "c3a7dc84e0acf553efe6ce5ee7a54f53cb837f9b1600ce7878f1bb8b61ab903c",
+        "experiments/local_field_ablation.py": "2daa7c89765ac68e61aa05c4057ed4376ffe508cbc861829854c04796960d1ed",
+        "experiments/scene_dataset_v3.py": "a9979e9dd5a83f058daf9e07e1619f2022dc9a6af72594b6ee89ea840b71934a",
+        "espresso/espresso/data.py": "7ee98cca4c3a9d8c3891e23373ff685d1d5b2f0c90703db4685086e37f54e1c6"
+      },
+      "nearest_algorithm": "scipy cKDTree exact query, self excluded, float32 distance recomputed and sorted",
+      "random_algorithm": "geometry-specific fixed seed, uniform unique nonself 24 sample then distance sort",
+      "tie_caveat": "같은 거리 cutoff에서 torch.topk와 선택한 이웃이 다를 수 있음; 모든 조건은 같은 cache 사용"
+    },
+    "neighbor_policy": "verified nearest cache",
+    "microbatch": 32,
+    "selection_sha256": "36084c4efddbf4144c5ca7d87b2b620b086d52f05b9570bddc10f2dd525a4380",
+    "sample_ids_sha256": "bc48c211f230a0870acf00cde3e7356c6c537660592da5b4baaae54f8e26c6d2",
+    "source_sha256": {
+      "experiments/evaluate_scene_v3_test.py": "4d1bea826d1199b9dc85518425b7371e882396d11092860c54cd34c838c05c4b",
+      "experiments/train_scene_v3_ablation.py": "957059d7bdab2b82299af3caa500cb5d8a1fb5e223ee51ed2c81369f6a521401",
+      "experiments/train_scene_v3_frozen.py": "015fc947eb09b0026ca6f358af11a6e7f06f7ad73ff795b0df8cd52e202f2e88",
+      "experiments/train_local_feature_ablation_v3.py": "79d75793c32ba83be1d76b0dc5a30d427401576c761785e1e625f3fa47f0f73a",
+      "experiments/train_scene_subset_ablation_v3.py": "2decd386ee4c99350d319af598f2391fac9651aef334fa97b675cea00400f5f7",
+      "experiments/evaluate_scene_rule_baseline.py": "86c06a4aa23603a171bc2acb97d021dc01ff51ce8f8de6a6ae24cfdced059643",
+      "experiments/local_field_ablation.py": "2daa7c89765ac68e61aa05c4057ed4376ffe508cbc861829854c04796960d1ed",
+      "experiments/local_feature_ablation_v3.py": "a759e7e428ee574ab1f3476f5a3f470d395c390becce171d20ca373a1b11502d",
+      "experiments/cache_local_neighbors_v3.py": "c3a7dc84e0acf553efe6ce5ee7a54f53cb837f9b1600ce7878f1bb8b61ab903c",
+      "espresso/espresso/model.py": "927c3dd6be761307399065738aa63a91ed7895edcba5e9320c41bfef479ac469",
+      "espresso/espresso/metrics.py": "780791e19d3993494df15e30f95d301a0d551d99ed15a07656bdbcb6d85a93d2"
+    }
+  },
+  "split": "test",
+  "training_run": false,
+  "selection_uses_test": false,
+  "checkpoint_policy": "Val에서 미리 선택된 checkpoint 고정; Test로 재선택하지 않음",
+  "started_at": "2026-12-08T05:02:45.006602+00:00",
+  "n_samples": 14496,
+  "precision": "BF16 decoder, FP16 cached PartField",
+  "precision_audit": {
+    "cache_parity": {
+      "2": {
+        "geometry_id": "test_0dacd08b-26eb-4cbb-9bb7-0efec828d1ed_n2_close",
+        "batch_size": 8,
+        "float16_max_abs_error": 0.0019459724426269531,
+        "float16_relative_rms": 0.00020725112699437886,
+        "repeat_max_abs_error": 0.053017258644104004,
+        "repeat_relative_rms": 0.005263482220470905,
+        "batch1_max_abs_error": 0.038362741470336914,
+        "batch1_relative_rms": 0.006424409337341785,
+        "note": "오차 수치 기록. 임의 허용값으로 동등성 판정하지 않음"
+      },
+      "3": {
+        "geometry_id": "test_0dacd08b-26eb-4cbb-9bb7-0efec828d1ed_n3_close",
+        "batch_size": 8,
+        "float16_max_abs_error": 0.0019440650939941406,
+        "float16_relative_rms": 0.0002073518990073353,
+        "repeat_max_abs_error": 0.037573814392089844,
+        "repeat_relative_rms": 0.005654842127114534,
+        "batch1_max_abs_error": 0.03287148475646973,
+        "batch1_relative_rms": 0.006269081495702267,
+        "note": "오차 수치 기록. 임의 허용값으로 동등성 판정하지 않음"
+      }
+    },
+    "cache_parity_source": "/4T/data/affordance/cache/scene_v3_20261208/seen/test/complete.json",
+    "policy": "모든 조건 A 포함 같은 source의 cache를 공유. online PartField와 bitwise 동일성은 주장하지 않음.",
+    "tolerance_scope": "측정 parity 값은 해당 probe의 오차이며 전체 Test 예측의 상한이나 통계적 동등성 기준이 아님.",
+    "acceptance": "cache provenance/shape/finite 검증; 기존 online 수치를 동일 조건 성능표에 혼합하지 않음"
+  },
+  "command": [
+    "/home/user/anaconda3/envs/LASO/bin/python",
+    "/home/user/Desktop/JY_workspace/affordance/experiments/evaluate_scene_v3_test.py",
+    "--checkpoint",
+    "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_k8_seen_s42/ckpt/best.pt",
+    "--setting",
+    "seen",
+    "--manifest",
+    "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+    "--feature-cache",
+    "/4T/data/affordance/cache/scene_v3_20261208/seen/test",
+    "--neighbor-cache",
+    "/4T/data/affordance/cache/scene_v3_neighbors_20261208/test",
+    "--out",
+    "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_k8_seen_s42",
+    "--microbatch",
+    "32",
+    "--cpu-threads",
+    "2",
+    "--expected-checkpoint-sha256",
+    "ccc3e7b8b449fd551ea8160f33cce3a64e659a4dfee1f2ebdec333316ae6cab6"
+  ]
+}

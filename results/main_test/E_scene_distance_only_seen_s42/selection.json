@@ -1,0 +1,59 @@
+{
+  "job_id": "test_E_scene_distance_only_seen_s42",
+  "condition": "E_scene_distance_only",
+  "setting": "seen",
+  "checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_distance_only_seen_s42/ckpt/best.pt",
+  "checkpoint_sha256": "c5a1cd6570c62761f5da91a286c477f29bec94566c36e02831cf5fd050447a63",
+  "test_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+  "test_manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "selection_uses_test": false,
+  "source_run": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_distance_only_seen_s42",
+  "training_results_sha256": "761b34c1010e114fe4b0b7725c64c6c867bec3f717d3f613cfb05022a7c870e8",
+  "selected_epoch": 11,
+  "selection_metric": "Quick Val 1,200개 aIoU 최대 (epoch 0 포함)",
+  "selected_quick_val_aIoU": 15.825678145269803,
+  "full_val": {
+    "overall": {
+      "aIoU": 16.46515371582581,
+      "AUC": 91.60840085306432,
+      "SIM": 55.19521417440334,
+      "MAE": 0.0481154259371722,
+      "n": 7290
+    },
+    "loss": 1.027120512961033,
+    "seconds": 37.49508731099195,
+    "groups": {
+      "n2": {
+        "aIoU": 17.1518657013809,
+        "AUC": 90.81574261511687,
+        "SIM": 57.47077881736954,
+        "MAE": 0.05437625538773671,
+        "n": 3645
+      },
+      "n3": {
+        "aIoU": 15.778441730270723,
+        "AUC": 92.40105909101177,
+        "SIM": 52.91964953143715,
+        "MAE": 0.041854596486607686,
+        "n": 3645
+      }
+    },
+    "heldout": {
+      "aIoU": 15.577607317272488,
+      "AUC": 90.27156874573762,
+      "SIM": 57.14487713419921,
+      "MAE": 0.05122469119370323,
+      "n": 2316
+    },
+    "observed": {
+      "aIoU": 16.878414161955586,
+      "AUC": 92.23085826371343,
+      "SIM": 54.28740970820165,
+      "MAE": 0.04666768602279225,
+      "n": 4974
+    }
+  },
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/seen/best.pt",
+  "source_checkpoint_sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
+  "frozen_at": "2026-12-08T05:03:41.895852+00:00"
+}

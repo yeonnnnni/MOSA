@@ -1,0 +1,88 @@
+{
+  "index": 9873,
+  "sample_id": "test_a001645_n3_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 2,
+  "objects": [
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": false
+    },
+    {
+      "class": "bottle",
+      "class_ko": "병",
+      "target": false
+    },
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.0016276041666666667,
+      "AUC_percent": 72.81015955714751,
+      "SIM_percent": 0.016215487266890705,
+      "MAE": 0.04560933634638786
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "low",
+      "ordinal": 4,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_low_04.png"
+    }
+  ],
+  "folder": "individual/seen_test_009873",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "eac98ba845eba8db8ccf2119769210372c8af3b2f1f3ecdaf3d94f63badb7eae",
+  "gt_sha256": "c61db67e241db0582491f62d9a1b5db5ea8f0dae6ec6af4ced049570434e71be",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

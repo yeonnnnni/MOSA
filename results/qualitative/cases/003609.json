@@ -1,0 +1,128 @@
+{
+  "index": 3609,
+  "sample_id": "test_a000601_n3_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "sit",
+  "affordance_ko": "앉기",
+  "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+  "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 2,
+  "objects": [
+    {
+      "class": "bag",
+      "class_ko": "가방",
+      "target": false
+    },
+    {
+      "class": "hat",
+      "class_ko": "모자",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.20610807069585596,
+      "AUC_percent": 64.31483730849533,
+      "SIM_percent": 1.4097915962338448,
+      "MAE": 0.1389717012643814
+    },
+    "B": {
+      "aIoU_percent": 0.20610807069585596,
+      "AUC_percent": 64.31483730849533,
+      "SIM_percent": 1.4097915962338448,
+      "MAE": 0.1389717012643814
+    },
+    "C": {
+      "aIoU_percent": 68.34653990465185,
+      "AUC_percent": 99.91245501004752,
+      "SIM_percent": 75.14328956604004,
+      "MAE": 0.015317353419959545
+    },
+    "D": {
+      "aIoU_percent": 0.21348551611290487,
+      "AUC_percent": 65.69770110438789,
+      "SIM_percent": 1.311594620347023,
+      "MAE": 0.13071699440479279
+    },
+    "E": {
+      "aIoU_percent": 69.42210008364523,
+      "AUC_percent": 99.92415379706803,
+      "SIM_percent": 76.32158994674683,
+      "MAE": 0.013502698391675949
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "high",
+      "ordinal": 9,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_09.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "high",
+      "ordinal": 9,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_09.png"
+    }
+  ],
+  "folder": "individual/seen_test_003609",
+  "recommended": [
+    "improvement_scene",
+    "다중 학습 개선",
+    "B",
+    "C",
+    "모자에 반응하던 예측이 질문 대상 의자 좌판으로 이동함."
+  ],
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "f58294734a70daeb7db9687ee50c3e4935f10f3801821625fe89cfb0279bd872",
+  "gt_sha256": "dfc5ab4f2378bef24b3c25cc1db2afa385c5aadd34300f0aaac24492746b3acb",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

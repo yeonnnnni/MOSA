@@ -1,0 +1,117 @@
+{
+  "index": 13837,
+  "sample_id": "test_a002306_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "hat",
+  "target_class_ko": "모자",
+  "affordance": "grasp",
+  "affordance_ko": "잡기",
+  "query_en": "if you want to grab this hat ,which points on the hat will your palm touch ?",
+  "query_ko": "이 모자를 잡으려면, 손바닥이 모자의 어느 점에 닿을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "trashcan",
+      "class_ko": "쓰레기통",
+      "target": false
+    },
+    {
+      "class": "hat",
+      "class_ko": "모자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 34.85053703160435,
+      "AUC_percent": 99.06161860949095,
+      "SIM_percent": 41.31909906864166,
+      "MAE": 0.09448503702878952
+    },
+    "B": {
+      "aIoU_percent": 34.85053703160435,
+      "AUC_percent": 99.06161860949095,
+      "SIM_percent": 41.31909906864166,
+      "MAE": 0.09448503702878952
+    },
+    "C": {
+      "aIoU_percent": 0.18372591185701165,
+      "AUC_percent": 47.643606752649305,
+      "SIM_percent": 0.8956399746239185,
+      "MAE": 0.10503661632537842
+    },
+    "D": {
+      "aIoU_percent": 35.540721265252934,
+      "AUC_percent": 99.29274829540786,
+      "SIM_percent": 41.947656869888306,
+      "MAE": 0.08312122523784637
+    },
+    "E": {
+      "aIoU_percent": 0.1806640625,
+      "AUC_percent": 47.56214230948274,
+      "SIM_percent": 0.7391359657049179,
+      "MAE": 0.10543242841959
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "low",
+      "ordinal": 6,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_06.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "low",
+      "ordinal": 6,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_06.png"
+    }
+  ],
+  "folder": "individual/seen_test_013837",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "c12425c15fca5fcca8114811abbf8e18c13d1b0eeadcf399ea561ae28680c047",
+  "gt_sha256": "8c48cccb6188e005b704a1de0ed92ee7ba14ee1b68472d019e909ab37ddce3e9",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

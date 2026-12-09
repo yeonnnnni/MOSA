@@ -1,0 +1,11 @@
+{
+  "python": "3.13.9",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "pytorch": "2.11.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "notes": [
+    "실제 실행 환경 기록이며 다른 GPU에서 bitwise 동일성을 보장하지 않음",
+    "전체 package 기록에는 다른 작업용 package도 포함할 수 있음"
+  ]
+}

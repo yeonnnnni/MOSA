@@ -1,0 +1,88 @@
+{
+  "index": 10641,
+  "sample_id": "test_a001773_n3_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "mug",
+  "target_class_ko": "머그컵",
+  "affordance": "wrap_grasp",
+  "affordance_ko": "감싸 잡기",
+  "query_en": "if you pour water into the mug, which points will the water first touch when it falls into the mug ? from which points on the mug will the water flow?",
+  "query_ko": "머그컵에 물을 부으면, 떨어지는 물이 어느 점에 먼저 닿을까? 머그컵의 어느 점에서 물이 흘러나올까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "mug",
+      "class_ko": "머그컵",
+      "target": true
+    },
+    {
+      "class": "bed",
+      "class_ko": "침대",
+      "target": false
+    },
+    {
+      "class": "laptop",
+      "class_ko": "노트북",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.0016276041666666667,
+      "AUC_percent": 9.850211657440571,
+      "SIM_percent": 3.472505137324333,
+      "MAE": 0.08132835477590561
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "low",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_low_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_010641",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "060ff3680d2f4f57b796a6add2e058232fd93a4c94f4f68de32e4e28bea061ad",
+  "gt_sha256": "899123f25fcd3322249ffb4969af3c310850c60845f5b2edfa146caf57eadc71",
+  "original_question_note": "원문 오류: GT 기능은 감싸 잡기지만 Question0는 물 붓기·따르기를 질문함. 원문과 GT를 수정하지 않았음.",
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

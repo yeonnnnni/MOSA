@@ -1,0 +1,14 @@
+{
+  "project_git_commit": null,
+  "project_git_note": "패키지 생성 시 root Git HEAD가 없는 상태. 파일별 SHA256으로 식별.",
+  "baseline": {
+    "url": "https://github.com/LHC0312/espresso-3d-reimplementation.git",
+    "commit": "b33d608d10e1619984cfc90d7b66fb218f9b56bb",
+    "official_espresso_code": false
+  },
+  "laso_pointrefer": {
+    "url": "https://github.com/yl3800/LASO.git",
+    "commit": "c412ec376310fd9d2de0d3ea06516dea50b9d4e8"
+  },
+  "scope": "LASO-only A~E가 메인. 과거 임의 local_aug와 Affogato 전이는 보조/보존 source."
+}

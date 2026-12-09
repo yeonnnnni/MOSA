@@ -1,0 +1,369 @@
+{
+  "scope": "제출본 전용 경로 이식. 원본 live 코드에는 수정하지 않음. tensor 연산·loss·학습 설정 변경 없음.",
+  "environment": {
+    "AFFORDANCE_OUTPUT_ROOT": "기본 제출본/outputs; 출력 경로 포함 검사 유지",
+    "AFFORDANCE_CHECKPOINT_DIR": "기본 제출본/weights; 원래 basename 또는 inventory의 SHA256별 filename",
+    "AFFORDANCE_CHECKPOINT_MANIFEST": "기본 provenance/checkpoints.json",
+    "AFFORDANCE_SOURCE_ROOT": "manifest의 원본 LASO 경로 override; source_sha256 검사 유지"
+  },
+  "validation": [
+    "수정/new 20 모듈 AST parse 통과",
+    "주요 13 모듈 CUDA_VISIBLE_DEVICES 빈 값에서 CPU import 통과",
+    "임시 fixture checkpoint를 원래 경로 없이 inventory SHA256로 찾음",
+    "잘못된 SHA256 및 출력 루트 외부 경로 거부",
+    "source root 환경 override 및 scene_dataset_v3.py 직접 --help 통과"
+  ],
+  "patches": [
+    {
+      "file": "experiments/cache_count_layout_v4.py",
+      "changes": [
+        "@@ -27,2 +27,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import validate_output_path",
+        " from experiments.scene_dataset_v3 import SceneDatasetV3, digest",
+        "@@ -290,4 +291,3 @@\n",
+        "         return plan",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"특징 캐시는 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     args.out.mkdir(parents=True, exist_ok=True)"
+      ]
+    },
+    {
+      "file": "experiments/cache_scene_v3_training.py",
+      "changes": [
+        "@@ -26,2 +26,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import validate_output_path",
+        " from experiments.scene_dataset_v3 import SceneDatasetV3, digest",
+        "@@ -212,4 +213,3 @@\n",
+        "         return plan",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"특징 캐시는 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     args.out.mkdir(parents=True, exist_ok=True)"
+      ]
+    },
+    {
+      "file": "experiments/evaluate_count_layout_v4.py",
+      "changes": [
+        "@@ -22,2 +22,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint",
+        " from experiments.evaluate_scene_v3_test import atomic_json, atomic_npz, digest, now",
+        "@@ -57,3 +58,3 @@\n",
+        "     else:",
+        "-        source = Path(saved[\"source_checkpoint\"]).resolve()",
+        "+        source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "         source_sha = saved[\"source_checkpoint_sha256\"]"
+      ]
+    },
+    {
+      "file": "experiments/evaluate_object_conditioning_v3.py",
+      "changes": [
+        "@@ -24,2 +24,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " EXPECTED_SAMPLES = 14496",
+        "@@ -85,3 +86,3 @@\n",
+        "     else:",
+        "-        source = Path(saved[\"source_checkpoint\"]).resolve()",
+        "+        source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "         source_sha = saved[\"source_checkpoint_sha256\"]",
+        "@@ -285,4 +286,3 @@\n",
+        "     started = time.perf_counter()",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     info = checkpoint_info(args.checkpoint, args.setting, args.expected_checkpoint_sha256)"
+      ]
+    },
+    {
+      "file": "experiments/evaluate_object_controls_v3.py",
+      "changes": [
+        "@@ -28,2 +28,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint",
+        " from experiments.evaluate_test_controls_v3 import (",
+        "@@ -65,3 +66,3 @@\n",
+        "         raise ValueError(\"compact checkpoint에 vision 가중치가 있음\")",
+        "-    source = Path(saved[\"source_checkpoint\"]).resolve()",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     source_sha = saved[\"source_checkpoint_sha256\"]"
+      ]
+    },
+    {
+      "file": "experiments/evaluate_object_followup_v3.py",
+      "changes": [
+        "@@ -24,2 +24,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " EXPECTED_SAMPLES = 14496",
+        "@@ -85,3 +86,3 @@\n",
+        "     else:",
+        "-        source = Path(saved[\"source_checkpoint\"]).resolve()",
+        "+        source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "         source_sha = saved[\"source_checkpoint_sha256\"]",
+        "@@ -285,4 +286,3 @@\n",
+        "     started = time.perf_counter()",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     info = checkpoint_info(args.checkpoint, args.setting, args.expected_checkpoint_sha256)"
+      ]
+    },
+    {
+      "file": "experiments/evaluate_scene_v3_test.py",
+      "changes": [
+        "@@ -24,2 +24,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " EXPECTED_SAMPLES = 14496",
+        "@@ -84,3 +85,3 @@\n",
+        "     else:",
+        "-        source = Path(saved[\"source_checkpoint\"]).resolve()",
+        "+        source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "         source_sha = saved[\"source_checkpoint_sha256\"]",
+        "@@ -280,4 +281,3 @@\n",
+        "     started = time.perf_counter()",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     info = checkpoint_info(args.checkpoint, args.setting, args.expected_checkpoint_sha256)"
+      ]
+    },
+    {
+      "file": "experiments/evaluate_test_controls_v3.py",
+      "changes": [
+        "@@ -25,2 +25,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import validate_output_path",
+        " from experiments.evaluate_scene_v3_test import (",
+        "@@ -352,3 +353,3 @@\n",
+        "     args.out=args.out.resolve()",
+        "-    if not args.out.is_relative_to(Path(\"/4T/data/affordance\")):raise ValueError(\"대규모 출력은 /4T에 저장\")",
+        "+    validate_output_path(args.out)",
+        "     args.out.mkdir(parents=True,exist_ok=True)"
+      ]
+    },
+    {
+      "file": "experiments/scene_dataset_v3.py",
+      "changes": [
+        "@@ -16,2 +16,3 @@\n",
+        " import pickle",
+        "+import sys",
+        " import time",
+        "@@ -21,2 +22,4 @@\n",
+        " ROOT = Path(__file__).resolve().parents[1]",
+        "+sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import source_root",
+        " GAPS = {\"touch\": 0.0, \"close\": 0.03, \"moderate\": 0.20}",
+        "@@ -124,3 +127,3 @@\n",
+        "         self.manifest = json.loads(self.manifest_path.read_text())",
+        "-        self.source_root = Path(self.manifest[\"source_root\"])",
+        "+        self.source_root = source_root(self.manifest[\"source_root\"])",
+        "         if verify_hashes:"
+      ]
+    },
+    {
+      "file": "experiments/train_count_layout_v4.py",
+      "changes": [
+        "@@ -29,2 +29,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -116,3 +117,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -415,4 +416,3 @@\n",
+        " ",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_layout_mix_v5.py",
+      "changes": [
+        "@@ -28,2 +28,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -115,3 +116,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -418,4 +419,3 @@\n",
+        " ",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_local_feature_ablation_v3.py",
+      "changes": [
+        "@@ -28,2 +28,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -115,3 +116,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -334,4 +335,3 @@\n",
+        " ",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_matched_single_count_v6.py",
+      "changes": [
+        "@@ -32,2 +32,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -119,3 +120,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -505,4 +506,3 @@\n",
+        "         raise RuntimeError(\"물리 GPU 0/1/2 중 한 개만 사용 가능; GPU 3 금지\")",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_object_conditioning_v3.py",
+      "changes": [
+        "@@ -29,2 +29,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -117,3 +118,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -380,4 +381,3 @@\n",
+        "         raise RuntimeError(\"사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_object_count_generalization_v3.py",
+      "changes": [
+        "@@ -32,2 +32,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -144,3 +145,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -420,4 +421,3 @@\n",
+        "         raise RuntimeError(\"사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_object_followup_v3.py",
+      "changes": [
+        "@@ -32,2 +32,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -174,3 +175,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -466,4 +467,3 @@\n",
+        "         raise RuntimeError(\"사용자 지시: 물리 GPU 0/1/2 한 개만 허용하며 GPU3은 사용 금지\")",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_scene_subset_ablation_v3.py",
+      "changes": [
+        "@@ -28,2 +28,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -115,3 +116,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -364,4 +365,3 @@\n",
+        " ",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_scene_v3_ablation.py",
+      "changes": [
+        "@@ -28,2 +28,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -115,3 +116,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -333,4 +334,3 @@\n",
+        " ",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    },
+    {
+      "file": "experiments/train_scene_v3_frozen.py",
+      "changes": [
+        "@@ -26,2 +26,3 @@\n",
+        " sys.path.insert(0, str(ROOT))",
+        "+from experiments.repro_paths import resolve_source_checkpoint, validate_output_path",
+        " from espresso.metrics import batch_metrics, bce_dice_loss, summarize",
+        "@@ -85,3 +86,3 @@\n",
+        "         raise ValueError(\"checkpoint Seen/Unseen 설정이 다름\")",
+        "-    source = Path(saved[\"source_checkpoint\"])",
+        "+    source = resolve_source_checkpoint(saved[\"source_checkpoint\"], saved[\"source_checkpoint_sha256\"])",
+        "     if digest(source) != saved[\"source_checkpoint_sha256\"]:",
+        "@@ -250,4 +251,3 @@\n",
+        " ",
+        "-    if not args.out.resolve().is_relative_to(Path(\"/4T/data/affordance\")):",
+        "-        raise ValueError(\"출력은 /4T/data/affordance 아래에 저장해야 함\")",
+        "+    validate_output_path(args.out)",
+        "     if args.out.exists() and any(args.out.iterdir()) and not args.resume:"
+      ]
+    }
+  ]
+}

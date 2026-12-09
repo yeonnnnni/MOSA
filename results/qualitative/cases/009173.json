@@ -1,0 +1,116 @@
+{
+  "index": 9173,
+  "sample_id": "test_a001528_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "bottle",
+  "target_class_ko": "병",
+  "affordance": "pour",
+  "affordance_ko": "따르기",
+  "query_en": "suppose there is water in the bottle ,and you want to pour the water out of the bottle. from which points on the bottle will the water flow out?",
+  "query_ko": "병에 물이 있고 그 물을 따라내려 한다면, 병의 어느 점에서 물이 흘러나올까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "refrigerator",
+      "class_ko": "냉장고",
+      "target": false
+    },
+    {
+      "class": "bottle",
+      "class_ko": "병",
+      "target": true
+    },
+    {
+      "class": "vase",
+      "class_ko": "꽃병",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 11.796875880098654,
+      "AUC_percent": 98.94551755249343,
+      "SIM_percent": 4.7767288982868195,
+      "MAE": 0.10287491232156754
+    },
+    "B": {
+      "aIoU_percent": 11.796875880098654,
+      "AUC_percent": 98.94551755249343,
+      "SIM_percent": 4.7767288982868195,
+      "MAE": 0.10287491232156754
+    },
+    "C": {
+      "aIoU_percent": 32.654465056016896,
+      "AUC_percent": 97.17967382983377,
+      "SIM_percent": 12.94189989566803,
+      "MAE": 0.03461316227912903
+    },
+    "D": {
+      "aIoU_percent": 8.008007304251768,
+      "AUC_percent": 97.55731217191601,
+      "SIM_percent": 4.865310341119766,
+      "MAE": 0.08947988599538803
+    },
+    "E": {
+      "aIoU_percent": 7.689234401391556,
+      "AUC_percent": 93.84910870516185,
+      "SIM_percent": 6.730557978153229,
+      "MAE": 0.04661894962191582
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "low",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_low_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_009173",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "b2f5d164678a77cc4a006994347b287727f6043a12571bf0446537f4e7d348e2",
+  "gt_sha256": "796a5bc30ae74bea26cf5eb6a09cc61bbe3d82ff6c85066486c3a9160273ceee",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

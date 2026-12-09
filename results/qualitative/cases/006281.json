@@ -1,0 +1,116 @@
+{
+  "index": 6281,
+  "sample_id": "test_a001046_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "sit",
+  "affordance_ko": "앉기",
+  "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+  "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    },
+    {
+      "class": "mug",
+      "class_ko": "머그컵",
+      "target": false
+    },
+    {
+      "class": "dishwasher",
+      "class_ko": "식기세척기",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.40347241352713165,
+      "AUC_percent": 58.37160209784973,
+      "SIM_percent": 2.2995667532086372,
+      "MAE": 0.23185758292675018
+    },
+    "B": {
+      "aIoU_percent": 0.40347241352713165,
+      "AUC_percent": 58.37160209784973,
+      "SIM_percent": 2.2995667532086372,
+      "MAE": 0.23185758292675018
+    },
+    "C": {
+      "aIoU_percent": 27.444470923582692,
+      "AUC_percent": 98.14012265835677,
+      "SIM_percent": 49.469536542892456,
+      "MAE": 0.0412835031747818
+    },
+    "D": {
+      "aIoU_percent": 0.22674892041184627,
+      "AUC_percent": 55.53947418358545,
+      "SIM_percent": 1.4088580384850502,
+      "MAE": 0.22566671669483185
+    },
+    "E": {
+      "aIoU_percent": 7.268543489313995,
+      "AUC_percent": 92.77364004418902,
+      "SIM_percent": 26.34681463241577,
+      "MAE": 0.061653491109609604
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "low",
+      "ordinal": 10,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_low_10.png"
+    }
+  ],
+  "folder": "individual/seen_test_006281",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "074ada5458ba58eedb9036698b8678368af43568f5dfec918ef4e8bbb0eef8a7",
+  "gt_sha256": "8c15cc34ecc7217ad86fa00f549ed9a3328bceb83bc418115273b97791f9e88f",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

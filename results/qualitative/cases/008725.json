@@ -1,0 +1,117 @@
+{
+  "index": 8725,
+  "sample_id": "test_a001454_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "bottle",
+  "target_class_ko": "병",
+  "affordance": "grasp",
+  "affordance_ko": "잡기",
+  "query_en": "if you grab the bottle ,at which points on the bottle handle will your palm touch ?",
+  "query_ko": "병을 잡는다면, 손바닥이 병 손잡이의 어느 점에 닿을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": false
+    },
+    {
+      "class": "bottle",
+      "class_ko": "병",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 37.01822237927283,
+      "AUC_percent": 87.22382291738126,
+      "SIM_percent": 48.97846579551697,
+      "MAE": 0.07131510972976685
+    },
+    "B": {
+      "aIoU_percent": 37.01822237927283,
+      "AUC_percent": 87.22382291738126,
+      "SIM_percent": 48.97846579551697,
+      "MAE": 0.07131510972976685
+    },
+    "C": {
+      "aIoU_percent": 0.3761923858738245,
+      "AUC_percent": 47.417735702362165,
+      "SIM_percent": 9.218646585941315,
+      "MAE": 0.14983516931533813
+    },
+    "D": {
+      "aIoU_percent": 43.39841403866115,
+      "AUC_percent": 91.59520706135237,
+      "SIM_percent": 51.975178718566895,
+      "MAE": 0.061797890812158585
+    },
+    "E": {
+      "aIoU_percent": 0.4451409238532498,
+      "AUC_percent": 49.795568361116835,
+      "SIM_percent": 12.353837490081787,
+      "MAE": 0.1312771439552307
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "low",
+      "ordinal": 4,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_04.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "low",
+      "ordinal": 4,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_04.png"
+    }
+  ],
+  "folder": "individual/seen_test_008725",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "260d3755f9e0e72f694fd9996a4adea6f4589daa27fae6af21f5600b033809b5",
+  "gt_sha256": "8cb8f87a082d92d3fe6b68cae1c2e9f15a4bd9efec5a34fd6ac4ed1d141b7b56",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

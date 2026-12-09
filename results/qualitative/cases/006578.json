@@ -1,0 +1,83 @@
+{
+  "index": 6578,
+  "sample_id": "test_a001096_n2_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "sit",
+  "affordance_ko": "앉기",
+  "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+  "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 6.759903911980433,
+      "AUC_percent": 74.52829140553219,
+      "SIM_percent": 15.525883436203003,
+      "MAE": 0.08715545386075974
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_006578",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "36913fd35eb6e4353e398a5128a60d7244ba151461a523282ef0e87f14847e11",
+  "gt_sha256": "6a0540ad0d669da7ea797aa5ee801af69abe23f1606464a7c94059aac1ee6137",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

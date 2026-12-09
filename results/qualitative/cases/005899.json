@@ -1,0 +1,83 @@
+{
+  "index": 5899,
+  "sample_id": "test_a000983_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "move",
+  "affordance_ko": "이동",
+  "query_en": "if you want to move this chair ,at which points on the chair will you exert force ?",
+  "query_ko": "이 의자를 옮기려면, 의자의 어느 점에 힘을 가할까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    },
+    {
+      "class": "display",
+      "class_ko": "모니터",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 18.58497600468949,
+      "AUC_percent": 91.88612641600056,
+      "SIM_percent": 62.181007862091064,
+      "MAE": 0.07872235774993896
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 9,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_09.png"
+    }
+  ],
+  "folder": "individual/seen_test_005899",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "c8a33b334e53cae4a10af0f021c4b8002f6e73631f1ea68a2a732a545d12e340",
+  "gt_sha256": "dd30cb835e04ed690207f9777f0bbe21926612e33b9d5390d3c2334d03b8cf27",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

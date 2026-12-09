@@ -1,0 +1,174 @@
+{
+  "checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_feature_only_seen_s42/ckpt/best.pt",
+  "checkpoint_sha256": "b339b68fe8719ceadfdbc1f15abf1cc39e47113d4b507aa22504382fcba205a8",
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/seen/best.pt",
+  "source_checkpoint_sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
+  "source_format": "frozen_partfield_local_ablation_v1",
+  "setting": "seen",
+  "selected_epoch": 11,
+  "variant": "feature_only",
+  "train_domain": "scene",
+  "scene_subset": null,
+  "seed": 42,
+  "overall": {
+    "aIoU": 16.216183237914098,
+    "AUC": 90.9910894096275,
+    "SIM": 54.32630431438772,
+    "MAE": 0.04847316528225476,
+    "n": 14496
+  },
+  "groups": {
+    "n2": {
+      "aIoU": 17.06310718327902,
+      "AUC": 90.32063777488229,
+      "SIM": 56.84057395154407,
+      "MAE": 0.05444515310423422,
+      "n": 7248
+    },
+    "n3": {
+      "aIoU": 15.369259292549179,
+      "AUC": 91.66154104437273,
+      "SIM": 51.81203467723138,
+      "MAE": 0.04250117746027529,
+      "n": 7248
+    }
+  },
+  "by_gap": {
+    "close": {
+      "aIoU": 16.2610136750143,
+      "AUC": 90.99335920451337,
+      "SIM": 54.306266251582414,
+      "MAE": 0.0485445517822412,
+      "n": 4832
+    },
+    "moderate": {
+      "aIoU": 16.222749402490003,
+      "AUC": 91.15363634450075,
+      "SIM": 54.63243382175688,
+      "MAE": 0.04827392175285174,
+      "n": 4832
+    },
+    "touch": {
+      "aIoU": 16.16478663623799,
+      "AUC": 90.8262726798684,
+      "SIM": 54.04021286982387,
+      "MAE": 0.048601022311671335,
+      "n": 4832
+    }
+  },
+  "by_n_objects_gap": {
+    "n2_close": {
+      "aIoU": 17.13151152689121,
+      "AUC": 90.19569268673607,
+      "SIM": 56.727490810983404,
+      "MAE": 0.05468309414770573,
+      "n": 2416
+    },
+    "n2_moderate": {
+      "aIoU": 17.022003928824077,
+      "AUC": 90.56649980837784,
+      "SIM": 57.115789311020784,
+      "MAE": 0.05433262777861448,
+      "n": 2416
+    },
+    "n2_touch": {
+      "aIoU": 17.035806094121774,
+      "AUC": 90.1997208295329,
+      "SIM": 56.67844173262802,
+      "MAE": 0.05431973738638246,
+      "n": 2416
+    },
+    "n3_close": {
+      "aIoU": 15.390515823137394,
+      "AUC": 91.79102572229067,
+      "SIM": 51.885041692181424,
+      "MAE": 0.04240600941677667,
+      "n": 2416
+    },
+    "n3_moderate": {
+      "aIoU": 15.423494876155935,
+      "AUC": 91.74077288062365,
+      "SIM": 52.14907833249297,
+      "MAE": 0.042215215727089,
+      "n": 2416
+    },
+    "n3_touch": {
+      "aIoU": 15.293767178354212,
+      "AUC": 91.45282453020388,
+      "SIM": 51.40198400701972,
+      "MAE": 0.04288230723696021,
+      "n": 2416
+    }
+  },
+  "heldout": {
+    "aIoU": 15.362200550630245,
+    "AUC": 89.81580895698926,
+    "SIM": 56.966732029223024,
+    "MAE": 0.051782787459393034,
+    "n": 4596
+  },
+  "observed": {
+    "aIoU": 16.612638230919817,
+    "AUC": 91.53670445612502,
+    "SIM": 53.1005057510157,
+    "MAE": 0.046936698259413594,
+    "n": 9900
+  },
+  "finished": true,
+  "done": true,
+  "split": "test",
+  "training_run": false,
+  "selection_uses_test": false,
+  "n_samples": 14496,
+  "manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+  "manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "selection_sha256": "945d9bb96949ab99074a11678e8f7ebf4f898517617329163bb4a18ea39056a4",
+  "metrics_file": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_feature_only_seen_s42/sample_metrics.npz",
+  "metrics_sha256": "b53db21e177da4040f4a1f66a307bf140fe3a394c8a901676f51fa314e33f37e",
+  "metric_order": [
+    "aIoU",
+    "AUC",
+    "SIM",
+    "MAE"
+  ],
+  "stored_metric_units": "all raw 0~1 per sample",
+  "metric_units": "aIoU/AUC/SIM percent; MAE raw",
+  "precision_audit": {
+    "cache_parity": {
+      "2": {
+        "geometry_id": "test_0dacd08b-26eb-4cbb-9bb7-0efec828d1ed_n2_close",
+        "batch_size": 8,
+        "float16_max_abs_error": 0.0019459724426269531,
+        "float16_relative_rms": 0.00020725112699437886,
+        "repeat_max_abs_error": 0.053017258644104004,
+        "repeat_relative_rms": 0.005263482220470905,
+        "batch1_max_abs_error": 0.038362741470336914,
+        "batch1_relative_rms": 0.006424409337341785,
+        "note": "오차 수치 기록. 임의 허용값으로 동등성 판정하지 않음"
+      },
+      "3": {
+        "geometry_id": "test_0dacd08b-26eb-4cbb-9bb7-0efec828d1ed_n3_close",
+        "batch_size": 8,
+        "float16_max_abs_error": 0.0019440650939941406,
+        "float16_relative_rms": 0.0002073518990073353,
+        "repeat_max_abs_error": 0.037573814392089844,
+        "repeat_relative_rms": 0.005654842127114534,
+        "batch1_max_abs_error": 0.03287148475646973,
+        "batch1_relative_rms": 0.006269081495702267,
+        "note": "오차 수치 기록. 임의 허용값으로 동등성 판정하지 않음"
+      }
+    },
+    "cache_parity_source": "/4T/data/affordance/cache/scene_v3_20261208/seen/test/complete.json",
+    "policy": "모든 조건 A 포함 같은 source의 cache를 공유. online PartField와 bitwise 동일성은 주장하지 않음.",
+    "tolerance_scope": "측정 parity 값은 해당 probe의 오차이며 전체 Test 예측의 상한이나 통계적 동등성 기준이 아님.",
+    "acceptance": "cache provenance/shape/finite 검증; 기존 online 수치를 동일 조건 성능표에 혼합하지 않음"
+  },
+  "neighbor_policy": "verified nearest cache",
+  "inference_seconds": 39.706314565992216,
+  "elapsed_seconds": 53.32179572599125,
+  "peak_gpu_memory_gib": 3.018105983734131,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "cuda_visible_devices": "3",
+  "finished_at": "2026-12-08T05:04:50.181697+00:00",
+  "protocol_file": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_feature_only_seen_s42/protocol.json"
+}

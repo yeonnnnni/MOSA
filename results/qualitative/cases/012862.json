@@ -1,0 +1,122 @@
+{
+  "index": 12862,
+  "sample_id": "test_a002143_n3_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "table",
+  "target_class_ko": "책상",
+  "affordance": "move",
+  "affordance_ko": "이동",
+  "query_en": "if you want to move this table, at which points on this table will you exert your strength?",
+  "query_ko": "이 책상을 옮기려면, 책상의 어느 점에 힘을 가할까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "hat",
+      "class_ko": "모자",
+      "target": false
+    },
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": true
+    },
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 4.0194855918535985,
+      "AUC_percent": 88.14227667035004,
+      "SIM_percent": 52.128756046295166,
+      "MAE": 0.045604925602674484
+    },
+    "B": {
+      "aIoU_percent": 4.0194855918535985,
+      "AUC_percent": 88.14227667035004,
+      "SIM_percent": 52.128756046295166,
+      "MAE": 0.045604925602674484
+    },
+    "C": {
+      "aIoU_percent": 4.813655401274131,
+      "AUC_percent": 94.91555803047045,
+      "SIM_percent": 65.91734886169434,
+      "MAE": 0.04085950925946236
+    },
+    "D": {
+      "aIoU_percent": 4.72655297024852,
+      "AUC_percent": 88.6894745542978,
+      "SIM_percent": 51.27026438713074,
+      "MAE": 0.04800942540168762
+    },
+    "E": {
+      "aIoU_percent": 4.945668516794786,
+      "AUC_percent": 95.81644638957287,
+      "SIM_percent": 62.021708488464355,
+      "MAE": 0.03871453180909157
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "random",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_random_05.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "random",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_random_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_012862",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "1c7c3c372647b3358a4dbfbf290eb73f2de6df011f981d3885fb22418441318c",
+  "gt_sha256": "7dfd678ac3c707d82ba62973babede12d1bc5134211e53f47228442439c39e6e",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

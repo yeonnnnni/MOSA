@@ -1,0 +1,31 @@
+{
+  "partfield": {
+    "repo": "mikaelaangel/partfield-ckpt",
+    "revision": "90b9b1e08b6a12fdcb6ee26b4854a26235e1765f",
+    "files": [
+      "model_objaverse.ckpt"
+    ]
+  },
+  "recap": {
+    "repo": "UCSC-VLAA/ViT-L-16-HTxt-Recap-CLIP",
+    "revision": "445500e40a7d73d3f9fde2538c18f7799cc54802",
+    "files": [
+      "open_clip_config.json",
+      "open_clip_pytorch_model.bin",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.txt"
+    ]
+  },
+  "tokenizer": {
+    "repo": "bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "files": [
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.txt",
+      "config.json"
+    ]
+  }
+}

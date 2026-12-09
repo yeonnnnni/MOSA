@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "source": "LASO-only A single-Val-best (Seen19/Unseen12)",
+  "epochs": 12,
+  "batch_size": 64,
+  "microbatch": 32,
+  "lr": 0.0001,
+  "text_lr": 5e-06,
+  "weight_decay": 0.001,
+  "warmup": 300,
+  "checkpoint_selection": "Quick Val 1200 aIoU, epoch0 included; full Val7290 after selection",
+  "test_samples": 14496,
+  "partfield_frozen_during_additional_training": true,
+  "conditions": {
+    "A": {
+      "domain": null,
+      "local": null
+    },
+    "B": {
+      "domain": "single",
+      "local": "none",
+      "patience": 0
+    },
+    "C": {
+      "domain": "scene",
+      "local": "none",
+      "patience": 3
+    },
+    "D": {
+      "domain": "single",
+      "local": "full",
+      "patience": 0
+    },
+    "E": {
+      "domain": "scene",
+      "local": "full",
+      "patience": 0
+    }
+  },
+  "ablation_variants": [
+    "center_only",
+    "random",
+    "k8",
+    "k24",
+    "feature_only",
+    "distance_only",
+    "mean_only",
+    "max_only"
+  ]
+}

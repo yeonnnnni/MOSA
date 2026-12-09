@@ -1,0 +1,88 @@
+{
+  "index": 4401,
+  "sample_id": "test_a000733_n3_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "sit",
+  "affordance_ko": "앉기",
+  "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+  "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "microwave",
+      "class_ko": "전자레인지",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    },
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 18.69140463018086,
+      "AUC_percent": 96.99306423124973,
+      "SIM_percent": 52.36327648162842,
+      "MAE": 0.0648929700255394
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 6,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_06.png"
+    }
+  ],
+  "folder": "individual/seen_test_004401",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "8c388f745fc90d84244596b1f66d1db9ea6356d3b6a0e4c32a68ca65b46c5364",
+  "gt_sha256": "ffe09b46e7340593b88ec52b14accbaae08722beaa4173cad3bcf45ceccb6a97",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

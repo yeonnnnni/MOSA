@@ -1,0 +1,83 @@
+{
+  "index": 9355,
+  "sample_id": "test_a001559_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "earphone",
+      "class_ko": "헤드폰",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 16.919606383363494,
+      "AUC_percent": 99.9633431085044,
+      "SIM_percent": 2.833259291946888,
+      "MAE": 0.02034217119216919
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 2,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_02.png"
+    }
+  ],
+  "folder": "individual/seen_test_009355",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "ab99849b134788e93bbcd351fb779ae1817f815bebf80f0ef17d625a8c79638f",
+  "gt_sha256": "bf098c95ba355e17f732ec891a43256ba4ead8d3e00c928d66a20c1ae04e5af4",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

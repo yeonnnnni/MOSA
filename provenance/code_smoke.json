@@ -1,0 +1,98 @@
+{
+  "python_files_parsed": 239,
+  "all_syntax_valid": true,
+  "wrapper_plans": {
+    "A_seen": [
+      "baseline",
+      "manifest",
+      "cache",
+      "cache",
+      "test"
+    ],
+    "B_seen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "train",
+      "test"
+    ],
+    "C_seen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "train",
+      "test"
+    ],
+    "D_seen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "neighbors",
+      "neighbors",
+      "neighbors",
+      "train",
+      "test"
+    ],
+    "E_seen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "neighbors",
+      "neighbors",
+      "neighbors",
+      "train",
+      "test"
+    ],
+    "A_unseen": [
+      "baseline",
+      "manifest",
+      "cache",
+      "cache",
+      "test"
+    ],
+    "B_unseen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "train",
+      "test"
+    ],
+    "C_unseen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "train",
+      "test"
+    ],
+    "D_unseen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "neighbors",
+      "neighbors",
+      "neighbors",
+      "train",
+      "test"
+    ],
+    "E_unseen": [
+      "manifest",
+      "cache",
+      "cache",
+      "cache",
+      "neighbors",
+      "neighbors",
+      "neighbors",
+      "train",
+      "test"
+    ]
+  },
+  "source": "제출본에 대한 CPU 정적·명령 검사",
+  "gpu_used": false
+}

@@ -1,0 +1,129 @@
+{
+  "index": 1346,
+  "sample_id": "test_a000224_n2_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "vase",
+  "target_class_ko": "꽃병",
+  "affordance": "contain",
+  "affordance_ko": "담기",
+  "query_en": "if you pour water into the vase ,which points will the water first touch when it falls into the vase ?",
+  "query_ko": "꽃병에 물을 부으면, 떨어지는 물이 꽃병 안의 어느 점에 먼저 닿을까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "vase",
+      "class_ko": "꽃병",
+      "target": true
+    },
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 36.82142673166695,
+      "AUC_percent": 99.67243644888968,
+      "SIM_percent": 60.24155616760254,
+      "MAE": 0.048233143985271454
+    },
+    "B": {
+      "aIoU_percent": 36.82142673166695,
+      "AUC_percent": 99.67243644888968,
+      "SIM_percent": 60.24155616760254,
+      "MAE": 0.048233143985271454
+    },
+    "C": {
+      "aIoU_percent": 26.42015244905845,
+      "AUC_percent": 99.6191817686226,
+      "SIM_percent": 33.84016752243042,
+      "MAE": 0.05817439407110214
+    },
+    "D": {
+      "aIoU_percent": 31.413038190260757,
+      "AUC_percent": 99.3699246556565,
+      "SIM_percent": 62.98514008522034,
+      "MAE": 0.04216461628675461
+    },
+    "E": {
+      "aIoU_percent": 2.623851693230561,
+      "AUC_percent": 87.09992027553781,
+      "SIM_percent": 6.57767653465271,
+      "MAE": 0.11458519846200943
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "low",
+      "ordinal": 8,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_08.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "low",
+      "ordinal": 8,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_08.png"
+    },
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "low",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_low_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_001346",
+  "recommended": [
+    "failure_local_vase",
+    "local 악화 2",
+    "C",
+    "E",
+    "꽃병 입구의 정답 반응이 줄고 옆 그릇 테두리에 반응함."
+  ],
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "094a20da278e6f8e1d650d951546bd8f44a7a5c17e97406627e28d963d338e10",
+  "gt_sha256": "cfcf2350b9604d50246ae44246d24f73953b45e4c1db482a0e7a480a411c9e2d",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

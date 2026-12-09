@@ -1,0 +1,8 @@
+{
+  "done": true,
+  "validated_cases": 85,
+  "validated_prediction_arrays": 313,
+  "all_sample_ids_queries_coordinates_and_gt_hashes_match": true,
+  "max_aIoU_percent_error": 0,
+  "no_gpu_used": true
+}

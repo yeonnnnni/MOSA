@@ -1,0 +1,122 @@
+{
+  "index": 8727,
+  "sample_id": "test_a001454_n3_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "bottle",
+  "target_class_ko": "병",
+  "affordance": "grasp",
+  "affordance_ko": "잡기",
+  "query_en": "if you grab the bottle ,at which points on the bottle handle will your palm touch ?",
+  "query_ko": "병을 잡는다면, 손바닥이 병 손잡이의 어느 점에 닿을까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": false
+    },
+    {
+      "class": "bottle",
+      "class_ko": "병",
+      "target": true
+    },
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 38.111301732068,
+      "AUC_percent": 87.94887055241696,
+      "SIM_percent": 41.19504988193512,
+      "MAE": 0.05468529835343361
+    },
+    "B": {
+      "aIoU_percent": 38.111301732068,
+      "AUC_percent": 87.94887055241696,
+      "SIM_percent": 41.19504988193512,
+      "MAE": 0.05468529835343361
+    },
+    "C": {
+      "aIoU_percent": 2.650425316151416,
+      "AUC_percent": 75.21701453791792,
+      "SIM_percent": 50.57138204574585,
+      "MAE": 0.06755850464105606
+    },
+    "D": {
+      "aIoU_percent": 43.68070376366181,
+      "AUC_percent": 87.64426513382003,
+      "SIM_percent": 39.16916847229004,
+      "MAE": 0.0565718412399292
+    },
+    "E": {
+      "aIoU_percent": 1.9430706118975218,
+      "AUC_percent": 75.50019888326301,
+      "SIM_percent": 50.84214210510254,
+      "MAE": 0.06136922165751457
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "low",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_05.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "low",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_008727",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "e2fc10b09c2bc044a8374c0394b355a87fac6d8f2e9629da13f0ba92ec3c81ef",
+  "gt_sha256": "c688f7627d2f72e5aafbd3cea574ead43bba143215d58a7411b479f523bf6c8d",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

@@ -1,0 +1,498 @@
+{
+  "created_at": "2026-12-08T17:12:38.769797+00:00",
+  "purpose": "팀원용 정량 자료; 저장된 평가 집계만 복사",
+  "files": [
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/summary.json",
+      "package_path": "source_reports/main_test/summary.json",
+      "sha256": "35fbe8ef349c05e46fae2143618018c198a476991e056bc21e8b150dcb85b79b",
+      "bytes": 321033
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/report.md",
+      "package_path": "source_reports/main_test/report.md",
+      "sha256": "3d8426466778ac296d52ed922248fab835493ddc9d5f5b0d093e203a5fe28dc5",
+      "bytes": 16554
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/results.csv",
+      "package_path": "source_reports/main_test/results.csv",
+      "sha256": "76bdd37226a4ed1f744af5fca83e345c479f2a0fa43de6f6e97b9e000d4f19be",
+      "bytes": 23765
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/A_seen/results.json",
+      "package_path": "source_reports/main_test/A_seen/results.json",
+      "sha256": "198ae3b044e5035e130f30ac75feac03c019c8166c74730a2635c422ca069b5f",
+      "bytes": 5798
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/A_seen/selection.json",
+      "package_path": "source_reports/main_test/A_seen/selection.json",
+      "sha256": "7c845ab784514c73d54c480a406fb760371066df27194825896561b31cff52c5",
+      "bytes": 797
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/B_single_none_seen_s42/results.json",
+      "package_path": "source_reports/main_test/B_single_none_seen_s42/results.json",
+      "sha256": "a99ff82874cb11a3abfa712fd379cc391b6c753a9cca4227953f45038ea9a070",
+      "bytes": 5845
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/B_single_none_seen_s42/selection.json",
+      "package_path": "source_reports/main_test/B_single_none_seen_s42/selection.json",
+      "sha256": "0b833cb60c50b3b6227c5d6dc5d086c6c6069f1b1b17b6a598fa6d37008d0596",
+      "bytes": 2070
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/C_scene_none_seen/results.json",
+      "package_path": "source_reports/main_test/C_scene_none_seen/results.json",
+      "sha256": "614e1ca6b735cc5d416a79c0eea1cd53fd32abc915a538f25217491087c6f42c",
+      "bytes": 5835
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/C_scene_none_seen/selection.json",
+      "package_path": "source_reports/main_test/C_scene_none_seen/selection.json",
+      "sha256": "af75b6695d9c5aaf4e2d978c2e919f2bba07cc81e88ce848677fba647ec62dfc",
+      "bytes": 2046
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/D_single_full_seen_s42/results.json",
+      "package_path": "source_reports/main_test/D_single_full_seen_s42/results.json",
+      "sha256": "9fc60dd7ff381548a702f29e188fefc2b5e87236552096b71c275c5ed69d91e8",
+      "bytes": 5862
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/D_single_full_seen_s42/selection.json",
+      "package_path": "source_reports/main_test/D_single_full_seen_s42/selection.json",
+      "sha256": "5df35cbdc8aefe31f1dc07dffd7a304f98ed8a1cdfb3bdd2b0c1ccd60399233d",
+      "bytes": 2064
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_full_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_full_seen_s42/results.json",
+      "sha256": "9b663a77c059ef974644020207bff3ca1a92f9194668ff3f656b556b01a4ca9c",
+      "bytes": 5867
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_full_seen_s42/selection.json",
+      "package_path": "source_reports/main_test/E_scene_full_seen_s42/selection.json",
+      "sha256": "09f5740b7f34e584fedac6e50cbfaabe19571670abaf88495069bd4b861877f6",
+      "bytes": 2069
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/A_unseen/results.json",
+      "package_path": "source_reports/main_test/A_unseen/results.json",
+      "sha256": "f52e06d78ece5ada3a56bd19c1fac0ff110e9ad555695ac201397de5f45d4864",
+      "bytes": 5809
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/A_unseen/selection.json",
+      "package_path": "source_reports/main_test/A_unseen/selection.json",
+      "sha256": "494924c2bfb78e8678f3394b04166fbf19fcbd7d5ed70a2a54a033646600dbc3",
+      "bytes": 805
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/B_single_none_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/B_single_none_unseen_s42/results.json",
+      "sha256": "2d21a7a33404e478cd3bda5229186fd1d2473eab27cd23b068c64e64a4f175b6",
+      "bytes": 5862
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/B_single_none_unseen_s42/selection.json",
+      "package_path": "source_reports/main_test/B_single_none_unseen_s42/selection.json",
+      "sha256": "75445403f443f04611e3e9f2e1fd7cd3bae0d7274a424efc3ab914043259ddc4",
+      "bytes": 2079
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/C_scene_none_unseen/results.json",
+      "package_path": "source_reports/main_test/C_scene_none_unseen/results.json",
+      "sha256": "7d32aee4199bb9a5875ee793b1f3a86cd5816bc232064ac2328ae9737936b992",
+      "bytes": 5848
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/C_scene_none_unseen/selection.json",
+      "package_path": "source_reports/main_test/C_scene_none_unseen/selection.json",
+      "sha256": "563a5cdde32cde09c421ba53af38d9222a9373f5565213813613e76a3440b660",
+      "bytes": 2048
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/D_single_full_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/D_single_full_unseen_s42/results.json",
+      "sha256": "2ee031e46ccfc69dc380420940e8e98cdc0b5fb021e4c7bdf13fe5874e8ad017",
+      "bytes": 5874
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/D_single_full_unseen_s42/selection.json",
+      "package_path": "source_reports/main_test/D_single_full_unseen_s42/selection.json",
+      "sha256": "9bc4284937c3fb80bea36b23ce1604234a7f742ef872a36ba197af58e9326f01",
+      "bytes": 2076
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_full_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_full_unseen_s42/results.json",
+      "sha256": "a694c48cba46fca5aef795f53fba91b238352c2f31a098e29ca2b15e734eda9e",
+      "bytes": 5882
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_full_unseen_s42/selection.json",
+      "package_path": "source_reports/main_test/E_scene_full_unseen_s42/selection.json",
+      "sha256": "41c7d6a6d04a3917051e168a01fb03bf6ead14524eca12e987e4ea563aea2449",
+      "bytes": 2075
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_center_only_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_center_only_seen_s42/results.json",
+      "sha256": "d773cbd0286fefeca127b75691c152d2935e6f09e7359f77bc6a67c6320a672c",
+      "bytes": 5901
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_random_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_random_seen_s42/results.json",
+      "sha256": "8a4216b8e055d612a91bf0175a129551036e907a481061f956754c78b51168df",
+      "bytes": 5940
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_k8_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_k8_seen_s42/results.json",
+      "sha256": "f5906b01cacab3275f362a96073ec41981080c161ac9a355c41a2f0bcf1b1426",
+      "bytes": 5860
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_k24_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_k24_seen_s42/results.json",
+      "sha256": "ae5e67451c0f73676ec7a79fe0471a8ef471856c022dfaa5009eeea3d1f9fa3a",
+      "bytes": 5867
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_feature_only_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_feature_only_seen_s42/results.json",
+      "sha256": "8cd2c8c45f0a3184217b0bfd033e1d40d1f4a76ceb9699fcfd0d34fac04fe9aa",
+      "bytes": 5900
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_only_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_only_seen_s42/results.json",
+      "sha256": "a3e7301b07ef4fe3159cd902a850b2869585e10ffb3ce116c24e43d499bb5eb8",
+      "bytes": 5916
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_mean_only_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_mean_only_seen_s42/results.json",
+      "sha256": "a8cb597bea4ac21960d2e276467f077e7935a525c4962037430c97178524f97a",
+      "bytes": 5889
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_max_only_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_max_only_seen_s42/results.json",
+      "sha256": "a43ab5b9b51e71d3128ccdd58358286d7837053522fa36e10c7efaac5012d90c",
+      "bytes": 5894
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_no_center_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_no_center_seen_s42/results.json",
+      "sha256": "c33589c5ddcebf293b85cddb580582f462c671f5cc7307dc3eb79fbc51874401",
+      "bytes": 5893
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_mean_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_mean_seen_s42/results.json",
+      "sha256": "9c727f6457b33dd86737284ef70a7584b1a3079cf0d8b4adf8536f3f1d4e00f5",
+      "bytes": 5915
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_rms_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_rms_seen_s42/results.json",
+      "sha256": "8dfa3aa1e981e242d6e6622c943bcad77a6521c8c980cb05d471c029d2a46569",
+      "bytes": 5910
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_max_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_max_seen_s42/results.json",
+      "sha256": "2c542fc039aa0733af1313ac93ca5d1be7389cb4fb6190f46588ef2a7d414f05",
+      "bytes": 5904
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_absolute_neighbor_seen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_absolute_neighbor_seen_s42/results.json",
+      "sha256": "d8a6b5a1382c21fcc84b19ccfccc544b199bb52b0105d84a8917a3c2f64dacce",
+      "bytes": 5928
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_center_only_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_center_only_unseen_s42/results.json",
+      "sha256": "30fdd8c05d4533606fcff43bef4f50550fa1412e0fffd4a8a467c7545771cba9",
+      "bytes": 5907
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_random_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_random_unseen_s42/results.json",
+      "sha256": "f0d41aa70f2a7946e26710d4e3751b6d41772196b678fec76b6db3f90441a7fe",
+      "bytes": 5954
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_k8_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_k8_unseen_s42/results.json",
+      "sha256": "8043e2c4fcd324670bf63f81e4770f24566789f327a16a753e73c050ee7d04c1",
+      "bytes": 5877
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_k24_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_k24_unseen_s42/results.json",
+      "sha256": "7c62eadb683d440456beacb10397474a86f50a63ce527f106e426b430437d32f",
+      "bytes": 5875
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_feature_only_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_feature_only_unseen_s42/results.json",
+      "sha256": "878597d910acea4d14a35a25b48cff31555ad110842699969ad42a39917f8f60",
+      "bytes": 5918
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_only_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_only_unseen_s42/results.json",
+      "sha256": "abd272ea682726d4f688ca12f77a7c0ce61393d74d185846ad0fa4fcefbb19dc",
+      "bytes": 5916
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_mean_only_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_mean_only_unseen_s42/results.json",
+      "sha256": "a3e5a10c68c0b157b01ad85e74b3dd05ba4ae554609d83297587d79178d6d4b4",
+      "bytes": 5905
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_max_only_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_max_only_unseen_s42/results.json",
+      "sha256": "00a1e58b91b7f7c5c61e4ddcfe59302ff466d6471651725918d0a45d0a21dd0c",
+      "bytes": 5897
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_no_center_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_no_center_unseen_s42/results.json",
+      "sha256": "c0c6e4d625a1656dc68f574e98c324d940ab05e60deafe4d532f3c6ea0a74ace",
+      "bytes": 5911
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_mean_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_mean_unseen_s42/results.json",
+      "sha256": "be9f807eb571846abdcde2db48d3baff4f401464e4ef979be2448795ddbee955",
+      "bytes": 5921
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_rms_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_rms_unseen_s42/results.json",
+      "sha256": "b0c943839a1599d3a29a61e3e0dc081b231f2e537b5871633311712006e23b9e",
+      "bytes": 5921
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_distance_max_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_distance_max_unseen_s42/results.json",
+      "sha256": "6cf4fcb4e198f7a8dcb0340256d88027ab8863353ed1bc50722145e3f5c57f0a",
+      "bytes": 5918
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_20261208_1350/E_scene_absolute_neighbor_unseen_s42/results.json",
+      "package_path": "source_reports/main_test/E_scene_absolute_neighbor_unseen_s42/results.json",
+      "sha256": "ec3883073f05907c2ef1326944a1dbbb7ca2191f17b59b9c91e6d33ff0ff7b90",
+      "bytes": 5945
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_controls_20261208_1620/seen/results.json",
+      "package_path": "source_reports/scale_position_controls/seen/results.json",
+      "sha256": "e3a8a4c8ac614f16ce0312017b175f03cf67bd4e23687e84db90bfe98bd5f7d7",
+      "bytes": 46738
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_controls_20261208_1620/seen/report.md",
+      "package_path": "source_reports/scale_position_controls/seen/report.md",
+      "sha256": "721d676861e362467d92c6ba56ff033570cd3aa51c9a1b93ffd8c4b251d4517d",
+      "bytes": 699
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_controls_20261208_1620/unseen/results.json",
+      "package_path": "source_reports/scale_position_controls/unseen/results.json",
+      "sha256": "022d084c8b53bcda859b0393c9d9eba19338c73100087a3d7a5cbe2db68fe193",
+      "bytes": 46693
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/scene_v3_test_controls_20261208_1620/unseen/report.md",
+      "package_path": "source_reports/scale_position_controls/unseen/report.md",
+      "sha256": "a972a5f3b1e2f44cf5bad6e6f4dcb49581989e7e54fcce28048fcd2b6e6edeed",
+      "bytes": 701
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/report.md",
+      "package_path": "source_reports/count_layout_v4/report.md",
+      "sha256": "855e164298fb873849dc1230a101ea81d4a7c94c89a199f14f6ff001bd70ea9b",
+      "bytes": 62975
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count2_seen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count2_seen_count/results.json",
+      "sha256": "9655b19d0596529f275b489ee7803b13423091c6e4f8e5f11ea84b9286dc59a2",
+      "bytes": 34117
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count3_seen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count3_seen_count/results.json",
+      "sha256": "441617f6d8a66fa122c3388834717693d24fcc5e59bfaff075ff0169b5d347cf",
+      "bytes": 34191
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count4_seen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count4_seen_count/results.json",
+      "sha256": "6438736c1d5bdaf73d0fde711ebcbbb9d1e3f2217d2f6471fce3e3ee5973a776",
+      "bytes": 34190
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count5_seen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count5_seen_count/results.json",
+      "sha256": "e16443e7f99c498f11c57b533f1c26faebe41525706f313e0d84e02ba197bd35",
+      "bytes": 34170
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count2_unseen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count2_unseen_count/results.json",
+      "sha256": "92c6ffaad4bfbebb4f88fa8502cecef73b50757912de662a3057b9a83ff49076",
+      "bytes": 34177
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count3_unseen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count3_unseen_count/results.json",
+      "sha256": "99e140f0d9bb65f5acb6526b8411cab8816832b70d3ab0772d0719cb776c71d3",
+      "bytes": 34165
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count4_unseen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count4_unseen_count/results.json",
+      "sha256": "e9231ce991cefe3ee7dfe45ecb8202c7ec2265d2369d6310a3a5a0016318b2a0",
+      "bytes": 34199
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count5_unseen_count/results.json",
+      "package_path": "source_reports/count_layout_v4/E_count5_unseen_count/results.json",
+      "sha256": "77f2b65463cd4af6e14ec905f87cf2502add9c14fb935ce822d7fe8ea8aec250",
+      "bytes": 34177
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/report.md",
+      "package_path": "source_reports/matched_single_v6/report.md",
+      "sha256": "65cad631634f4d7b1b9c9208a6612b4ac61dc0be6ca539708efbce6b2909888e",
+      "bytes": 9561
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/report.json",
+      "package_path": "source_reports/matched_single_v6/report.json",
+      "sha256": "dbd4275ac57b808b7dc9505b807061900f4c82a88673ef610600c7a47f550062",
+      "bytes": 1038823
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count2_seen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count2_seen_count/results.json",
+      "sha256": "f8ee470d4f1ba2e28429a29aa6ccf8eb68c27a3b02926923d243d0a0a80dce97",
+      "bytes": 34183
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count3_seen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count3_seen_count/results.json",
+      "sha256": "b4e2ead5e2632ef3e69fd27e960c1553946ba4fce6a0d0f13812c53fb15473b2",
+      "bytes": 34153
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count4_seen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count4_seen_count/results.json",
+      "sha256": "a027af2998b60306c5725203cdaceb905bd5ed1128aa535813da7268bc102afc",
+      "bytes": 34176
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count5_seen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count5_seen_count/results.json",
+      "sha256": "648ed5d951a7b128231d951aad980b27c8ffc271f4b9e5abebd485363bb782be",
+      "bytes": 34165
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count2_unseen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count2_unseen_count/results.json",
+      "sha256": "851b335a9cf9eb191f2143013b219b7399a983f5b6aecc245a9ee92a8a896d9c",
+      "bytes": 34222
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count3_unseen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count3_unseen_count/results.json",
+      "sha256": "0e88adf6512480d915d670c57e96bffe32796ecd00948073d728ac0d4df23503",
+      "bytes": 34235
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count4_unseen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count4_unseen_count/results.json",
+      "sha256": "f5e725011460ed3f27782613467ea3d9b68282c8fd7b35941508067f8fa07d9a",
+      "bytes": 34234
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/matched_single_count_v6_20261208_2150/eval/S_count5_unseen_count/results.json",
+      "package_path": "source_reports/matched_single_v6/S_count5_unseen_count/results.json",
+      "sha256": "75ecff23d4255e4726560b4a7f046c4ed6d691a8255328777a3cb2e10fc2de22",
+      "bytes": 34239
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/report.md",
+      "package_path": "source_reports/layout_mix_v5/report.md",
+      "sha256": "96a22212b0c0321ef1d0542f807065e16f1af5a596ccba27068da39bfabf92f4",
+      "bytes": 1010
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/fairness_audit.json",
+      "package_path": "source_reports/layout_mix_v5/fairness_audit.json",
+      "sha256": "ea6c4d4cd73e37c1902894405e162a3e7423b0c1b23fe6ef14c39f7a88aa2f90",
+      "bytes": 6957
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count3_seen_count/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_count3_seen_count/results.json",
+      "sha256": "441617f6d8a66fa122c3388834717693d24fcc5e59bfaff075ff0169b5d347cf",
+      "bytes": 34191
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/eval/E_layout_mix_seen_count/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_layout_mix_seen_count/results.json",
+      "sha256": "3840ddefa5440722db24d9ff15580d538d35472f3c5d1800120067dd865a5b01",
+      "bytes": 34195
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count3_seen_layout/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_count3_seen_layout/results.json",
+      "sha256": "ed7ced8d1b711f15ee2a5b15ea53c39c1096abf3a08c013f6c86fcc63dd94baf",
+      "bytes": 40639
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/eval/E_layout_mix_seen_layout/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_layout_mix_seen_layout/results.json",
+      "sha256": "b2b3e81ea74e15da34b61cbc514e325a40f40e3ce02e6b24b0fbae4148c1a112",
+      "bytes": 40701
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count3_unseen_count/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_count3_unseen_count/results.json",
+      "sha256": "99e140f0d9bb65f5acb6526b8411cab8816832b70d3ab0772d0719cb776c71d3",
+      "bytes": 34165
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/eval/E_layout_mix_unseen_count/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_layout_mix_unseen_count/results.json",
+      "sha256": "6df0aea69e31e7e5f4d6e44a12fa8659c2b52511ea042d07fdbd6879d9a5f0af",
+      "bytes": 34173
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/count_layout_v4_20261208_1920/eval/E_count3_unseen_layout/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_count3_unseen_layout/results.json",
+      "sha256": "b0ac16085dfbd553ec5049d4071f379bcb4403e83567665a43b936c44ef62bf8",
+      "bytes": 40628
+    },
+    {
+      "original_path": "/4T/data/affordance/runs/layout_mix_v5_20261208/eval/E_layout_mix_unseen_layout/results.json",
+      "package_path": "source_reports/layout_mix_v5/E_layout_mix_unseen_layout/results.json",
+      "sha256": "39bd46362a221b6ccf44f1a77428896136416be37b70a43e95ce402b0b9feb59",
+      "bytes": 40670
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "index": 12865,
+  "sample_id": "test_a002144_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "table",
+  "target_class_ko": "책상",
+  "affordance": "support",
+  "affordance_ko": "물건 올리기",
+  "query_en": "if you want to put something on the table ,at which points on the table would you put the object ?",
+  "query_ko": "책상에 물건을 올려놓으려면, 책상의 어느 점에 놓을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": true
+    },
+    {
+      "class": "trashcan",
+      "class_ko": "쓰레기통",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 1.0813513136952713,
+      "AUC_percent": 85.28652238071815,
+      "SIM_percent": 48.36762547492981,
+      "MAE": 0.08677861839532852
+    },
+    "B": {
+      "aIoU_percent": 1.0813513136952713,
+      "AUC_percent": 85.28652238071815,
+      "SIM_percent": 48.36762547492981,
+      "MAE": 0.08677861839532852
+    },
+    "C": {
+      "aIoU_percent": 2.0717107028082595,
+      "AUC_percent": 92.26717494671257,
+      "SIM_percent": 79.32837009429932,
+      "MAE": 0.033776722848415375
+    },
+    "D": {
+      "aIoU_percent": 0.825018470413447,
+      "AUC_percent": 83.06115756681423,
+      "SIM_percent": 44.3198025226593,
+      "MAE": 0.08508305996656418
+    },
+    "E": {
+      "aIoU_percent": 2.356614904512859,
+      "AUC_percent": 92.69224463026727,
+      "SIM_percent": 79.24347519874573,
+      "MAE": 0.03608265519142151
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_05.png"
+    },
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "random",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_random_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_012865",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "a2ba2f28a993a2bbad86d3b1146b1537266ebab9884d02eec64ed76b2967ae93",
+  "gt_sha256": "451d163d25e1ee90e2965c78085394cdba3c30aa61f37f3bcb204b9467c6654c",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

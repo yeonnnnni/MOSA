@@ -1,0 +1,59 @@
+{
+  "job_id": "test_E_scene_absolute_neighbor_unseen_s42",
+  "condition": "E_scene_absolute_neighbor",
+  "setting": "unseen",
+  "checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_absolute_neighbor_unseen_s42/ckpt/best.pt",
+  "checkpoint_sha256": "5fbbfc9d669830410f61ad0a98937106770d76042ab98327109d925fd628272f",
+  "test_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+  "test_manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "selection_uses_test": false,
+  "source_run": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_absolute_neighbor_unseen_s42",
+  "training_results_sha256": "674bee05f477d7a11f57733150ced6755da5de5e5cde4201b0f4e6731cb39c73",
+  "selected_epoch": 9,
+  "selection_metric": "Quick Val 1,200개 aIoU 최대 (epoch 0 포함)",
+  "selected_quick_val_aIoU": 13.067149977130537,
+  "full_val": {
+    "overall": {
+      "aIoU": 13.98077821828755,
+      "AUC": 89.31667743219944,
+      "SIM": 50.414766857030855,
+      "MAE": 0.051435881090032345,
+      "n": 7290
+    },
+    "loss": 1.0553147357514203,
+    "seconds": 26.689935818008962,
+    "groups": {
+      "n2": {
+        "aIoU": 14.567746439577995,
+        "AUC": 88.81368073063473,
+        "SIM": 53.31859582866157,
+        "MAE": 0.05767973923879396,
+        "n": 3645
+      },
+      "n3": {
+        "aIoU": 13.393809996997105,
+        "AUC": 89.81967413376418,
+        "SIM": 47.510937885400146,
+        "MAE": 0.045192022941270726,
+        "n": 3645
+      }
+    },
+    "heldout": {
+      "aIoU": 8.404018985388593,
+      "AUC": 84.13437966386157,
+      "SIM": 46.56090600406414,
+      "MAE": 0.05673548737231204,
+      "n": 2316
+    },
+    "observed": {
+      "aIoU": 16.577435713943757,
+      "AUC": 91.72966529538209,
+      "SIM": 52.20920628917219,
+      "MAE": 0.048968271892251926,
+      "n": 4974
+    }
+  },
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/unseen/best.pt",
+  "source_checkpoint_sha256": "07bba3215a4571a8f46ceb4de85fe61fe320a35c22a68c281d13bdead9b8c222",
+  "frozen_at": "2026-12-08T05:08:41.809023+00:00"
+}

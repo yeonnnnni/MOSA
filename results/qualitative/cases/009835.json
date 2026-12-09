@@ -1,0 +1,111 @@
+{
+  "index": 9835,
+  "sample_id": "test_a001639_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "bag",
+      "class_ko": "가방",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 11.58257467159359,
+      "AUC_percent": 98.47877935420743,
+      "SIM_percent": 4.802798852324486,
+      "MAE": 0.01751282624900341
+    },
+    "B": {
+      "aIoU_percent": 11.58257467159359,
+      "AUC_percent": 98.47877935420743,
+      "SIM_percent": 4.802798852324486,
+      "MAE": 0.01751282624900341
+    },
+    "C": {
+      "aIoU_percent": 49.88478858850378,
+      "AUC_percent": 100.0,
+      "SIM_percent": 7.556358724832535,
+      "MAE": 0.021748526021838188
+    },
+    "D": {
+      "aIoU_percent": 6.384414433724113,
+      "AUC_percent": 95.84148727984343,
+      "SIM_percent": 2.841723710298538,
+      "MAE": 0.026466958224773407
+    },
+    "E": {
+      "aIoU_percent": 76.85049434072872,
+      "AUC_percent": 100.0,
+      "SIM_percent": 34.323662519454956,
+      "MAE": 0.0036582285538315773
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "high",
+      "ordinal": 10,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_10.png"
+    }
+  ],
+  "folder": "individual/seen_test_009835",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "86e8f3c6c0188c756b99b460015351a9e326722e08a73f567e322f2b828d9f84",
+  "gt_sha256": "9a7fecea132ea8440248f06bb14c749a97a8b81e343a0639d5231b9c1262a1a6",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

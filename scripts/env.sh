@@ -1,0 +1,11 @@
+# 제출 코드용 환경 설정. source scripts/env.sh 로 사용한다.
+export AFFORDANCE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="$AFFORDANCE_ROOT/espresso:$AFFORDANCE_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export AFFORDANCE_DATA_ROOT="${AFFORDANCE_DATA_ROOT:-$AFFORDANCE_ROOT/data}"
+export AFFORDANCE_OUTPUT_ROOT="${AFFORDANCE_OUTPUT_ROOT:-$AFFORDANCE_ROOT/outputs}"
+export AFFORDANCE_WORK_ROOT="${AFFORDANCE_WORK_ROOT:-$AFFORDANCE_OUTPUT_ROOT}"
+export AFFORDANCE_CHECKPOINT_DIR="${AFFORDANCE_CHECKPOINT_DIR:-$AFFORDANCE_ROOT/weights}"
+export HF_HOME="${HF_HOME:-$AFFORDANCE_ROOT/.cache/huggingface}"
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
+export WANDB_MODE="${WANDB_MODE:-disabled}"
+# Conda 환경 활성화와 GPU driver 설치는 이 파일에서 하지 않는다.

@@ -1,0 +1,9 @@
+weights/
+data/
+work/
+outputs/
+.venv/
+__pycache__/
+*.pyc
+.env
+.hf-auth/

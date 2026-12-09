@@ -1,0 +1,209 @@
+{
+  "created_at": "2026-12-08T01:54:49.694955+00:00",
+  "identity": {
+    "setting": "unseen",
+    "source_checkpoint_sha256": "07bba3215a4571a8f46ceb4de85fe61fe320a35c22a68c281d13bdead9b8c222",
+    "manifests": {
+      "train": "d1397047ea48960365300ec7dc4ce98faaeb5ed963dbeba663da14f8f4240723",
+      "quick_val": "0dd84a5caa2bfae4ab78c43251c404d1a706a46b909afdd2f947a27a994feb0f",
+      "val": "44ac1f2efb93336f20ac443569a1fc2a62894f9815baae790d4ff6ecce21eef4"
+    },
+    "code": {
+      "experiments/train_scene_v3_ablation.py": "957059d7bdab2b82299af3caa500cb5d8a1fb5e223ee51ed2c81369f6a521401",
+      "experiments/scene_dataset_v3.py": "a9979e9dd5a83f058daf9e07e1619f2022dc9a6af72594b6ee89ea840b71934a",
+      "experiments/cache_scene_v3_training.py": "862650b3e2e02dcb91f50b6712369556a40810ac9fd2422514993bce4bf2fa77",
+      "espresso/espresso/model.py": "927c3dd6be761307399065738aa63a91ed7895edcba5e9320c41bfef479ac469",
+      "espresso/espresso/metrics.py": "780791e19d3993494df15e30f95d301a0d551d99ed15a07656bdbcb6d85a93d2",
+      "experiments/evaluate_scene_rule_baseline.py": "86c06a4aa23603a171bc2acb97d021dc01ff51ce8f8de6a6ae24cfdced059643",
+      "experiments/local_field_ablation.py": "2daa7c89765ac68e61aa05c4057ed4376ffe508cbc861829854c04796960d1ed",
+      "experiments/cache_local_neighbors_v3.py": "c3a7dc84e0acf553efe6ce5ee7a54f53cb837f9b1600ce7878f1bb8b61ab903c"
+    },
+    "training": {
+      "seed": 42,
+      "epochs": 12,
+      "min_epochs": 6,
+      "patience": 0,
+      "min_delta": 0.0,
+      "lr": 0.0001,
+      "text_lr": 5e-06,
+      "weight_decay": 0.001,
+      "warmup": 300,
+      "batch_size": 64,
+      "microbatch": 32,
+      "variant": "k24",
+      "train_domain": "scene",
+      "local_chunk_size": 1024
+    },
+    "feature_cache": {
+      "train": "/4T/data/affordance/cache/scene_v3_20261208/unseen/train",
+      "val": "/4T/data/affordance/cache/scene_v3_20261208/unseen/val"
+    },
+    "neighbors": {
+      "mode": "nearest",
+      "fallback": "CPU scipy cKDTree; worker LRU32",
+      "train": {
+        "schema": 1,
+        "mode": "nearest",
+        "view": "scene",
+        "seed": 42,
+        "manifest_sha256": "d1397047ea48960365300ec7dc4ce98faaeb5ed963dbeba663da14f8f4240723",
+        "source_sha256": {
+          "objects_train.pkl": "d7fd8510376ac772a02d27a76c63bb7924896b94e6ac2a907ac0ea6ff33b1ec9",
+          "anno_train.pkl": "692db88372adff3d56e41ab67da121d8f7ad33cd98f4ef1b641cf1e313d98f88",
+          "Affordance-Question.csv": "d87a2419e5b381f21b3c26241108f794eee4754c633ce41cdf01eab2641a1f90"
+        },
+        "index_sha256": "5036da969c68d1bd69fd779bc831c732ed177e3d16c53147a8282daf77273fd4",
+        "shapes": {
+          "4096": [
+            18480,
+            4096,
+            24
+          ],
+          "6144": [
+            18480,
+            6144,
+            24
+          ]
+        },
+        "normalization": "torch float32 mean center/RMS radius",
+        "single_coordinates": "LASO pc_normalize 후 RMS 정규화",
+        "source_code_sha256": {
+          "experiments/cache_local_neighbors_v3.py": "c3a7dc84e0acf553efe6ce5ee7a54f53cb837f9b1600ce7878f1bb8b61ab903c",
+          "experiments/local_field_ablation.py": "2daa7c89765ac68e61aa05c4057ed4376ffe508cbc861829854c04796960d1ed",
+          "experiments/scene_dataset_v3.py": "a9979e9dd5a83f058daf9e07e1619f2022dc9a6af72594b6ee89ea840b71934a",
+          "espresso/espresso/data.py": "7ee98cca4c3a9d8c3891e23373ff685d1d5b2f0c90703db4685086e37f54e1c6"
+        },
+        "nearest_algorithm": "scipy cKDTree exact query, self excluded, float32 distance recomputed and sorted",
+        "random_algorithm": "geometry-specific fixed seed, uniform unique nonself 24 sample then distance sort",
+        "tie_caveat": "같은 거리 cutoff에서 torch.topk와 선택한 이웃이 다를 수 있음; 모든 조건은 같은 cache 사용"
+      },
+      "val": {
+        "schema": 1,
+        "mode": "nearest",
+        "view": "scene",
+        "seed": 42,
+        "manifest_sha256": "44ac1f2efb93336f20ac443569a1fc2a62894f9815baae790d4ff6ecce21eef4",
+        "source_sha256": {
+          "objects_val.pkl": "c488dae628da8f866df3d60c2af520ff799ef39fb23d93e295a801889b222d1b",
+          "anno_val.pkl": "a0e6c7bee4523bdcd09985d4662afe4b2dd7ff98d638285647d61ee5c0205373",
+          "Affordance-Question.csv": "d87a2419e5b381f21b3c26241108f794eee4754c633ce41cdf01eab2641a1f90"
+        },
+        "index_sha256": "cae7695cca052c3da2f28d3719a190deb7446d2755e2e0e6cb7d33c7cd095a88",
+        "shapes": {
+          "4096": [
+            1548,
+            4096,
+            24
+          ],
+          "6144": [
+            1548,
+            6144,
+            24
+          ]
+        },
+        "normalization": "torch float32 mean center/RMS radius",
+        "single_coordinates": "LASO pc_normalize 후 RMS 정규화",
+        "source_code_sha256": {
+          "experiments/cache_local_neighbors_v3.py": "c3a7dc84e0acf553efe6ce5ee7a54f53cb837f9b1600ce7878f1bb8b61ab903c",
+          "experiments/local_field_ablation.py": "2daa7c89765ac68e61aa05c4057ed4376ffe508cbc861829854c04796960d1ed",
+          "experiments/scene_dataset_v3.py": "a9979e9dd5a83f058daf9e07e1619f2022dc9a6af72594b6ee89ea840b71934a",
+          "espresso/espresso/data.py": "7ee98cca4c3a9d8c3891e23373ff685d1d5b2f0c90703db4685086e37f54e1c6"
+        },
+        "nearest_algorithm": "scipy cKDTree exact query, self excluded, float32 distance recomputed and sorted",
+        "random_algorithm": "geometry-specific fixed seed, uniform unique nonself 24 sample then distance sort",
+        "tie_caveat": "같은 거리 cutoff에서 torch.topk와 선택한 이웃이 다를 수 있음; 모든 조건은 같은 cache 사용"
+      }
+    }
+  },
+  "config": {
+    "checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/unseen/best.pt",
+    "train_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/unseen_train.json",
+    "quick_val_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/quick_val.json",
+    "val_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/val.json",
+    "train_cache": "/4T/data/affordance/cache/scene_v3_20261208/unseen/train",
+    "val_cache": "/4T/data/affordance/cache/scene_v3_20261208/unseen/val",
+    "out": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_k24_unseen_s42",
+    "setting": "unseen",
+    "variant": "k24",
+    "train_domain": "scene",
+    "single_cache": null,
+    "train_neighbor_cache": "/4T/data/affordance/cache/scene_v3_neighbors_20261208/unseen_train",
+    "val_neighbor_cache": "/4T/data/affordance/cache/scene_v3_neighbors_20261208/val",
+    "local_chunk_size": 1024,
+    "epochs": 12,
+    "min_epochs": 6,
+    "patience": 0,
+    "min_delta": 0.0,
+    "lr": 0.0001,
+    "text_lr": 5e-06,
+    "weight_decay": 0.001,
+    "warmup": 300,
+    "batch_size": 64,
+    "microbatch": 32,
+    "workers": 4,
+    "threads": 2,
+    "seed": 42,
+    "log_every": 20,
+    "smoke_steps": 0,
+    "smoke_val_samples": 32,
+    "resume": false,
+    "wandb_mode": "online",
+    "wandb_entity": "ljy5786-",
+    "wandb_project": "LASO-baseline"
+  },
+  "total_steps": 2172,
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/unseen/best.pt",
+  "source_checkpoint_sha256": "07bba3215a4571a8f46ceb4de85fe61fe320a35c22a68c281d13bdead9b8c222",
+  "counts": {
+    "train": 69348,
+    "quick_val": 1200,
+    "val": 7290
+  },
+  "smoke": false,
+  "full_train_annotation_reference": 11558,
+  "epoch_train_samples": [
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558,
+    11558
+  ],
+  "epoch_optimizer_steps": [
+    181,
+    181,
+    181,
+    181,
+    181,
+    181,
+    181,
+    181,
+    181,
+    181,
+    181,
+    181
+  ],
+  "frozen": "PartField 전체 및 eval 통계",
+  "trainable": "Recap-CLIP text, Espresso decoder, 선택한 local",
+  "loss": "원래 BCE + 양성/음성 Dice, 장면 표본별 동일 가중치",
+  "checkpoint_selection": "고정 Quick Val 1200개 aIoU; 전체 Val 최댓값과 다를 수 있음",
+  "final_evaluation": "선택된 best checkpoint를 전체 Val에 한 번 평가; Test 사용 안 함",
+  "geometry": "전체 장면 feature, 원래 2048점/물체, 원래 모델의 전체 bbox 정규화",
+  "sampling": "epoch별 원본 annotation당 1조건, 6epoch에 2/3물체 × 3간격 전 조건",
+  "query": "Train Question1..14 결정적 선택; Val Question0",
+  "augmentation": "회전/추가 배율 변화 없음",
+  "extra_losses": "추가 loss 없음",
+  "variant": "k24",
+  "train_domain": "scene",
+  "early_stopping": false,
+  "fixed_epoch6_checkpoint": true,
+  "optimizer": "AdamW betas=(0.9,0.999), warmup+cosine, clip_grad_norm=1",
+  "accumulation": "동일 점 수 batch를 microbatch로 나눠 micro_count/group_count로 loss 가중",
+  "checkpoint_format": "text+decoder만 저장; PartField는 source checkpoint SHA로 참조"
+}

@@ -1,0 +1,270 @@
+{
+  "passed": true,
+  "same_core_training_functions": true,
+  "settings": {
+    "seen": {
+      "passed": true,
+      "annotations": 16120,
+      "same_source_checkpoint": true,
+      "same_source_data_fingerprints": true,
+      "same_training_hyperparameters": true,
+      "same_val_manifest_and_873_sample_ids": true,
+      "same_annotation_gap_and_metadata_at_every_epoch": true,
+      "same_macro_and_micro_batch_annotation_order": true,
+      "actual_loader_query_and_gt_probes": 144,
+      "same_original_query_selection_implementation": true,
+      "epoch_optimizer_steps": [
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252,
+        252
+      ],
+      "total_steps": 3024,
+      "layout_gap_exposure_per_annotation": 2,
+      "epoch_layout_gap_counts": [
+        {
+          "line_touch": 2687,
+          "line_close": 2687,
+          "line_moderate": 2687,
+          "bent_touch": 2687,
+          "bent_close": 2686,
+          "bent_moderate": 2686
+        },
+        {
+          "line_close": 2687,
+          "line_moderate": 2687,
+          "bent_touch": 2687,
+          "bent_close": 2687,
+          "bent_moderate": 2686,
+          "line_touch": 2686
+        },
+        {
+          "line_moderate": 2687,
+          "bent_touch": 2687,
+          "bent_close": 2687,
+          "bent_moderate": 2687,
+          "line_touch": 2686,
+          "line_close": 2686
+        },
+        {
+          "bent_touch": 2687,
+          "bent_close": 2687,
+          "bent_moderate": 2687,
+          "line_touch": 2687,
+          "line_close": 2686,
+          "line_moderate": 2686
+        },
+        {
+          "bent_close": 2687,
+          "bent_moderate": 2687,
+          "line_touch": 2687,
+          "line_close": 2687,
+          "line_moderate": 2686,
+          "bent_touch": 2686
+        },
+        {
+          "bent_moderate": 2687,
+          "line_touch": 2687,
+          "line_close": 2687,
+          "line_moderate": 2687,
+          "bent_touch": 2686,
+          "bent_close": 2686
+        },
+        {
+          "line_touch": 2687,
+          "line_close": 2687,
+          "line_moderate": 2687,
+          "bent_touch": 2687,
+          "bent_close": 2686,
+          "bent_moderate": 2686
+        },
+        {
+          "line_close": 2687,
+          "line_moderate": 2687,
+          "bent_touch": 2687,
+          "bent_close": 2687,
+          "bent_moderate": 2686,
+          "line_touch": 2686
+        },
+        {
+          "line_moderate": 2687,
+          "bent_touch": 2687,
+          "bent_close": 2687,
+          "bent_moderate": 2687,
+          "line_touch": 2686,
+          "line_close": 2686
+        },
+        {
+          "bent_touch": 2687,
+          "bent_close": 2687,
+          "bent_moderate": 2687,
+          "line_touch": 2687,
+          "line_close": 2686,
+          "line_moderate": 2686
+        },
+        {
+          "bent_close": 2687,
+          "bent_moderate": 2687,
+          "line_touch": 2687,
+          "line_close": 2687,
+          "line_moderate": 2686,
+          "bent_touch": 2686
+        },
+        {
+          "bent_moderate": 2687,
+          "line_touch": 2687,
+          "line_close": 2687,
+          "line_moderate": 2687,
+          "bent_touch": 2686,
+          "bent_close": 2686
+        }
+      ],
+      "test_not_used_for_checkpoint_selection": true
+    },
+    "unseen": {
+      "passed": true,
+      "annotations": 11558,
+      "same_source_checkpoint": true,
+      "same_source_data_fingerprints": true,
+      "same_training_hyperparameters": true,
+      "same_val_manifest_and_873_sample_ids": true,
+      "same_annotation_gap_and_metadata_at_every_epoch": true,
+      "same_macro_and_micro_batch_annotation_order": true,
+      "actual_loader_query_and_gt_probes": 144,
+      "same_original_query_selection_implementation": true,
+      "epoch_optimizer_steps": [
+        181,
+        181,
+        181,
+        181,
+        181,
+        181,
+        181,
+        181,
+        181,
+        181,
+        181,
+        181
+      ],
+      "total_steps": 2172,
+      "layout_gap_exposure_per_annotation": 2,
+      "epoch_layout_gap_counts": [
+        {
+          "line_touch": 1886,
+          "line_close": 1925,
+          "line_moderate": 1943,
+          "bent_touch": 1940,
+          "bent_close": 1866,
+          "bent_moderate": 1998
+        },
+        {
+          "line_close": 1886,
+          "line_moderate": 1925,
+          "bent_touch": 1943,
+          "bent_close": 1940,
+          "bent_moderate": 1866,
+          "line_touch": 1998
+        },
+        {
+          "line_moderate": 1886,
+          "bent_touch": 1925,
+          "bent_close": 1943,
+          "bent_moderate": 1940,
+          "line_touch": 1866,
+          "line_close": 1998
+        },
+        {
+          "bent_touch": 1886,
+          "bent_close": 1925,
+          "bent_moderate": 1943,
+          "line_touch": 1940,
+          "line_close": 1866,
+          "line_moderate": 1998
+        },
+        {
+          "bent_close": 1886,
+          "bent_moderate": 1925,
+          "line_touch": 1943,
+          "line_close": 1940,
+          "line_moderate": 1866,
+          "bent_touch": 1998
+        },
+        {
+          "bent_moderate": 1886,
+          "line_touch": 1925,
+          "line_close": 1943,
+          "line_moderate": 1940,
+          "bent_touch": 1866,
+          "bent_close": 1998
+        },
+        {
+          "line_touch": 1886,
+          "line_close": 1925,
+          "line_moderate": 1943,
+          "bent_touch": 1940,
+          "bent_close": 1866,
+          "bent_moderate": 1998
+        },
+        {
+          "line_close": 1886,
+          "line_moderate": 1925,
+          "bent_touch": 1943,
+          "bent_close": 1940,
+          "bent_moderate": 1866,
+          "line_touch": 1998
+        },
+        {
+          "line_moderate": 1886,
+          "bent_touch": 1925,
+          "bent_close": 1943,
+          "bent_moderate": 1940,
+          "line_touch": 1866,
+          "line_close": 1998
+        },
+        {
+          "bent_touch": 1886,
+          "bent_close": 1925,
+          "bent_moderate": 1943,
+          "line_touch": 1940,
+          "line_close": 1866,
+          "line_moderate": 1998
+        },
+        {
+          "bent_close": 1886,
+          "bent_moderate": 1925,
+          "line_touch": 1943,
+          "line_close": 1940,
+          "line_moderate": 1866,
+          "bent_touch": 1998
+        },
+        {
+          "bent_moderate": 1886,
+          "line_touch": 1925,
+          "line_close": 1943,
+          "line_moderate": 1940,
+          "bent_touch": 1866,
+          "bent_close": 1998
+        }
+      ],
+      "test_not_used_for_checkpoint_selection": true
+    }
+  },
+  "ours_unchanged": true,
+  "new_protocol_version": "layout_mix_v5",
+  "neighbor_bundle_smoke": {
+    "passed": true,
+    "geometries_by_layout": {
+      "line": 12,
+      "bent": 12
+    },
+    "cached_vs_recomputed_exact": true
+  }
+}

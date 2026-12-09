@@ -1,0 +1,88 @@
+{
+  "index": 2189,
+  "sample_id": "test_a000364_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "bowl",
+  "target_class_ko": "그릇",
+  "affordance": "contain",
+  "affordance_ko": "담기",
+  "query_en": "if you want to put something in the bowl ,at which points in the bowl would you put it ?",
+  "query_ko": "그릇에 물건을 넣으려면, 그릇 안의 어느 점에 놓을까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "earphone",
+      "class_ko": "헤드폰",
+      "target": false
+    },
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": true
+    },
+    {
+      "class": "microwave",
+      "class_ko": "전자레인지",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 14.071887058461385,
+      "AUC_percent": 99.15983487412059,
+      "SIM_percent": 55.21726608276367,
+      "MAE": 0.05434076488018036
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_01.png"
+    }
+  ],
+  "folder": "individual/seen_test_002189",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "e77c0e70a4fe6272595a5f3b4731d9bf3709ed4dd8a98017de060740980182a0",
+  "gt_sha256": "d16ad792a63c795aa2e275043509762a766a4cdc973f9c455fb6b52e967a3f48",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

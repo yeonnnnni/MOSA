@@ -1,0 +1,117 @@
+{
+  "index": 2191,
+  "sample_id": "test_a000365_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "bowl",
+  "target_class_ko": "그릇",
+  "affordance": "wrap_grasp",
+  "affordance_ko": "감싸 잡기",
+  "query_en": "if you wrap-grasp the bowl ,at which points on the bowl wall will your palm touch ?",
+  "query_ko": "그릇을 감싸 잡는다면, 손바닥이 그릇 벽면의 어느 점에 닿을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": true
+    },
+    {
+      "class": "microwave",
+      "class_ko": "전자레인지",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.415259760578421,
+      "AUC_percent": 47.26533314418121,
+      "SIM_percent": 47.114548087120056,
+      "MAE": 0.11953800916671753
+    },
+    "B": {
+      "aIoU_percent": 0.415259760578421,
+      "AUC_percent": 47.26533314418121,
+      "SIM_percent": 47.114548087120056,
+      "MAE": 0.11953800916671753
+    },
+    "C": {
+      "aIoU_percent": 1.8735834193044427,
+      "AUC_percent": 77.81718447061048,
+      "SIM_percent": 69.60252523422241,
+      "MAE": 0.08046740293502808
+    },
+    "D": {
+      "aIoU_percent": 0.4891617389765862,
+      "AUC_percent": 61.49489289260889,
+      "SIM_percent": 51.711249351501465,
+      "MAE": 0.10351844131946564
+    },
+    "E": {
+      "aIoU_percent": 1.6906847583867533,
+      "AUC_percent": 74.83413722986712,
+      "SIM_percent": 68.8698947429657,
+      "MAE": 0.0866377130150795
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "random",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_random_01.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "random",
+      "ordinal": 1,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_random_01.png"
+    }
+  ],
+  "folder": "individual/seen_test_002191",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "70e72872042f1d5905d704befbbb8609bd864d868306ebd04bd3dd454ae2bab6",
+  "gt_sha256": "fd42ed68fd8b191dd077b49839e90b0628a3aea95bb1e4d3559055b3615abeb0",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

@@ -1,0 +1,88 @@
+{
+  "index": 9923,
+  "sample_id": "test_a001653_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 2,
+  "objects": [
+    {
+      "class": "hat",
+      "class_ko": "모자",
+      "target": false
+    },
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": false
+    },
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.0008138020833333334,
+      "AUC_percent": 66.45775679635358,
+      "SIM_percent": 0.006298711377894506,
+      "MAE": 0.014105979353189468
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "low",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_low_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_009923",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "c8f3b993702c1723796d8040048da4a3710877688852f42ab2a54a895ab81abf",
+  "gt_sha256": "c88458881566baf8d1936a968a4173c54465b555c862c8ceefc33955cc81a10f",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

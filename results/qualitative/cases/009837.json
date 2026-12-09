@@ -1,0 +1,116 @@
+{
+  "index": 9837,
+  "sample_id": "test_a001639_n3_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "bag",
+      "class_ko": "가방",
+      "target": false
+    },
+    {
+      "class": "clock",
+      "class_ko": "시계",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 2.8393533920305325,
+      "AUC_percent": 97.34965775749674,
+      "SIM_percent": 1.7305023968219757,
+      "MAE": 0.019971555098891258
+    },
+    "B": {
+      "aIoU_percent": 2.8393533920305325,
+      "AUC_percent": 97.34965775749674,
+      "SIM_percent": 1.7305023968219757,
+      "MAE": 0.019971555098891258
+    },
+    "C": {
+      "aIoU_percent": 13.888682339444166,
+      "AUC_percent": 99.88591916558019,
+      "SIM_percent": 6.511624902486801,
+      "MAE": 0.016575098037719727
+    },
+    "D": {
+      "aIoU_percent": 1.8889431822831166,
+      "AUC_percent": 97.25696707953064,
+      "SIM_percent": 1.66473388671875,
+      "MAE": 0.02754743956029415
+    },
+    "E": {
+      "aIoU_percent": 51.9921864267483,
+      "AUC_percent": 100.0,
+      "SIM_percent": 21.516478061676025,
+      "MAE": 0.004490179941058159
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "high",
+      "ordinal": 5,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_05.png"
+    }
+  ],
+  "folder": "individual/seen_test_009837",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "129ba500ea317d2cec8f959c544ad84fbd05b998618caf0af2ebea8d25b9ea9f",
+  "gt_sha256": "cf516ccb7b015af861bb8a4721819aea33f1c33540c1733abc6a14b0ee1b4d10",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

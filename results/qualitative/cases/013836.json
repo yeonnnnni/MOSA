@@ -1,0 +1,123 @@
+{
+  "index": 13836,
+  "sample_id": "test_a002306_n2_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "hat",
+  "target_class_ko": "모자",
+  "affordance": "grasp",
+  "affordance_ko": "잡기",
+  "query_en": "if you want to grab this hat ,which points on the hat will your palm touch ?",
+  "query_ko": "이 모자를 잡으려면, 손바닥이 모자의 어느 점에 닿을까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "trashcan",
+      "class_ko": "쓰레기통",
+      "target": false
+    },
+    {
+      "class": "hat",
+      "class_ko": "모자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 38.88605850081338,
+      "AUC_percent": 99.42196185547249,
+      "SIM_percent": 48.064422607421875,
+      "MAE": 0.07561425119638443
+    },
+    "B": {
+      "aIoU_percent": 38.88605850081338,
+      "AUC_percent": 99.42196185547249,
+      "SIM_percent": 48.064422607421875,
+      "MAE": 0.07561425119638443
+    },
+    "C": {
+      "aIoU_percent": 0.19219808787485582,
+      "AUC_percent": 59.44713710671158,
+      "SIM_percent": 2.781817875802517,
+      "MAE": 0.07678396999835968
+    },
+    "D": {
+      "aIoU_percent": 39.79705953946825,
+      "AUC_percent": 99.51532079191654,
+      "SIM_percent": 51.12164616584778,
+      "MAE": 0.06076477840542793
+    },
+    "E": {
+      "aIoU_percent": 0.19784619308419243,
+      "AUC_percent": 59.221997453380425,
+      "SIM_percent": 2.8664089739322662,
+      "MAE": 0.07631687819957733
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "low",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_03.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "low",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_013836",
+  "recommended": [
+    "failure_scene_hat",
+    "다중 학습 악화 2",
+    "B",
+    "C",
+    "모자 테두리 대신 쓰레기통 테두리에 반응함."
+  ],
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "1d75f231cb2a61eee624eb69f47001dfd0a830d1185d120a0e7986021975429c",
+  "gt_sha256": "8c48cccb6188e005b704a1de0ed92ee7ba14ee1b68472d019e909ab37ddce3e9",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

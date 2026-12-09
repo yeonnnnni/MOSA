@@ -1,0 +1,140 @@
+{
+  "job_id": "test_S_touch_only_scene_full_unseen_s42",
+  "condition": "S_touch_only_scene_full",
+  "setting": "unseen",
+  "checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/S_touch_only_scene_full_unseen_s42/ckpt/best.pt",
+  "checkpoint_sha256": "e7de9c27e962fca09cb591936fc69ff4168b907631b1219b231ffcbaf070b0a3",
+  "test_manifest": "/4T/data/affordance/datasets/laso_scene_v3_20261208/test.json",
+  "test_manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "selection_uses_test": false,
+  "source_run": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/S_touch_only_scene_full_unseen_s42",
+  "training_results_sha256": "4787bc0abe233b72e82c6a9d7a8ba34f7ab1766b746298817314881de413f5b9",
+  "selected_epoch": 7,
+  "selection_metric": "Quick Val 1,200개 aIoU 최대 (epoch 0 포함)",
+  "selected_quick_val_aIoU": 12.929723753057065,
+  "full_val": {
+    "overall": {
+      "aIoU": 13.908930897475905,
+      "AUC": 88.43125851966121,
+      "SIM": 48.93947878994867,
+      "MAE": 0.05322301520612116,
+      "n": 7290
+    },
+    "loss": 1.064798811613614,
+    "seconds": 36.958129121994716,
+    "groups": {
+      "n2": {
+        "aIoU": 14.727773575185509,
+        "AUC": 87.70290576082806,
+        "SIM": 51.8744521778312,
+        "MAE": 0.06073178307732008,
+        "n": 3645
+      },
+      "n3": {
+        "aIoU": 13.090088219766299,
+        "AUC": 89.1596112784944,
+        "SIM": 46.004505402066144,
+        "MAE": 0.04571424733492225,
+        "n": 3645
+      }
+    },
+    "by_gap": {
+      "close": {
+        "aIoU": 14.001418376486194,
+        "AUC": 88.51701088665169,
+        "SIM": 49.13965048106749,
+        "MAE": 0.053270248611124206,
+        "n": 2430
+      },
+      "moderate": {
+        "aIoU": 13.577078930861605,
+        "AUC": 88.46174913472056,
+        "SIM": 48.75512449274837,
+        "MAE": 0.05295971629512592,
+        "n": 2430
+      },
+      "touch": {
+        "aIoU": 14.148295385079917,
+        "AUC": 88.3150155376114,
+        "SIM": 48.923661396030134,
+        "MAE": 0.05343908071211336,
+        "n": 2430
+      }
+    },
+    "by_condition": {
+      "n2_close": {
+        "aIoU": 14.764601814536702,
+        "AUC": 87.76944896743267,
+        "SIM": 52.027779872363446,
+        "MAE": 0.06060196196376787,
+        "n": 1215
+      },
+      "n2_moderate": {
+        "aIoU": 14.4787996836599,
+        "AUC": 87.745674880131,
+        "SIM": 51.7721908870455,
+        "MAE": 0.061024463761007654,
+        "n": 1215
+      },
+      "n2_touch": {
+        "aIoU": 14.939919227359935,
+        "AUC": 87.59359343492055,
+        "SIM": 51.82338577408464,
+        "MAE": 0.06056892350718471,
+        "n": 1215
+      },
+      "n3_close": {
+        "aIoU": 13.238234938435687,
+        "AUC": 89.26457280587074,
+        "SIM": 46.25152108977154,
+        "MAE": 0.04593853525848055,
+        "n": 1215
+      },
+      "n3_moderate": {
+        "aIoU": 12.675358178063313,
+        "AUC": 89.17782338931015,
+        "SIM": 45.738058098451255,
+        "MAE": 0.044894968829244195,
+        "n": 1215
+      },
+      "n3_touch": {
+        "aIoU": 13.356671542799903,
+        "AUC": 89.03643764030224,
+        "SIM": 46.02393701797563,
+        "MAE": 0.046309237917042015,
+        "n": 1215
+      }
+    },
+    "conditions_in_training_subset": {
+      "aIoU": 14.148295385079917,
+      "AUC": 88.3150155376114,
+      "SIM": 48.923661396030134,
+      "MAE": 0.05343908071211336,
+      "n": 2430
+    },
+    "conditions_outside_training_subset": {
+      "aIoU": 13.7892486536739,
+      "AUC": 88.48938001068612,
+      "SIM": 48.947387486907935,
+      "MAE": 0.05311498245312506,
+      "n": 4860
+    },
+    "heldout": {
+      "aIoU": 8.610097935912858,
+      "AUC": 82.73858484616802,
+      "SIM": 45.23976492577989,
+      "MAE": 0.058270464805602246,
+      "n": 2316
+    },
+    "observed": {
+      "aIoU": 16.376180020712738,
+      "AUC": 91.08188823976785,
+      "SIM": 50.66214411150373,
+      "MAE": 0.05087281551323854,
+      "n": 4974
+    }
+  },
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/unseen/best.pt",
+  "source_checkpoint_sha256": "07bba3215a4571a8f46ceb4de85fe61fe320a35c22a68c281d13bdead9b8c222",
+  "frozen_at": "2026-12-08T05:11:18.045050+00:00"
+}

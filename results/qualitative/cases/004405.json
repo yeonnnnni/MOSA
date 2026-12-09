@@ -1,0 +1,117 @@
+{
+  "index": 4405,
+  "sample_id": "test_a000734_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "support",
+  "affordance_ko": "물건 올리기",
+  "query_en": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+  "query_ko": "의자에 물건을 올려놓으려면, 의자의 어느 점에 놓을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 3.4404241649286016,
+      "AUC_percent": 93.36176531298483,
+      "SIM_percent": 56.718915700912476,
+      "MAE": 0.0766153335571289
+    },
+    "B": {
+      "aIoU_percent": 3.4404241649286016,
+      "AUC_percent": 93.36176531298483,
+      "SIM_percent": 56.718915700912476,
+      "MAE": 0.0766153335571289
+    },
+    "C": {
+      "aIoU_percent": 9.093692185220107,
+      "AUC_percent": 98.31006172469586,
+      "SIM_percent": 67.2869086265564,
+      "MAE": 0.040630120784044266
+    },
+    "D": {
+      "aIoU_percent": 3.9803506070714687,
+      "AUC_percent": 94.30261747334919,
+      "SIM_percent": 60.250234603881836,
+      "MAE": 0.07446219027042389
+    },
+    "E": {
+      "aIoU_percent": 11.408168987147754,
+      "AUC_percent": 98.94495382300259,
+      "SIM_percent": 72.46566414833069,
+      "MAE": 0.03126402571797371
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "random",
+      "ordinal": 6,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_random_06.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "random",
+      "ordinal": 6,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_random_06.png"
+    }
+  ],
+  "folder": "individual/seen_test_004405",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "c2b33839dfb4feba0eebd4b40d48503e6f10602e31a6acc1749b67eaf39736fb",
+  "gt_sha256": "c4d27498368dfa30360845e3a91156421c2ec1adabcc34b11be88323effa0135",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

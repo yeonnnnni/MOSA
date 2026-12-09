@@ -1,0 +1,83 @@
+{
+  "index": 8712,
+  "sample_id": "test_a001452_n2_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "bottle",
+  "target_class_ko": "병",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this bottle ,from which points on the cap would you open it ?",
+  "query_ko": "이 병을 열려면, 뚜껑의 어느 점에서 열까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "hat",
+      "class_ko": "모자",
+      "target": false
+    },
+    {
+      "class": "bottle",
+      "class_ko": "병",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 73.26312710132909,
+      "AUC_percent": 100.0,
+      "SIM_percent": 50.83240270614624,
+      "MAE": 0.006304164882749319
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "high",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_high_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_008712",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "89d1aa6879ea0bbe95ff78d80e859ba9d7a8761fbd57da8ef4e1876e7f72e53a",
+  "gt_sha256": "25216a95f9e33e65a5cc94f99e995dfc677dc8b594ac4a88d57a008712745cdb",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

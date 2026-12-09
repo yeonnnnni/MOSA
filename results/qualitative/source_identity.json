@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "source_sha256": {
+    "objects_test.pkl": "022e027bcafabb778a961d4bf22fdf9ccf42a2d5f6d0c5fd588841861ac881d9",
+    "anno_test.pkl": "17ff0c062335b4b4c72641af17591c9b86ff464c3ce9c2d0046e778e42c39f4a",
+    "Affordance-Question.csv": "d87a2419e5b381f21b3c26241108f794eee4754c633ce41cdf01eab2641a1f90"
+  },
+  "source_split": "test",
+  "n_samples": 14496,
+  "n_geometries": 6210,
+  "original_manifest_sha256": "073c5e7dafb369c9540bb5c83d6bc813cb7ba435ebdf028b6e4a45ffaeb1a210",
+  "prediction_sources": [
+    {
+      "source_collection": "scene_v3_A_E_test_panels_20261208",
+      "selected_predictions_sha256": "28e6276ad9fef528db2ff6965792072fbb8c73700c6bcc54ccad9f5a34beb6b7"
+    },
+    {
+      "source_collection": "scene_v3_ABCDE_test_panels_20261208",
+      "selected_predictions_sha256": "4123529d83e2fec243dfdaf65cf2ba5307c94fa6a3c6716433d2439a3c76415e"
+    },
+    {
+      "source_collection": "scene_v3_C_E_ABCDE_test_panels_20261208",
+      "selected_predictions_sha256": "690c1eed9e9074513185cb39eede0562646f12e70098357ef89b80538fce1366"
+    }
+  ],
+  "prediction_keys": 313,
+  "selected_cases": 85,
+  "contains_coordinates": false,
+  "contains_ground_truth_arrays": false
+}

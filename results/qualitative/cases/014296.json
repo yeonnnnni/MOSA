@@ -1,0 +1,122 @@
+{
+  "index": 14296,
+  "sample_id": "test_a002382_n3_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "trashcan",
+  "target_class_ko": "쓰레기통",
+  "affordance": "pour",
+  "affordance_ko": "따르기",
+  "query_en": "if you want to dump out the trash in the trash can ,at which points on the trash can will the trash",
+  "query_ko": "쓰레기통 안의 쓰레기를 쏟아내려면, 쓰레기통의 어느 점에서 쓰레기가…",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "vase",
+      "class_ko": "꽃병",
+      "target": false
+    },
+    {
+      "class": "trashcan",
+      "class_ko": "쓰레기통",
+      "target": true
+    },
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 39.98373852384701,
+      "AUC_percent": 99.58961093370867,
+      "SIM_percent": 45.67153453826904,
+      "MAE": 0.036413874477148056
+    },
+    "B": {
+      "aIoU_percent": 39.98373852384701,
+      "AUC_percent": 99.58961093370867,
+      "SIM_percent": 45.67153453826904,
+      "MAE": 0.036413874477148056
+    },
+    "C": {
+      "aIoU_percent": 11.546533741758157,
+      "AUC_percent": 95.61441336830666,
+      "SIM_percent": 33.407482504844666,
+      "MAE": 0.03988875076174736
+    },
+    "D": {
+      "aIoU_percent": 46.5039695223625,
+      "AUC_percent": 99.7424844976702,
+      "SIM_percent": 53.16687822341919,
+      "MAE": 0.029571203514933586
+    },
+    "E": {
+      "aIoU_percent": 5.666272186215737,
+      "AUC_percent": 91.97095369957904,
+      "SIM_percent": 21.28480076789856,
+      "MAE": 0.04824464023113251
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "low",
+      "ordinal": 7,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_low_07.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "low",
+      "ordinal": 7,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_low_07.png"
+    }
+  ],
+  "folder": "individual/seen_test_014296",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "64a35cce03a6c668c66d6d7798db34243e5c607a9ee5d06207f3537fee0a4967",
+  "gt_sha256": "56881caf263a112cbd9ca103f89ea1e0d18ebab509046aaf0669b91450239fdc",
+  "original_question_note": "원문 오류: 문장이 the trash에서 잘려 있음. 번역의 …는 이 누락을 표시함.",
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

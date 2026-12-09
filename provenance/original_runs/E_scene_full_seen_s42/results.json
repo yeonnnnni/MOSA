@@ -1,0 +1,101 @@
+{
+  "done": true,
+  "finished_at": "2026-12-08T01:48:21.002668+00:00",
+  "setting": "seen",
+  "stop_reason": "maximum_epochs",
+  "variant": "full",
+  "train_domain": "scene",
+  "epochs_completed": 12,
+  "best_epoch": 11,
+  "step": 3024,
+  "best_quick_val_aIoU": 16.169161022588195,
+  "initial_quick_validation": {
+    "overall": {
+      "aIoU": 6.200120950982132,
+      "AUC": 69.22775635648753,
+      "SIM": 26.868935025223394,
+      "MAE": 0.09099556858612536,
+      "n": 1200
+    },
+    "loss": 1.1972232206662496,
+    "seconds": 5.2601026670017745,
+    "groups": {
+      "n2": {
+        "aIoU": 7.754428714350968,
+        "AUC": 72.75515105382397,
+        "SIM": 33.47630410700625,
+        "MAE": 0.09153503936793034,
+        "n": 600
+      },
+      "n3": {
+        "aIoU": 4.645813187613297,
+        "AUC": 65.70036165915111,
+        "SIM": 20.26156594344054,
+        "MAE": 0.09045609780432036,
+        "n": 600
+      }
+    },
+    "heldout": {
+      "aIoU": 7.035589875186507,
+      "AUC": 71.16047106901303,
+      "SIM": 26.87183274174047,
+      "MAE": 0.08977590943686664,
+      "n": 354
+    },
+    "observed": {
+      "aIoU": 5.850527571350514,
+      "AUC": 68.41903176046623,
+      "SIM": 26.867722505546034,
+      "MAE": 0.09150592241453857,
+      "n": 846
+    }
+  },
+  "final_full_validation": {
+    "overall": {
+      "aIoU": 16.9576309769674,
+      "AUC": 91.75688180836144,
+      "SIM": 55.58939757952706,
+      "MAE": 0.04759986861941081,
+      "n": 7290
+    },
+    "loss": 1.0246301694171418,
+    "seconds": 18.545635909991688,
+    "groups": {
+      "n2": {
+        "aIoU": 17.61519674249825,
+        "AUC": 91.03496341298943,
+        "SIM": 57.92724875040434,
+        "MAE": 0.053713391275500906,
+        "n": 3645
+      },
+      "n3": {
+        "aIoU": 16.300065211436557,
+        "AUC": 92.47880020373343,
+        "SIM": 53.25154640864979,
+        "MAE": 0.04148634596332072,
+        "n": 3645
+      }
+    },
+    "heldout": {
+      "aIoU": 16.097645415434023,
+      "AUC": 90.60654278370122,
+      "SIM": 57.702452434290805,
+      "MAE": 0.05058374674060858,
+      "n": 2316
+    },
+    "observed": {
+      "aIoU": 17.35805851225315,
+      "AUC": 92.29250408039863,
+      "SIM": 54.60551437815335,
+      "MAE": 0.04621051161726083,
+      "n": 4974
+    }
+  },
+  "test_used": false,
+  "source_checkpoint": "/4T/data/affordance/checkpoints/laso_finetuned_baseline/seen/best.pt",
+  "source_checkpoint_sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
+  "best_checkpoint": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_full_seen_s42/ckpt/best.pt",
+  "peak_cuda_gib": 14.062408447265625,
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "elapsed_seconds": 1107.3748634270014
+}

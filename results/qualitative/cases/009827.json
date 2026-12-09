@@ -1,0 +1,88 @@
+{
+  "index": 9827,
+  "sample_id": "test_a001637_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open this cabinet, from which points on the cabinet door would you open it?",
+  "query_ko": "이 수납장을 열려면, 수납장 문의 어느 점에서 열까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "vase",
+      "class_ko": "꽃병",
+      "target": false
+    },
+    {
+      "class": "bed",
+      "class_ko": "침대",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 7.382940161292025,
+      "AUC_percent": 98.33808278052881,
+      "SIM_percent": 5.54124154150486,
+      "MAE": 0.03250047564506531
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 4,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_04.png"
+    }
+  ],
+  "folder": "individual/seen_test_009827",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "326875d6ce7a62b101f7a2743bab566d1e5a1bf2c1d9367688fd09db5274ecff",
+  "gt_sha256": "8522d1aba81fcd68c0fde7f0ce8783a286740f57011f9c3d4fa21e70eb2e6e71",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "setting": "seen",
+    "model": "C",
+    "epochs_completed": 12,
+    "elapsed_seconds": 874.1902222170029,
+    "source": "/4T/data/affordance/runs/scene_v3_frozen_control_20261208_0937/seen/results.json",
+    "source_sha256": "dff9f6d16511c1d39435f81fcaa65c4a9fb3ef5f779560bbc150fb21182c924f"
+  },
+  {
+    "setting": "seen",
+    "model": "E",
+    "epochs_completed": 12,
+    "elapsed_seconds": 1107.3748634270014,
+    "source": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_full_seen_s42/results.json",
+    "source_sha256": "4b1747620e450270a2cd20dbaaf5959d30dc1c6b6d6a06cfb61b263744c439f4"
+  },
+  {
+    "setting": "unseen",
+    "model": "C",
+    "epochs_completed": 12,
+    "elapsed_seconds": 645.2819302790012,
+    "source": "/4T/data/affordance/runs/scene_v3_frozen_control_20261208_0937/unseen/results.json",
+    "source_sha256": "41ea8ac401bf1fd5ed86831f92cd7f5022894dc379c15f4d7b7897652192ab76"
+  },
+  {
+    "setting": "unseen",
+    "model": "E",
+    "epochs_completed": 12,
+    "elapsed_seconds": 873.7611352320091,
+    "source": "/4T/data/affordance/runs/scene_v3_ablation_20261208_1021/E_scene_full_unseen_s42/results.json",
+    "source_sha256": "e1723d0705e36ec41050a32efda9e13dc79b8eb008046f4dc447a3783b2669d5"
+  }
+]

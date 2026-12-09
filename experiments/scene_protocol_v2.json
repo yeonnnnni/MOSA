@@ -1,0 +1,262 @@
+{
+  "status": "설계 합의 기록; v3 전체 합성 manifest 생성·감사 및 고정 baseline 평가·실패 분석 완료",
+  "recorded_on": "2026-12-08",
+  "purpose": "LASO 기반 합성 다중 물체 장면에서 언어 질문에 해당하는 기능 부위 찾기",
+  "confirmed_by_user": {
+    "maximum_objects": 3,
+    "points_per_object": 2048,
+    "point_policy": "원본 점과 soft GT의 대응을 유지; 물체 수 1/2/3개에 전체 2048/4096/6144점",
+    "model_input_normalization": "장면 전체 bbox 중심을 원점으로 이동하고 가장 긴 변을 1.8로 맞추는 기존 동일 배율 정규화",
+    "primary_target_count": 1,
+    "primary_query": "평가 시 LASO Question0 원문 유지",
+    "secondary_target_count": 2,
+    "secondary_query": "2개 정답 별도 조건에서만 복수 표현으로 최소 수정; 원문과 수정문 모두 기록",
+    "distractor_selection": "무작위 조합을 기본으로, 기능이 비슷한 조합도 별도 평가",
+    "pose_and_scale_augmentation": "회전·추가 크기 변화는 후순위; 현재 다중 물체 기본 실험에서는 적용하지 않음",
+    "layout_guideline": "기본 데이터셋은 일렬 배치; 꺾인 배치는 별도 추가 평가 조건. 대상 물체 위치를 바꾸며 접촉·매우 가까움·적당히 떨어짐을 포함",
+    "object_order_comparison_requested": "같은 물체 조합에서 컵/가방/의자와 가방/컵/의자처럼 공간 배치 순서를 바꾸어 비교",
+    "gap_visual_review": "사용자가 0/0.03/0.20 비율 후보의 간격은 괜찮다고 답변; 최종 정규화 후 물체 크기를 기준으로 간격 정의를 요구함",
+    "matched_single_control_requested": "다중 물체 입력에서 줄어든 대상 크기를 유지한 단일 물체 성능도 비교; 사용자가 추가 실험으로 요청함",
+    "subsequent_partfield_training": "LASO baseline 학습에서 미세조정한 최종 PartField 가중치를 이후 메서드·ablation에서 고정; 추가 PartField 미세조정은 하지 않음",
+    "composition_guideline": "2물체·3물체 조건을 균형 있게 구성하고 종류·동작별 사례 수를 관리; 정확한 개수는 추후 확정",
+    "evaluation_guideline": "장면 전체 aIoU를 주 결과로, 대상 물체 aIoU와 주변 물체 오탐을 함께 보고"
+  },
+  "recommended_principles_not_yet_full_generation_spec": {
+    "model_input": "장면 전체 xyz와 질문만 사용; object ID·경계·GT는 생성·채점·분석에만 사용",
+    "source_coordinates": "합성 원본에는 LASO 크기를 보존하고 평행이동; 모델 입력 단계에서 전체 정규화",
+    "source_splits": "원본 train/val/test의 shape 분리와 LASO seen/unseen 조건을 유지하고 누출 검사",
+    "single_target_ambiguity": "기본셋에는 질문이 가리키는 물체가 정확히 1개여야 함; 같은 종류 두 개 중 하나를 근거 없이 정답으로 지정하지 않음",
+    "secondary_gt": "2개 정답에서는 각 정답 물체의 해당 affordance 원본 soft GT를 함께 사용",
+    "primary_metric": "장면 전체 aIoU; 대상 물체 aIoU·주변 물체 오탐·soft GT 기반 SIM/MAE도 함께 기록",
+    "evaluation_controls": "같은 대상의 단독 입력 및 장면 좌표계 유지 단독 대조군; 물체 수·거리·질문 조건별 분리 보고",
+    "paired_object_count_controls": "2개와 3개 조건은 공통 원본 형상·자세·점·GT를 유지. 최종 간격은 각 장면 실제 물체들의 크기 평균 대비 동일 비율로 맞춤. 물체 수가 바뀌면 평균 크기 기준과 정규화 배율이 바뀔 수 있으므로 공통 물체 사이의 절대 간격·위치가 같다고 주장하지 않음",
+    "checkpoint_stage": "먼저 현재 단일 물체 baseline을 그대로 평가하여 데이터 규칙과 실패 원인을 확인"
+  },
+  "pending_decisions": {
+    "layout": "일렬 및 순서 변화 비교를 반영. 3물체의 양쪽 인접 간격을 같은 조건으로 하는 제안을 기본 설계로 기록; 혼합 간격은 후순위",
+    "gap": "0/3%/20% 후보 간격 시각 검토 완료. 정규화 후 실제 장면 물체 크기 평균 기준으로 정의를 명시했으며 새 전체 생성기에 연결하는 작업은 남아 있음",
+    "dataset_size": "split별 장면 수와 장면당 질문 수, 물체 수 2/3개 및 category/affordance별 구성 비율",
+    "random_sampling": "category/shape 선택 분포와 고정 seed, 성능과 무관한 선택 정책",
+    "similar_distractors": "비슷한 기능 조합 목록과 부가셋 규모",
+    "plural_queries": "실제 Question0별 최소 복수 수정문 검수",
+    "sparse_gt": "GT>=0.5 양성점이 없는 원본 사례의 지표 처리 및 유효 사례 수 보고"
+  },
+  "audited_laso_source_counts": {
+    "source": "배포 objects/anno pickle 직접 집계 및 LASO Table 2, 서플 7.1/Table 6 대조",
+    "seen_train": {
+      "shapes": 6883,
+      "annotations": 16120
+    },
+    "unseen_train": {
+      "shapes": 6160,
+      "annotations": 11558
+    },
+    "shared_val": {
+      "shapes": 516,
+      "annotations": 1215,
+      "heldout_annotations": 386,
+      "observed_annotations": 829
+    },
+    "shared_test": {
+      "shapes": 1035,
+      "annotations": 2416,
+      "heldout_annotations": 766,
+      "observed_annotations": 1650
+    },
+    "shape_id_overlap_between_splits": 0,
+    "ordered_float32_coordinate_hash_overlap_between_splits": 0,
+    "removed_training_class_affordance_pairs": 15,
+    "classes_without_any_unseen_training_annotations": [
+      "display",
+      "keyboard",
+      "microwave",
+      "scissors"
+    ],
+    "caveat": "shape ID와 동일 점 순서 좌표 hash를 확인한 결과이며, 점 순서를 바꾼 동일 형상까지 배제한 검사는 아님"
+  },
+  "proposed_scene_split_policy": {
+    "status": "원본 분할을 유지하는 합성 규칙 제안; 새 전체 장면 데이터는 아직 생성하지 않음",
+    "split_sources": "대상과 주변 물체 모두 해당 원본 split 안에서 선택; 장면 생성 후 무작위 재분할하지 않음",
+    "seen_training": "원본 train의 전체 허용 물체–동작 annotation을 target 후보로 사용",
+    "unseen_training": "원본 unseen 제거 15조합은 target에서 제외; 주변 물체도 필터 후 남은 6160개 train shape에서만 선택",
+    "evaluation": "seen/unseen 모델에 같은 val/test 장면을 입력; 전체와 observed/heldout target을 나눠 보고",
+    "two_targets": "같은 물체 종류·동작의 서로 다른 shape ID 2개, 같은 split, 양쪽 원본 GT 존재 조건",
+    "protocol_development": "배치·간격 규칙 개발은 val에서; 최종 합성 test manifest는 규칙 고정 후 생성"
+  },
+  "source_scale_audit": {
+    "total_source_shapes": 8434,
+    "source_origin_radius_min": 0.976237,
+    "source_origin_radius_max": 1.00000005,
+    "shapes_with_radius_within_one_percent_of_one": 8283,
+    "physical_scale_metadata_found_in_current_distribution": false,
+    "interpretation": "현재 배포 LASO 좌표는 거의 단위 크기이며 실제 cm 크기나 역정규화 배율이 없음. 공통 정규화는 저장된 상대 크기를 보존하지만 현실 크기를 복원하지 않음",
+    "scene_transform": "q = (p + object_translation - scene_bbox_center) * (1.8 / scene_longest_side)",
+    "objectwise_rescaling_in_latest_diagnostic": false,
+    "source_file": "experiments/create_raw_scale_scenes.py"
+  },
+  "layout_visual_candidates": {
+    "status": "이전 그림 검토용 후보 기록. 이후 기본 일렬·꺾임 추가 평가로 결정했으므로 아래 배치 혼합 비율은 현재 계획이 아님",
+    "manifest": "runs/scene_layout_candidates_20261208/manifest.json",
+    "audit": "runs/scene_layout_candidates_20261208/audit.json",
+    "figures": [
+      "doc/scene_layout_candidates_20261208/layout_candidates_3d.png",
+      "doc/scene_layout_candidates_20261208/layout_candidates_top.png"
+    ],
+    "layouts": [
+      "2물체 일렬",
+      "3물체 일렬",
+      "3물체 꺾인 배치"
+    ],
+    "gap_ratios": [
+      0.0,
+      0.1,
+      0.5
+    ],
+    "reference_length_D": "그림에서는 해당 장면 원본 물체들의 bbox 최장변 평균",
+    "proposed_composition": "2물체:3물체=1:1; 각 물체 수에서 접촉:가까움:떨어짐=1:1:1; 3물체의 일렬:꺾임=1:1",
+    "validated": "물체당2048점·원본크기·원본점순서보존; 개별회전·크기변형없음; 물체관통없음; 전체공통정규화 후[-0.9,0.9]내",
+    "limitations": "저장된 표면점 접촉에 기반한 기하 배치 예시; 바닥 정렬·중력·실제 스캔 가림은 모델링하지 않음"
+  },
+  "linear_gap_review": {
+    "status": "사용자가 간격 그림을 검토하여 괜찮다고 답변. 이 미리보기는 3물체 공통 D를 썼으며, 앞으로의 실제 장면 물체 평균 기준 정의와 구분함",
+    "manifest": "runs/linear_gap_review_20261208/manifest.json",
+    "n_objects": [
+      2,
+      3
+    ],
+    "gap_ratios_proposed": [
+      0.0,
+      0.03,
+      0.2
+    ],
+    "gap_labels": [
+      "접촉",
+      "매우 가까움",
+      "적당히 떨어짐"
+    ],
+    "reference_length_D": "짝지은 비교에 쓰는 원본 3물체의 bbox 최장변 평균을 고정. 2물체 조건에도 같은 D를 사용하여 공통 물체의 실제 간격을 유지",
+    "three_object_gaps": "미리보기에서는 양쪽 인접 간격을 같은 조건으로 통일; 혼합 간격은 후순위 제안",
+    "review_questions": [
+      "매우 가까움과 적당히 떨어짐이 시각적으로 구분되는가",
+      "접촉 예시의 맞닿는 형태가 목적에 맞는가",
+      "3물체의 양쪽 간격을 같은 조건으로 둘 것인가"
+    ]
+  },
+  "normalized_relative_gap_definition": {
+    "status": "최신 사용자 요구를 반영한 구현 정의. 기존 미리보기·평가 결과는 소급 변경하지 않음",
+    "object_size": "정규화 후 각 물체 bbox의 최장변",
+    "reference_D": "해당 장면에 실제 포함된 물체들의 크기 평균",
+    "gap": "인접한 두 물체의 정규화 후 표면점 사이 최소 거리",
+    "gap_ratios": {
+      "touch": 0.0,
+      "close": 0.03,
+      "moderate": 0.2
+    },
+    "construction": "원본 좌표에서 실제 장면 물체 bbox 최장변 평균 D를 구해 d=rD로 배치한 뒤 장면 전체를 동일 배율 s로 정규화. d_after=s*d, D_after=s*D이므로 비율은 유지됨",
+    "verification": "모델에 전달할 정규화 좌표에서 인접 물체의 최소 거리와 실제 물체 크기를 다시 계산하여 gap/D가 목표 비율인지 검사",
+    "old_preview_difference": "기존 3물체 그림은 정확히 0/3%/20%. 기존 2물체 그림은 공통 3물체 D를 사용하여 실제 포함 물체 평균 기준으로 0/2.9277%/19.5182%였음"
+  },
+  "planned_object_order_comparison": {
+    "status": "사용자가 제안한 다중 물체 공간 순서 비교를 추가. 모델 평가와 전체 데이터 생성은 아직 하지 않음",
+    "meaning": "원본 점 배열 순서를 섞는 것이 아니라 물체를 공간에 놓는 순서를 변경",
+    "two_objects": "동일한 두 물체의 2가지 공간 순서",
+    "three_objects": "동일한 세 물체의 6가지 공간 순서; 각 대상이 왼쪽·가운데·오른쪽에 두 번씩 등장",
+    "controls": "원본 형상·자세·점·질문·GT와 정규화 후 간격 비율을 유지. 상대 위치·이웃 물체·접촉 부위는 순서에 따라 달라질 수 있음",
+    "training_proposal": "전체 순서를 모두 복제하지 않고 대상 위치와 순서가 고르게 나타나도록 선택",
+    "evaluation_proposal": "기본 평가셋에는 고정된 순서를 균형 있게 사용. 별도 고정 표본에서 모든 순서를 비교하고 대상 위치별 성능과 주변 오탐 보고",
+    "matched_control": "순서별 다중 장면에서 크기·위치를 그대로 보존한 대상 단독 대조군을 짝지음",
+    "interpretation": "순서 변화는 절대 위치와 주변 물체 관계를 함께 바꾸는 실험이며 순수 위치 효과로 해석하지 않음"
+  },
+  "downstream_frozen_partfield_protocol": {
+    "status": "사용자가 이후 PartField 고정을 명시적으로 결정. 새 데이터 전체 생성·캐시 추출·학습은 아직 시작하지 않음",
+    "seen_checkpoint": "runs/local_aug_final50_20261207_2154/snapshots/seen/best.pt",
+    "unseen_checkpoint": "runs/local_aug_final50_20261207_2154/snapshots/unseen/best.pt",
+    "weights": "각 설정에서 LASO로 미세조정된 PartField를 로드. 초기 공개 사전학습 가중치로 되돌리지 않음",
+    "freeze": "PartField 파라미터 gradient 비활성화, optimizer에서 제외, eval 모드 유지; BatchNorm 등 가변 상태도 고정",
+    "vision_cache": "해당 checkpoint의 PartField에 전체 장면을 입력하여 추출한 특징을 재사용. Seen/Unseen 간 공유 금지. 가중치·정규화·원본 점·배치·간격·순서가 정확히 일치하는 캐시만 재사용",
+    "single_controls": "크기·위치 대조군은 단독 입력에서 특징을 별도로 추출. 다중 장면 특징에서 대상 부분만 잘라 쓰지 않음",
+    "geometry_sharing": "같은 장면의 여러 질문은 query와 독립적인 동일 vision 특징을 공유 가능",
+    "fair_control": "기존 Espresso 구조에도 같은 고정 PartField·다중 물체 데이터·학습 예산을 적용한 추가학습 대조군을 포함; 원본 단일물체 checkpoint 직접 평가와 구분",
+    "other_parameters": "이번 사용자 결정은 PartField에 한정. text encoder 및 decoder의 학습 범위는 기존 설정을 확인해 실험별로 기록하며, text를 고정하지 않으면 text 특징은 캐시하지 않음"
+  },
+  "deadline_budget_proposal": {
+    "status": "사용자의 시간 우려를 반영한 제안; 정확한 표본 수와 학습 budget은 아직 확정하지 않음",
+    "user_reported_now": "2026-12-08 08:55 Asia/Seoul",
+    "deadline": "2026-12-09 23:59 Asia/Seoul",
+    "remaining_at_report_hours": 39.0666666667,
+    "training": "매 epoch 원본 target GT 쌍 16,120개(seen) 또는 11,558개(unseen)를 유지하고 물체 수 2/3 × 간격 3의 6조건을 동일 일정으로 순환. 모든 변형을 매 epoch 전수 학습할 필요 없음",
+    "fixed_geometry": "선택한 주변 물체·배치·간격·점·순서를 고정하고 모든 메서드에 같은 condition schedule을 적용. 언어 변형은 기존LASO정책 유지",
+    "quick_validation": "val의 형상·기능 GT 쌍 약 200개를 58개 종류·기능 조합과 observed/heldout이 포함되도록 고정 선택하고, 6조건 = 약 1,200표본으로 빠른 비교. 전체 데이터 성능으로 표기하지 않음",
+    "final_validation_test": "최종 후보는 val 1,215 × 6 = 7,290표본과 test 2,416 × 6 = 14,496표본으로 평가. test는 방법 선택에 사용하지 않음",
+    "extra_diagnostics": "배치 순서 전수 비교와 크기·위치 단독 대조는 고정된 소규모 짝지은 표본에서 우선 수행. 꺾인 배치·정답 2개·유사 기능 주변 물체 확장은 핵심 실험 후 시간에 맞춰 진행",
+    "runtime": "기존 합성 장면 실측은 전체 2,048점이므로 새 4,096/6,144점의 학습 시간을 보장하지 않음. 새 조건의 짧은 실측으로 시간·메모리를 확인한 뒤 반복 실험 예산을 정함"
+  },
+  "planned_scale_position_context_control": {
+    "status": "입력 4조건 기록을 유지하되 단독 위치 B→C 분석은 후순위로 변경. 크기 대조 A→B와 순서별 장면 대조 C→D, 다중 장면 순서 비교를 우선. 새 조건 모델 평가는 아직 실행하지 않음",
+    "preview_figure": "doc/linear_gap_review_20261208/scale_position_context_controls.png",
+    "conditions": {
+      "A_standard_single": "대상 물체만 기존 방식으로 bbox 중심 이동·최장변 1.8 정규화",
+      "B_scale_matched_centered_single": "장면에 적용한 배율로 대상 물체를 축소하되 대상 bbox 중심을 원점에 둠. 이후 재정규화 금지",
+      "C_scene_frame_single": "정규화된 장면에서 대상의 2048점만 추출. 장면 속 크기·위치·점 순서를 그대로 유지. 이후 재정규화 금지",
+      "D_full_scene": "정규화된 다중 물체 장면 전체를 입력; C의 대상 점들과 좌표가 정확히 같아야 함"
+    },
+    "comparisons": {
+      "A_vs_B": "입력 크기 변화의 영향",
+      "C_vs_D": "대상 좌표가 같은 상태에서 주변 물체를 추가한 영향; 전체 점 수 증가도 함께 포함"
+    },
+    "optional_comparisons": {
+      "B_vs_C": "단독 물체의 위치만 바꾸는 진단. 사용자의 문제 정의에 더 직접적인 다중 물체 순서 실험보다 후순위"
+    },
+    "common_controls": "동일 checkpoint·질문·대상의 원본 2048점·GT·추론 설정 사용. 크기·위치가 다른 조건도 GT의 점별 대응 유지",
+    "normalization_requirement": "PartField vision 입력과 Fourier positional encoding 양쪽에서 지정된 좌표를 그대로 사용하도록 재정규화를 우회하고 실제 입력을 검사",
+    "feature_requirement": "B/C는 해당 단독 점군으로 PartField 특징을 다시 추출. 다중 장면의 특징을 대상 점만 잘라 재사용하지 않음",
+    "metrics": "4조건 비교의 주 지표는 동일한 대상 2048점의 aIoU·SIM·MAE. D에는 장면 전체 aIoU와 주변 물체 오탐을 별도로 보고",
+    "no_boundary_input_claim": "C는 GT 생성 시 알고 있는 대상만 남긴 진단용 대조군. 전체 장면을 처리하는 방법의 성능으로 보고하지 않음"
+  },
+  "temporary_diagnostic_rules_not_user_confirmed": {
+    "source_run": "runs/raw_scale_scene_20261208",
+    "gaps": [
+      0.75,
+      0.1,
+      0.0
+    ],
+    "object_shapes": "고정된 컵·가방·의자 3개 형상",
+    "layout": "x축 일렬 배치",
+    "note": "위 값은 진단 예시의 임시 설정이며 최종 데이터셋 규칙으로 자동 채택하지 않음"
+  },
+  "timing_evidence": {
+    "file": "runs/raw_scale_scene_20261208/point_count_timing.json",
+    "scope": "GPU 2, 기존 seen checkpoint, batch 1, BF16, 조건별 준비 실행 10회 및 측정 40회",
+    "result": "물체당 2048점인 1/2/3개 입력 모두 추론 약 52ms; 총2048점 제한 조건도 비슷함",
+    "limitations": "GPU에 입력을 올린 상태의 모델 추론 기준; 데이터 로딩·지표·시각화·학습 역전파·optimizer 비용 제외"
+  },
+  "active_scene_v3": {
+    "dataset_root": "/4T/data/affordance/datasets/laso_scene_v3_20261208",
+    "evaluation_root": "/4T/data/affordance/runs/scene_v3_baseline_20261208",
+    "report_root": "/4T/data/affordance/reports/scene_v3_baseline_20261208",
+    "source_root": "/4T/data/affordance/datasets/LASO_source",
+    "checkpoint_root": "/4T/data/affordance/checkpoints/laso_finetuned_baseline",
+    "generation_complete": true,
+    "generation_audits_passed": true,
+    "evaluation_status": "GPU 0 Seen / GPU 2 Unseen의 Val·Test·크기/위치 대조·순서 비교 평가 완료; 기존 GPU1/3 학습 유지",
+    "evaluation_complete": true,
+    "failure_report": "/4T/data/affordance/reports/scene_v3_baseline_20261208/baseline_failure_report.md",
+    "test_scene_aiou_percent": {"seen": 6.1114708791, "unseen": 5.1065620523},
+    "sample_counts": {
+      "seen_train": 96720,
+      "unseen_train": 69348,
+      "val": 7290,
+      "test": 14496,
+      "quick_val": 1200,
+      "diagnostic_controls": 348,
+      "diagnostic_orders": 1392
+    },
+    "new_training_started": false,
+    "training_scheduled": true,
+    "feature_extraction_running": true,
+    "training_run_root": "/4T/data/affordance/runs/scene_v3_frozen_control_20261208_0937",
+    "feature_cache_root": "/4T/data/affordance/cache/scene_v3_20261208",
+    "training_plan": "GPU 0 Seen / GPU 2 Unseen의 전체 장면 특징 추출 후 자동 추가학습. PartField 고정, text+기존 decoder 학습, 최대 12epoch/최소 6epoch/patience3. Quick Val 1200개로 선택, 종료 후 전체 Val 평가. 현재 본 학습은 캐시 완료 대기 중이며 smoke만 검증함.",
+    "supersedes_pending_spec_fields": "이전 논의 이력을 보존하되 현재 실행 규칙·정확한 수치·hash는 v3 manifest와 README를 기준으로 함"
+  }
+}

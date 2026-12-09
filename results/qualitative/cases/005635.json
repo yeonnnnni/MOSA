@@ -1,0 +1,111 @@
+{
+  "index": 5635,
+  "sample_id": "test_a000939_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "sit",
+  "affordance_ko": "앉기",
+  "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+  "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "bed",
+      "class_ko": "침대",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 23.592082543394778,
+      "AUC_percent": 97.41786893658973,
+      "SIM_percent": 47.8275865316391,
+      "MAE": 0.06166284531354904
+    },
+    "B": {
+      "aIoU_percent": 23.592082543394778,
+      "AUC_percent": 97.41786893658973,
+      "SIM_percent": 47.8275865316391,
+      "MAE": 0.06166284531354904
+    },
+    "C": {
+      "aIoU_percent": 4.6117866758634625,
+      "AUC_percent": 90.16174293651798,
+      "SIM_percent": 16.069291532039642,
+      "MAE": 0.07959944754838943
+    },
+    "D": {
+      "aIoU_percent": 30.5351845537034,
+      "AUC_percent": 98.43178453825503,
+      "SIM_percent": 54.6573281288147,
+      "MAE": 0.05074544623494148
+    },
+    "E": {
+      "aIoU_percent": 48.14739845486552,
+      "AUC_percent": 99.32925583274448,
+      "SIM_percent": 58.00042152404785,
+      "MAE": 0.03610062971711159
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "high",
+      "ordinal": 3,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_03.png"
+    }
+  ],
+  "folder": "individual/seen_test_005635",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "89769b1efa14b3a72effdc23181400f538a028a6a5eca34b52886842952473b0",
+  "gt_sha256": "41f4e9a24e2fb980de7c3e7b3971f5a0179ff71f3fa5b8d7c34f3030fbab19e9",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

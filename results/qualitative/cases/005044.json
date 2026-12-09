@@ -1,0 +1,122 @@
+{
+  "index": 5044,
+  "sample_id": "test_a000840_n3_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "sit",
+  "affordance_ko": "앉기",
+  "query_en": "if you were sitting on this chair ,on which points would you sit ?",
+  "query_ko": "이 의자에 앉는다면, 어느 점 위에 앉게 될까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 2,
+  "objects": [
+    {
+      "class": "laptop",
+      "class_ko": "노트북",
+      "target": false
+    },
+    {
+      "class": "vase",
+      "class_ko": "꽃병",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 1.9110177475294217,
+      "AUC_percent": 76.22545680276357,
+      "SIM_percent": 7.930139452219009,
+      "MAE": 0.13596603274345398
+    },
+    "B": {
+      "aIoU_percent": 1.9110177475294217,
+      "AUC_percent": 76.22545680276357,
+      "SIM_percent": 7.930139452219009,
+      "MAE": 0.13596603274345398
+    },
+    "C": {
+      "aIoU_percent": 36.5205342573813,
+      "AUC_percent": 98.99989116545673,
+      "SIM_percent": 69.08981800079346,
+      "MAE": 0.029317786917090416
+    },
+    "D": {
+      "aIoU_percent": 1.4843558278605096,
+      "AUC_percent": 78.43612823127745,
+      "SIM_percent": 7.900889962911606,
+      "MAE": 0.10425955057144165
+    },
+    "E": {
+      "aIoU_percent": 6.657115505045611,
+      "AUC_percent": 91.24309202968361,
+      "SIM_percent": 22.959747910499573,
+      "MAE": 0.0720609501004219
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "low",
+      "ordinal": 2,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_low_02.png"
+    }
+  ],
+  "folder": "individual/seen_test_005044",
+  "recommended": [
+    "failure_local_chair",
+    "local 악화 1",
+    "C",
+    "E",
+    "의자 좌판 반응이 줄고 노트북 키보드에 반응함."
+  ],
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "303be8f8aac15c1f485483526984725a3db71d6ba57f568edfd1594da5cfe811",
+  "gt_sha256": "cfedbf7daef331267a76def50b76d3c58edecc6fae4693eb2827b3c14a57c218",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

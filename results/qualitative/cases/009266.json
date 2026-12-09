@@ -1,0 +1,83 @@
+{
+  "index": 9266,
+  "sample_id": "test_a001544_n2_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "microwave",
+  "target_class_ko": "전자레인지",
+  "affordance": "open",
+  "affordance_ko": "열기",
+  "query_en": "if you want to open the microwave ,from which points on the microwave door would you open it ?",
+  "query_ko": "전자레인지를 열려면, 전자레인지 문의 어느 점에서 열까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": false
+    },
+    {
+      "class": "microwave",
+      "class_ko": "전자레인지",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 71.37101933280415,
+      "AUC_percent": 98.13968244812021,
+      "SIM_percent": 41.57399237155914,
+      "MAE": 0.005119276698678732
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "high",
+      "ordinal": 9,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_high_09.png"
+    }
+  ],
+  "folder": "individual/seen_test_009266",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "93ad79efe9b4fb2b1579420a8a207b19f2787513a0bc8d5a0f838d3d15c982d3",
+  "gt_sha256": "026469d9cf383d6d7a61660a743ee60eeeb22832e6af60cfea0105770a30373a",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

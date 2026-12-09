@@ -1,0 +1,117 @@
+{
+  "index": 5641,
+  "sample_id": "test_a000940_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "chair",
+  "target_class_ko": "의자",
+  "affordance": "support",
+  "affordance_ko": "물건 올리기",
+  "query_en": "if you want to put something on the chair ,at which points on the chair would you put it ?",
+  "query_ko": "의자에 물건을 올려놓으려면, 의자의 어느 점에 놓을까?",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "bed",
+      "class_ko": "침대",
+      "target": false
+    },
+    {
+      "class": "chair",
+      "class_ko": "의자",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 20.56316099546679,
+      "AUC_percent": 96.66276194194975,
+      "SIM_percent": 36.52982413768768,
+      "MAE": 0.06264792382717133
+    },
+    "B": {
+      "aIoU_percent": 20.56316099546679,
+      "AUC_percent": 96.66276194194975,
+      "SIM_percent": 36.52982413768768,
+      "MAE": 0.06264792382717133
+    },
+    "C": {
+      "aIoU_percent": 2.1540989731443254,
+      "AUC_percent": 87.58932057789926,
+      "SIM_percent": 11.449046432971954,
+      "MAE": 0.05885474383831024
+    },
+    "D": {
+      "aIoU_percent": 28.132299244482944,
+      "AUC_percent": 97.98524339450736,
+      "SIM_percent": 44.920510053634644,
+      "MAE": 0.05867385491728783
+    },
+    "E": {
+      "aIoU_percent": 47.72315493035551,
+      "AUC_percent": 99.45740596121307,
+      "SIM_percent": 60.451436042785645,
+      "MAE": 0.025135736912488937
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "high",
+      "ordinal": 2,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_high_02.png"
+    }
+  ],
+  "folder": "individual/seen_test_005641",
+  "recommended": [
+    "improvement_local",
+    "local 개선",
+    "C",
+    "E",
+    "침대에 반응하던 예측이 질문 대상 의자 좌판으로 이동함. 정답 전체를 덮지는 못함."
+  ],
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "89769b1efa14b3a72effdc23181400f538a028a6a5eca34b52886842952473b0",
+  "gt_sha256": "0ed0e60b6968abe9667e9d20c18d93793a5344db3221798d363d7c86f22b2d89",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

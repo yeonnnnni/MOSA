@@ -1,0 +1,111 @@
+{
+  "index": 9361,
+  "sample_id": "test_a001560_n2_close",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "storagefurniture",
+  "target_class_ko": "수납장",
+  "affordance": "contain",
+  "affordance_ko": "담기",
+  "query_en": "if you want to put something in the cabinet, at which points in the cabinet would you put it ?if you",
+  "query_ko": "수납장에 물건을 넣으려면, 수납장 안의 어느 점에 놓을까? 만약 당신이…",
+  "gap_key": "close",
+  "gap_ratio": 0.03,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "storagefurniture",
+      "class_ko": "수납장",
+      "target": true
+    },
+    {
+      "class": "table",
+      "class_ko": "책상",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 3.5137846182097885,
+      "AUC_percent": 78.42477965248048,
+      "SIM_percent": 18.639373779296875,
+      "MAE": 0.08907414972782135
+    },
+    "B": {
+      "aIoU_percent": 3.5137846182097885,
+      "AUC_percent": 78.42477965248048,
+      "SIM_percent": 18.639373779296875,
+      "MAE": 0.08907414972782135
+    },
+    "C": {
+      "aIoU_percent": 15.323552902916566,
+      "AUC_percent": 96.35013850415511,
+      "SIM_percent": 48.564884066581726,
+      "MAE": 0.039871759712696075
+    },
+    "D": {
+      "aIoU_percent": 4.172678609052852,
+      "AUC_percent": 80.66995718962478,
+      "SIM_percent": 20.502299070358276,
+      "MAE": 0.08862343430519104
+    },
+    "E": {
+      "aIoU_percent": 16.703350008041202,
+      "AUC_percent": 96.2546461848401,
+      "SIM_percent": 47.63840734958649,
+      "MAE": 0.04402247071266174
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "random",
+      "ordinal": 2,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_random_02.png"
+    }
+  ],
+  "folder": "individual/seen_test_009361",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "57c026b5ec6e045af662f9161d45c9ab8f2651e27c9472d59c28075e00e3d556",
+  "gt_sha256": "fa31eb9aa7fdef831b9e05f62d5a775dbfc9718aff4090067da760328be8f120",
+  "original_question_note": "원문 오류: 끝에 미완성 구절 if you가 붙어 있음. 번역에도 표시했음.",
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

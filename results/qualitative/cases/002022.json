@@ -1,0 +1,83 @@
+{
+  "index": 2022,
+  "sample_id": "test_a000337_n2_touch",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "knife",
+  "target_class_ko": "칼",
+  "affordance": "grasp",
+  "affordance_ko": "잡기",
+  "query_en": "if you want to grab this knife ,at which points on the handle will your palm touch ?",
+  "query_ko": "이 칼을 잡으려면, 손바닥이 손잡이의 어느 점에 닿을까?",
+  "gap_key": "touch",
+  "gap_ratio": 0.0,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "display",
+      "class_ko": "모니터",
+      "target": false
+    },
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 3.737354061611991,
+      "AUC_percent": 59.8088209707788,
+      "SIM_percent": 7.532963156700134,
+      "MAE": 0.07195723801851273
+    }
+  },
+  "memberships": [
+    {
+      "collection": "A_baseline",
+      "group": "random",
+      "ordinal": 10,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/A_random_10.png"
+    }
+  ],
+  "folder": "individual/seen_test_002022",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "fc6bb490ecc3962da0da5ab4622cbe6e8b2285fda8f5c2cbe7c1cb1831661ea8",
+  "gt_sha256": "08835272ae96c721a5a154634b10cb79c374a311476d75edcaf98b148d802397",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

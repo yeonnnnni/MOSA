@@ -1,0 +1,110 @@
+{
+  "scope": "제출 copy의 경로·실행 도구 수정. live source 변경 없음.",
+  "changes": [
+    {
+      "path": "experiments/evaluate_scene_v3_test.py",
+      "original_sha256": "4d1bea826d1199b9dc85518425b7371e882396d11092860c54cd34c838c05c4b",
+      "submission_sha256": "7a0aa509358b5dcdccfb782c4bcccc0b018c236c17e262a0c04d9af560d1f3de"
+    },
+    {
+      "path": "experiments/train_scene_subset_ablation_v3.py",
+      "original_sha256": "2decd386ee4c99350d319af598f2391fac9651aef334fa97b675cea00400f5f7",
+      "submission_sha256": "6fcb4d0a792530b463a93e38eb967193b2f57e3086b988e2096d9fd8a98520fc"
+    },
+    {
+      "path": "experiments/train_object_conditioning_v3.py",
+      "original_sha256": "a8adcad9e0ae532c0198489b64c7dd8a42360c40de0c781d58f5b74b9115ca1d",
+      "submission_sha256": "9b1145df2a4e4165ded96b9a90220c438cb550c201d16bfe43c77b04ab87413b"
+    },
+    {
+      "path": "experiments/evaluate_test_controls_v3.py",
+      "original_sha256": "b56a99e26c92abd2d2fafcfdc03df96172336f55463a2b609f8c525279666b8d",
+      "submission_sha256": "30da6dea1132f4f226c71782c5c162abfba3319ade63bbc9abc48ce6eac6f8d3"
+    },
+    {
+      "path": "experiments/train_layout_mix_v5.py",
+      "original_sha256": "b9c4cdf4a6db1cc95bbb07a3448867c9df959ef43444d56f87c828cf311176a4",
+      "submission_sha256": "9c0380b842c0ba5e50a0aaa7db8c9c11c84919ef0138b944d6be14edcc5528d7"
+    },
+    {
+      "path": "experiments/evaluate_object_conditioning_v3.py",
+      "original_sha256": "234764b90f81f5c7f125ffa0c3ad998c014c7e4cf1398a464c32c34df057c652",
+      "submission_sha256": "c7362d4124f3cf1cb1a08c8d3f1f619d01f7f4c1550465ac20057de210bac2e7"
+    },
+    {
+      "path": "experiments/train_object_followup_v3.py",
+      "original_sha256": "b33526c2a00c27c2f804438bc4bfef9b1e5589c16899c1a53f9c960e448c7f9b",
+      "submission_sha256": "cd8a7430ca2e6ace5aca3970ea58c0f26ff99c992279c3a5fd079d59750308b4"
+    },
+    {
+      "path": "experiments/train_scene_v3_frozen.py",
+      "original_sha256": "015fc947eb09b0026ca6f358af11a6e7f06f7ad73ff795b0df8cd52e202f2e88",
+      "submission_sha256": "e78f442ca0460d3c2aefaab7ab2e652b80b3bcc9448f877367b36ececb6796fd"
+    },
+    {
+      "path": "experiments/train_object_count_generalization_v3.py",
+      "original_sha256": "7419d9522c6584be3c3e02e06fa932125d2a28f6989365eb1beb96302b87bf05",
+      "submission_sha256": "81618b7f179dfe3e6c157543747c4d52438e43f03b691fb376eacc39bdb45c44"
+    },
+    {
+      "path": "experiments/evaluate_object_followup_v3.py",
+      "original_sha256": "69b7447ffe569d454698e4405a713b3d2f55149606832fbd7a43aa442ff3b89d",
+      "submission_sha256": "903f6306cf5f4256ffa49ab6af8e50b7d773e2749c912507dc5fc258986c84cd"
+    },
+    {
+      "path": "experiments/train_count_layout_v4.py",
+      "original_sha256": "9491f61d64d65242abc49597ce1fef1b3be2917beedb87781143648d012fb077",
+      "submission_sha256": "8571fe8724618e3df86c0aadf8735a2c361ec47eb8fef0d13a20f5f84b728a4f"
+    },
+    {
+      "path": "experiments/cache_scene_v3_training.py",
+      "original_sha256": "862650b3e2e02dcb91f50b6712369556a40810ac9fd2422514993bce4bf2fa77",
+      "submission_sha256": "f0f2a6c3c40d0bf29eba5c0a85abb1f5c01f729e720a59f571a02a130889a3bf"
+    },
+    {
+      "path": "experiments/evaluate_object_controls_v3.py",
+      "original_sha256": "5abc9e6354422a7708fbe7c50bfb123d7eb43bd4d8fc057949940a0151389c07",
+      "submission_sha256": "863d9438bcce87cfd742657d74871da391158ea64c91b5136c22ada28c157503"
+    },
+    {
+      "path": "experiments/cache_count_layout_v4.py",
+      "original_sha256": "d0268512a13432bb4f0f4744b92f4519a350ce1e16fc2c7c3e5ddfac3fdc04f4",
+      "submission_sha256": "235c0d39acab1ba79481ebec529f53fc97de7188d259c0f832c09a346c39c067"
+    },
+    {
+      "path": "experiments/train_matched_single_count_v6.py",
+      "original_sha256": "4cefdae9fcc2173268b7303617bddee93cee0d3c34dbea99b715cb485b6a730c",
+      "submission_sha256": "f89364f673c5e7a759761725e9b0afb3150b45c05ba6a99627e2fe109a7a8c7e"
+    },
+    {
+      "path": "experiments/scene_dataset_v3.py",
+      "original_sha256": "a9979e9dd5a83f058daf9e07e1619f2022dc9a6af72594b6ee89ea840b71934a",
+      "submission_sha256": "4c78e2e977cdb89463c0796f2081469d12621c5840906d67d456fd62473f5a34"
+    },
+    {
+      "path": "experiments/train_scene_v3_ablation.py",
+      "original_sha256": "957059d7bdab2b82299af3caa500cb5d8a1fb5e223ee51ed2c81369f6a521401",
+      "submission_sha256": "979dfbd427718af6d20c548dfd52901c6147041146e2c8942908a80319a83814"
+    },
+    {
+      "path": "experiments/evaluate_count_layout_v4.py",
+      "original_sha256": "ec02d21d6d1bed5239b6c53f4aeddba6b4d8a00426f445dabafddfc0e4a382d0",
+      "submission_sha256": "5bceb82eeadf32e476a3c2ee2b70705be6f710cb0a77a265a4270efd749398ec"
+    },
+    {
+      "path": "experiments/train_local_feature_ablation_v3.py",
+      "original_sha256": "79d75793c32ba83be1d76b0dc5a30d427401576c761785e1e625f3fa47f0f73a",
+      "submission_sha256": "06718db5b1949014a1753b9f7a8d68b154c44619e340fbcee0ad6539e8f9d4ef"
+    },
+    {
+      "path": "espresso/espresso/model.py",
+      "original_sha256": "927c3dd6be761307399065738aa63a91ed7895edcba5e9320c41bfef479ac469",
+      "submission_sha256": "fb2b4c7f6a88400d130aff83419f102efcb89a59325b71ab2320256527776457"
+    },
+    {
+      "path": "scripts/env.sh",
+      "original_sha256": "91ab4f6cd2ebec28f41d54cdb78809070566130f118ee364babeb5d548f52761",
+      "submission_sha256": "9ec0a0ada5ac4c9d8a0dd4c8ace1ed2430e2e6ecaf087087904f08be504bbcb9"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "index": 8642,
+  "sample_id": "test_a001440_n2_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 2,
+  "n_points": 4096,
+  "target_class": "bottle",
+  "target_class_ko": "병",
+  "affordance": "pour",
+  "affordance_ko": "따르기",
+  "query_en": "suppose there is water in the bottle ,and you want to pour the water out of the bottle. from which points on the bottle will the water flow out?",
+  "query_ko": "병에 물이 있고 그 물을 따라내려 한다면, 병의 어느 점에서 물이 흘러나올까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 1,
+  "objects": [
+    {
+      "class": "refrigerator",
+      "class_ko": "냉장고",
+      "target": false
+    },
+    {
+      "class": "bottle",
+      "class_ko": "병",
+      "target": true
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 0.2720619941868793,
+      "AUC_percent": 61.64744803543966,
+      "SIM_percent": 3.1745433807373047,
+      "MAE": 0.06595822423696518
+    },
+    "B": {
+      "aIoU_percent": 0.2720619941868793,
+      "AUC_percent": 61.64744803543966,
+      "SIM_percent": 3.1745433807373047,
+      "MAE": 0.06595822423696518
+    },
+    "C": {
+      "aIoU_percent": 78.01880161423077,
+      "AUC_percent": 99.99071799711965,
+      "SIM_percent": 73.99514317512512,
+      "MAE": 0.01548480149358511
+    },
+    "D": {
+      "aIoU_percent": 0.16338436368088408,
+      "AUC_percent": 43.96660042247768,
+      "SIM_percent": 1.0443871840834618,
+      "MAE": 0.07655301690101624
+    },
+    "E": {
+      "aIoU_percent": 76.23942031005477,
+      "AUC_percent": 99.99618949355438,
+      "SIM_percent": 71.71357870101929,
+      "MAE": 0.016540680080652237
+    }
+  },
+  "memberships": [
+    {
+      "collection": "AE_selected",
+      "group": "high",
+      "ordinal": 2,
+      "panel": "panels/scene_v3_A_E_test_panels_20261208/AE_high_02.png"
+    },
+    {
+      "collection": "ABCDE_AE_selected",
+      "group": "high",
+      "ordinal": 2,
+      "panel": "panels/scene_v3_ABCDE_test_panels_20261208/ABCDE_high_02.png"
+    }
+  ],
+  "folder": "individual/seen_test_008642",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "de2150b5daea82a4bad30b67ff217245c5a35816f7d949c59af988be2eadccf8",
+  "gt_sha256": "a22556746bf61099c011329e9a685d3aacad871ef434ed53859f1af4ba52a7b4",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}

@@ -1,0 +1,116 @@
+{
+  "index": 2021,
+  "sample_id": "test_a000336_n3_moderate",
+  "setting": "seen",
+  "split": "test",
+  "n_objects": 3,
+  "n_points": 6144,
+  "target_class": "knife",
+  "target_class_ko": "칼",
+  "affordance": "stab",
+  "affordance_ko": "찌르기",
+  "query_en": "if you use this knife to poke an object ,which points on the blade will come into contact with the object",
+  "query_ko": "이 칼로 물체를 찌른다면, 칼날의 어느 점이 물체에 닿게 될까?",
+  "gap_key": "moderate",
+  "gap_ratio": 0.2,
+  "target_slot": 0,
+  "objects": [
+    {
+      "class": "knife",
+      "class_ko": "칼",
+      "target": true
+    },
+    {
+      "class": "bowl",
+      "class_ko": "그릇",
+      "target": false
+    },
+    {
+      "class": "earphone",
+      "class_ko": "헤드폰",
+      "target": false
+    }
+  ],
+  "available_models": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "metrics": {
+    "A": {
+      "aIoU_percent": 8.77448153498397,
+      "AUC_percent": 99.78700621522847,
+      "SIM_percent": 40.71539342403412,
+      "MAE": 0.021192193031311035
+    },
+    "B": {
+      "aIoU_percent": 8.77448153498397,
+      "AUC_percent": 99.78700621522847,
+      "SIM_percent": 40.71539342403412,
+      "MAE": 0.021192193031311035
+    },
+    "C": {
+      "aIoU_percent": 8.68369372048965,
+      "AUC_percent": 99.70087758094928,
+      "SIM_percent": 76.71785354614258,
+      "MAE": 0.008887287229299545
+    },
+    "D": {
+      "aIoU_percent": 6.542301177614209,
+      "AUC_percent": 99.7951535184711,
+      "SIM_percent": 32.98288583755493,
+      "MAE": 0.020461557433009148
+    },
+    "E": {
+      "aIoU_percent": 8.97123139641432,
+      "AUC_percent": 99.71368048604484,
+      "SIM_percent": 75.91181993484497,
+      "MAE": 0.009003796614706516
+    }
+  },
+  "memberships": [
+    {
+      "collection": "ABCDE_CE_selected",
+      "group": "random",
+      "ordinal": 10,
+      "panel": "panels/scene_v3_C_E_ABCDE_test_panels_20261208/ABCDE_random_10.png"
+    }
+  ],
+  "folder": "individual/seen_test_002021",
+  "recommended": null,
+  "render_source": "원본 normalized_xyz/GT와 저장된 point별 확률로 직접 렌더링; panel crop 없음",
+  "xyz_sha256": "aa02b60c7338f04684faa3d692ee26c8cfcebec58d504d633595e1fd1b81e808",
+  "gt_sha256": "0180de42eebd5a81367c52ae7d16abef357c6c53cb8b7d7afc76e6c654e15a82",
+  "original_question_note": null,
+  "image_size": [
+    1800,
+    1080
+  ],
+  "transparent_background": true,
+  "render_style": "원본 점 하나당 구 하나, z-buffer, 고정 diffuse/specular 조명과 설명용 바닥 그림자",
+  "cmap_stops": [
+    "#bfc4ca",
+    "#d18f91",
+    "#d8393d",
+    "#b20e26"
+  ],
+  "score_range": [
+    0,
+    1
+  ],
+  "views": {
+    "front": [
+      0.28,
+      0.35,
+      0.89
+    ],
+    "back": [
+      -0.28,
+      0.35,
+      -0.89
+    ]
+  },
+  "source_paths_relative_to": "qualitative/"
+}
