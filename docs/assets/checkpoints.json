@@ -20,9 +20,10 @@
       "sha256": "0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393",
       "remote_path": "weights/A_seen.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/A_seen.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": null
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/A_seen.pt",
+      "published": true,
+      "source_filename": null,
+      "remote_commit": "7c0f1801e86325ed67ebcda7f222aaf4d79c2752"
     },
     {
       "name": "A_unseen",
@@ -42,9 +43,10 @@
       "sha256": "07bba3215a4571a8f46ceb4de85fe61fe320a35c22a68c281d13bdead9b8c222",
       "remote_path": "weights/A_unseen.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/A_unseen.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": null
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/A_unseen.pt",
+      "published": true,
+      "source_filename": null,
+      "remote_commit": "6c6bf590b5fdc92d9f9d2c6bb79cdfa50f2ab34d"
     },
     {
       "name": "B_single_none_seen_s42",
@@ -64,9 +66,10 @@
       "sha256": "36380d4754975d75f6edaa1c097d85b522712e2728cd94abc4ae88391d8e2a3e",
       "remote_path": "weights/B_single_none_seen_s42.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/B_single_none_seen_s42.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_seen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/B_single_none_seen_s42.pt",
+      "published": true,
+      "source_filename": "A_seen.pt",
+      "remote_commit": "88867b4055d7026321a0b4c0b49dba1d3b30bfaf"
     },
     {
       "name": "B_single_none_unseen_s42",
@@ -86,9 +89,10 @@
       "sha256": "25566d58f3ce259ca0876ead56a02efa597b883e75f27920d0999eb8572857f2",
       "remote_path": "weights/B_single_none_unseen_s42.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/B_single_none_unseen_s42.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_unseen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/B_single_none_unseen_s42.pt",
+      "published": true,
+      "source_filename": "A_unseen.pt",
+      "remote_commit": "9daac0fb360880d4d339fddd83f82db50ae0eaae"
     },
     {
       "name": "C_scene_none_seen",
@@ -108,9 +112,10 @@
       "sha256": "ce328abb6b452e4e2a90dbc20a2d1593809f1967e7ab02314d7820fdb47f35cf",
       "remote_path": "weights/C_scene_none_seen.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/C_scene_none_seen.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_seen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/C_scene_none_seen.pt",
+      "published": true,
+      "source_filename": "A_seen.pt",
+      "remote_commit": "c935a30bf07929584a905bedd8ae612777687309"
     },
     {
       "name": "C_scene_none_unseen",
@@ -130,9 +135,10 @@
       "sha256": "ca777395e8bb4e943de8a7bf766bd93e4e8fd5296708913ad3e1c50e74de7397",
       "remote_path": "weights/C_scene_none_unseen.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/C_scene_none_unseen.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_unseen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/C_scene_none_unseen.pt",
+      "published": true,
+      "source_filename": "A_unseen.pt",
+      "remote_commit": "c4837b4928f2005cdc82c0c7d75e4a38a7315495"
     },
     {
       "name": "D_single_full_seen_s42",
@@ -185,9 +191,10 @@
       "sha256": "6917363a8d77f671de2832a1b5d8c387fa51da9582a53b9167321bcf707943b7",
       "remote_path": "weights/D_single_full_seen_s42.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/D_single_full_seen_s42.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_seen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/D_single_full_seen_s42.pt",
+      "published": true,
+      "source_filename": "A_seen.pt",
+      "remote_commit": "394b24a943ebf31f3cec2ca2b44d2ce8723dc993"
     },
     {
       "name": "D_single_full_unseen_s42",
@@ -240,9 +247,10 @@
       "sha256": "4613adde948a475d751f5682294678e37a32f7dae560c38504524729fc94cad6",
       "remote_path": "weights/D_single_full_unseen_s42.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/D_single_full_unseen_s42.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_unseen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/D_single_full_unseen_s42.pt",
+      "published": true,
+      "source_filename": "A_unseen.pt",
+      "remote_commit": "220c9b5f9713e266ab94ab6a6542be16f585761b"
     },
     {
       "name": "E_scene_full_seen_s42",
@@ -295,9 +303,10 @@
       "sha256": "0291b4accad7076c9d24001638e277e25603c9f9ab01c499270fb8da93a5aa31",
       "remote_path": "weights/E_scene_full_seen_s42.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/E_scene_full_seen_s42.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_seen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/E_scene_full_seen_s42.pt",
+      "published": true,
+      "source_filename": "A_seen.pt",
+      "remote_commit": "64eacf7ed0bb387ad384535e360b4e1061b75729"
     },
     {
       "name": "E_scene_full_unseen_s42",
@@ -350,14 +359,15 @@
       "sha256": "67eaf6f16bc09ce752523eb6e4b87c3d12d12d3b33a1512f08a1caaae26d7300",
       "remote_path": "weights/E_scene_full_unseen_s42.pt",
       "expected_download_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/E_scene_full_unseen_s42.pt",
-      "public_url": null,
-      "published": false,
-      "source_filename": "A_unseen.pt"
+      "public_url": "https://huggingface.co/yeonnni/MOSA/resolve/main/weights/E_scene_full_unseen_s42.pt",
+      "published": true,
+      "source_filename": "A_unseen.pt",
+      "remote_commit": "effb78afbce371bf82a08402be1d47b99b08a274"
     }
   ],
   "original_checkpoint_bytes_preserved": true,
-  "publication_status": "uploading",
+  "publication_status": "complete",
   "release_scope": "main_10_only",
   "excluded_ablation_and_auxiliary_weights": 52,
-  "published_files": 0
+  "published_files": 10
 }

@@ -2,13 +2,13 @@
 
 논문의 메인 A/B/C/D/E 비교에서 validation으로 선택한 Seen/Unseen checkpoint 10개만 공개한다. 추가 ablation·보조 실험 52개의 가중치는 공개 범위에서 제외했다. 관련 실험 코드는 제공하므로 학습으로 재생성할 수 있다. 원본 파일을 변환하지 않고 그대로 배포하며 SHA256을 보존한다.
 
-업로드 대상은 `https://huggingface.co/yeonnni/MOSA`다. 현재 업로드 진행 단계이며, 아래 목록만으로 다운로드 가능하다는 뜻은 아니다. 실제 공개가 완료된 파일만 `provenance/checkpoints.json`의 `published=true`와 `public_url`로 표시한다.
+업로드 대상은 `https://huggingface.co/yeonnni/MOSA`다. 메인 10개 파일 모두 원격 SHA256 검증을 마치고 공개되었다. 실제 공개가 완료된 파일만 `provenance/checkpoints.json`의 `published=true`와 `public_url`로 표시한다.
 
 ## 다운로드
 
 ```bash
 python tools/download_checkpoints.py --group main --out weights --plan
-# 필요한 파일의 공개 완료 후 --plan을 빼면 실제 다운로드와 SHA256 검사를 수행한다.
+# --plan을 빼면 실제 다운로드와 SHA256 검사를 수행한다.
 python tools/download_checkpoints.py --group main --out weights
 export AFFORDANCE_CHECKPOINT_DIR="$PWD/weights"
 export AFFORDANCE_CHECKPOINT_MANIFEST="$PWD/provenance/checkpoints.json"

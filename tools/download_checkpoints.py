@@ -48,12 +48,19 @@ def main():
     from huggingface_hub import hf_hub_download
     args.out.mkdir(parents=True, exist_ok=True)
     for row in rows:
-        path = Path(hf_hub_download(repo_id=manifest['huggingface_repo_id'], filename=row['remote_path'], local_dir=args.out))
+        dest = args.out / row['filename']
+        if dest.is_file():
+            with dest.open('rb') as stream:
+                actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if actual != row['sha256']:
+                raise RuntimeError('기존 파일 SHA256 불일치: ' + str(dest))
+            print('기존 검증 파일 재사용: ' + str(dest))
+            continue
+        path = Path(hf_hub_download(repo_id=manifest['huggingface_repo_id'], filename=row['remote_path'], revision=row.get('remote_commit', 'main'), local_dir=args.out))
         with path.open('rb') as stream:
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
         if actual != row['sha256']:
             raise RuntimeError('SHA256 불일치: ' + row['filename'])
-        dest = args.out / row['filename']
         if path != dest:
             path.replace(dest)
         print('검증 완료: ' + str(dest))
