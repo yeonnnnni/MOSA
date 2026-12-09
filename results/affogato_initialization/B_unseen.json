@@ -1,0 +1,14 @@
+{
+  "condition": "B",
+  "setting": "unseen",
+  "selected_epoch": 0,
+  "n": 14496,
+  "aIoU": 6.288058602336083,
+  "AUC": 73.24055226684106,
+  "SIM": 31.897447576431286,
+  "MAE": 0.095866869339516,
+  "source_checkpoint_sha256": "0daa578475358bae6428f3b3306045bfb564f2f7a0ee721ec563b45d7a5bdfdb",
+  "done": true,
+  "selection_uses_test": false,
+  "original_results_sha256": "1ac887b137ecd023252198ec83fd9283a9d62f2a55835626337a607c92e8e5c5"
+}

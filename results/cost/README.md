@@ -4,7 +4,7 @@
 
 ## 측정 조건
 
-- GPU: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 물리 GPU 0 한 장. GPU 3은 사용하지 않았다.
+- GPU: NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition, 물리 GPU 0 한 장.
 - Batch 1, 물체당 2,048점. 2물체 4,096점 / 3물체 6,144점, 각 조건에서 서로 다른 대상 형상 3개를 사용했다.
 - 같은 입력·질문·점 순서·정규화·precision을 C/E에 사용했다. 물체 ID와 GT는 모델 입력에 사용하지 않았다.
 - 각 형상에서 warmup 3회 후 10회 측정했다. 표의 시간은 3형상 × 10회, 총 30회 wall time의 중앙값이다. 반복 전후 CUDA synchronize를 수행했으며 CUDA event 시간도 JSON에 기록했다.

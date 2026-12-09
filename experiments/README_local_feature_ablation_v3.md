@@ -1,6 +1,6 @@
 # local 입력 feature의 추가 ablation
 
-2026-12-08. 기존 실행과 독립된 새 모듈 `local_feature_ablation_v3.py`를 사용함. 이미 실행 중인 trainer, local 모듈, feature·이웃 cache는 변경하지 않음. 아래 각 조건을 Seen/Unseen에서 **seed42 한 번씩**, 총 10개 실행으로 비교할 예정이며 seed 반복은 추가하지 않음.
+`local_feature_ablation_v3.py`에서 중심 feature·거리 통계·이웃 feature 표현을 비교한다. Seen/Unseen 각각 seed42로 수행한 결과는 논문 Table 5와 `results/tables/local_ablation_appendix.csv`에 있다.
 
 기준은 `full` local의 중심 point feature, 8/24개 이웃 feature 차이의 mean/max, 이웃 거리의 mean/RMS/max임. 모든 추가 조건은 동일한 166차원 descriptor, 54,508 parameters, 같은 초기 단일 물체 checkpoint, 고정 PartField, 같은 합성 Train/Val과 학습 예산을 사용함. 가까운 이웃 캐시도 재사용함.
 
@@ -21,9 +21,7 @@
 검증 명령:
 
 ```bash
-cd /home/user/Desktop/JY_workspace/affordance
-source scripts/env.sh
-/home/user/anaconda3/envs/LASO/bin/python -m experiments.test_local_feature_ablation_v3
+python -m experiments.test_local_feature_ablation_v3
 ```
 
-검증은 중심 block 제거, 거리 통계별 마스크와 다른 feature 유지, 절대 이웃 요약의 정확성, 동일 parameter/state_dict 구조, zero-init, 두 step 후 gradient, 저장·복원 출력 일치, 다른 projection 폭과 단일 점 입력을 포함함. 실제 성능은 아직 측정 전이며, 이 문서는 실행할 조건과 해석 범위를 기록한 것임.
+검증은 중심 block 제거, 거리 통계별 마스크와 다른 feature 유지, 절대 이웃 요약의 정확성, 동일 parameter/state_dict 구조, zero-init, 두 step 후 gradient, 저장·복원 출력 일치, 다른 projection 폭과 단일 점 입력을 포함함. 평가 결과와 비교 범위는 `../REPRODUCIBILITY.md` 9절에 정리되어 있다.

@@ -6,3 +6,16 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 /* 원본 PNG의 투명 여백만 뷰포트 밖에 두고, 점과 그림자는 모두 유지한다. */
 .source-objects figure{overflow:hidden}.source-objects img{width:300%;max-width:none;position:relative;left:-100%}
+
+/* 자료 버튼과 펼쳐진 최신 논문 Abstract */
+.hero-actions{gap:12px;margin-top:27px}
+.hero-actions .resource-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:49px;padding:12px 21px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;font-size:14px;font-weight:600;line-height:1.1}
+.hero-actions .resource-button:hover{background:#303036;border-color:#303036}
+.resource-button svg{display:block;flex:0 0 18px;width:18px;height:18px}
+.abstract-section{padding-top:26px;padding-bottom:47px;border-bottom:1px solid var(--line)}
+.abstract-content{max-width:900px;margin:0 auto}
+.abstract-content h2{font-size:32px;font-weight:600;letter-spacing:-.7px;margin-bottom:22px}
+.abstract-content p{font-size:16.5px;line-height:1.95;color:#767c8c;text-align:left;overflow-wrap:break-word}
+.method-figure img{display:block;height:auto;object-fit:contain;background:#fff}
+.dataset-facts a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.hero-actions{gap:9px}.hero-actions .resource-button{min-height:44px;padding:11px 16px;font-size:13px}.resource-button svg{width:17px;height:17px;flex-basis:17px}.abstract-section{padding-top:20px;padding-bottom:31px}.abstract-content h2{font-size:27px;margin-bottom:17px}.abstract-content p{font-size:15px;line-height:1.85}}

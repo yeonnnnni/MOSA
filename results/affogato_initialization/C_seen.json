@@ -1,0 +1,14 @@
+{
+  "condition": "C",
+  "setting": "seen",
+  "selected_epoch": 11,
+  "n": 14496,
+  "aIoU": 16.718307474965812,
+  "AUC": 90.90114728697182,
+  "SIM": 54.92108076470873,
+  "MAE": 0.05030076172580862,
+  "source_checkpoint_sha256": "8b50728573beca51b0a1aad1a406b759ac056ae10e2261b455e460be8a63a19c",
+  "done": true,
+  "selection_uses_test": false,
+  "original_results_sha256": "c8d2c28e855786797ed21a05dacd9f3f7cfa504d6265fdcaf096b42acfefa68b"
+}

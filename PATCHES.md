@@ -1,6 +1,6 @@
 # 제출본의 경로 이식 변경
 
-이 문서는 원래 실험 코드와 제출본의 차이를 설명한다. 실행 중인 원본 프로젝트는 수정하지 않았다. 제출본에서 tensor 연산, 모델 구조, loss, seed, epoch, checkpoint 선택 규칙은 바꾸지 않았다.
+이 문서는 원래 실험 코드와 제출본의 차이를 설명한다. 제출본에서 tensor 연산, 모델 구조, loss, seed, epoch, checkpoint 선택 규칙은 바꾸지 않았다.
 
 - `experiments/repro_paths.py`: 출력 디스크를 `AFFORDANCE_OUTPUT_ROOT`로 지정한다. 기본값은 이 폴더의 `outputs/`이다. 원래 `/4T/data/affordance` 전용 guard를 같은 포함 검사로 대체했다.
 - compact checkpoint가 기록한 원본 `source_checkpoint` 파일은 원래 경로, `AFFORDANCE_CHECKPOINT_DIR`의 원래 파일명, `provenance/checkpoints.json`의 같은 SHA256에 대응하는 파일명 순서로 찾는다. 기본 디렉터리는 `weights/`이다. checkpoint 자체를 수정하지 않으며 SHA256 검사를 유지한다.
@@ -17,4 +17,4 @@
 - `tools/prepare_public_assets.py`는 원래 실험의 공개 encoder/tokenizer revision을 고정하며 로컬 manifest를 생성한다. 제출본 `espresso/espresso/model.py`의 Recap 초기화는 이 로컬 model config·weight·tokenizer를 사용한다. transformer 구조와 text 처리, decoder 구조는 유지한다. 새 머신의 50epoch 전체 재현을 다시 수행한 것은 아니다.
 - `tools/run_main.py`는 A~E의 동일 source checkpoint와 실제 학습 인자를 구성한다. 기본은 명령 출력이다. 실행을 지정하면 manifest/cache/train/Val-selected Test 순으로 진행한다. GPU0/1/2만 받는다.
 - `tools/reproduce_results.py`, `tools/reproduce_qualitative.py`는 동봉된 실제 결과와 별도 LASO 원본으로 표/그림을 재생성한다. 원본 데이터와 checkpoint는 포함하지 않는다.
-- `assets/method/`는 편집 원본이며 `tools/export_method_figures.py`가 이를 출력 폴더로 복사한다. 편집 뒤 PDF를 새로 내보낼 때는 SVG/PPTX 편집 프로그램을 사용한다.
+- `assets/method/pipeline.png`는 최종 메서드 그림이며 `tools/export_method_figures.py`가 이를 출력 폴더로 복사한다. `tools/export_paper_figures.py`는 최종 논문 Figure 1–5 원본을 출력한다.

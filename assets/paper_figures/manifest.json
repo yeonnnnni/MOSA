@@ -1,0 +1,60 @@
+{
+  "source_pdf_sha256": "47ab45ff62c4f55b7d2f758a7d0642bda5eafa1dea18514e41b5f3d023c6cb97",
+  "figures": [
+    {
+      "figure": 1,
+      "filename": "figure_01_teaser.png",
+      "pdf_page": 1,
+      "size": [
+        1382,
+        863
+      ],
+      "sha256": "9aabd0a2601d01b4cda15e3c504c295cc72b982a67ea3786a0db5cf8f0e0ce0c",
+      "rgb_sha256": "40de4cf7e89f0a8033e2a10ef6c5fa263636568acbcdecd1b31922ebca0f5aca"
+    },
+    {
+      "figure": 2,
+      "filename": "figure_02_dataset.png",
+      "pdf_page": 3,
+      "size": [
+        1363,
+        576
+      ],
+      "sha256": "04f731fc84aa6563dfaedea91b4f7e43342a0adffbdeada2ac8c02e3323d17f8",
+      "rgb_sha256": "027e3858011d90e8e0d01f861318ddcb15306ef0610fc172036882a0a2d2db85"
+    },
+    {
+      "figure": 3,
+      "filename": "figure_03_method.png",
+      "pdf_page": 3,
+      "size": [
+        1571,
+        827
+      ],
+      "sha256": "fc467e90e7aaccfc3525ae884ada15fe103ab11e4a9fe15ce2fc820406ba9cac",
+      "rgb_sha256": "f78a30684935825ccbdb1acc5a6cc12a681c86f368a64881f4c8d0a2ce360580"
+    },
+    {
+      "figure": 4,
+      "filename": "figure_04_improvements.png",
+      "pdf_page": 5,
+      "size": [
+        2880,
+        532
+      ],
+      "sha256": "25da3e27a4a2862dd11b41c2952e38270c0c9b375087989994c17948a15088ad",
+      "rgb_sha256": "52587c161d685b6c9d71343bb968939595802729209edf221161de521c643fe4"
+    },
+    {
+      "figure": 5,
+      "filename": "figure_05_failures.png",
+      "pdf_page": 5,
+      "size": [
+        2880,
+        1092
+      ],
+      "sha256": "ef46e119aaf2eb235c59d1907c797398919667b23546f98b20251f771bd77e85",
+      "rgb_sha256": "2f46d29ae1644155f780cca7aed3004972ced6392f7543ce74ccfaefd90a1d44"
+    }
+  ]
+}

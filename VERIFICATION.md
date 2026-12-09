@@ -1,6 +1,6 @@
 # 제출 코드 검증
 
-2026-12-09에 제출 copy에서 아래를 확인했다. 원본 실행 중인 source와 GPU 작업은 변경하지 않았다.
+2026-12-09에 아래 항목을 확인했다.
 
 - Python source 239개 AST 검사 통과.
 - local 초기 동등성·gradient·이웃/descriptor, Test 표본 순서·집계·checkpoint 선택 검사 등 unittest 12개 통과.
@@ -16,4 +16,6 @@
 
 ZIP은 CRC 및 파일 SHA256 검사를 거친다. 파일별 기준은 `FILE_MANIFEST.sha256`, 자세한 결과 검증은 `results/smoke_validation/`, 정적·실행 계획 검사는 `provenance/code_smoke.json`이다.
 
-다른 머신에서 50epoch 전체 학습을 새로 완료해 검증한 것은 아니다. 새 학습에는 별도 원본 데이터·공개 encoder 자산·GPU가 필요하다. 학습 checkpoint 공개 URL과 최종 paper의 Table/Figure 번호는 제출 전 등록해야 한다. 현재 root Git HEAD가 없으며 실제 원격 commit을 임의로 기입하지 않았다. repository 링크 제출은 선택 항목이다.
+메인 checkpoint 10개는 공개 Hugging Face 저장소의 SHA256과 파일 크기가 원본 목록에 모두 일치했다. 로그인 없는 inventory 접근과 Ours 파일 다운로드에 HTTP200 응답을 확인했다. 공개 GitHub Pages의 HTML·JavaScript·스타일·논문 PDF와 checkpoint 목록도 HTTP200으로 확인했다.
+
+Table 1–11 및 Figure 1–5의 파일·명령 대응은 `REPRODUCIBILITY.md` 9절에 있다. 그림 내보내기는 최종 논문 원본을 복사하며, 점군 재렌더링과 구분한다. 새 학습은 외부 LASO 데이터·공식 encoder 자산·GPU가 필요하다. 다른 머신에서 전체 50epoch 학습을 새로 완료한 검증은 수행하지 않았다.

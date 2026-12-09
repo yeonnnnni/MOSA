@@ -1,11 +1,11 @@
-# 팀원용 정량 결과 모음
+# 논문 정량 결과
 
-E를 Ours로 고정한 발표·보고서 자료다. 저장된 평가 결과만 읽어 정리했으며 새로운 학습·추론·Test 선택은 하지 않았다. 전체 결과표와 개별 정성 사례 점수는 서로 다르다. 정성 사례의 aIoU를 전체 평균처럼 발표하지 않는다.
+MOSA의 메인 비교와 ablation 결과다. 저장된 평가 결과만 읽어 정리했으며 새로운 학습·추론·Test 선택은 하지 않았다. 전체 결과표와 개별 정성 사례 점수는 서로 다르다. 정성 사례의 aIoU를 전체 평균처럼 발표하지 않는다.
 
-## 먼저 볼 자료
+## 메인 결과
 
 1. [메인 A~E](MAIN_RESULTS.md): 전체 Test14496, aIoU/AUC/SIM/MAE, 효과 크기, 공정 비교 설명.
-2. [local ablation](LOCAL_ABLATION.md): 메인은 C/center-only/random/E; 8·24 및 feature별 상세는 부록.
+2. [local ablation](LOCAL_ABLATION.md): Table 2는 no-adapter/center-only/random/k8/k24/full 비교이며, Table 5는 feature별 상세 비교다.
 3. [크기·위치 진단](SCALE_POSITION_CONTROLS.md): 같은 대상 점/GT를 짝지은 입력 조건 진단.
 4. [비용 자료 연결](COST_REPORT.md): 별도 직접 측정 cost 폴더를 사용.
 
@@ -28,3 +28,5 @@ E를 Ours로 고정한 발표·보고서 자료다. 저장된 평가 결과만 �
 `source_reports/`에는 원본 보고와 주요 결과 JSON만 복사했다. 이 파일 안의 `/4T/...` 경로는 생성 환경의 출처 기록이며 패키지 외부 파일에 접근해야 읽을 수 있다는 뜻이 아니다. 데이터셋·점좌표·feature cache·checkpoint·optimizer·환경·장황한 실행로그는 이 폴더에 포함하지 않았다.
 
 원본 파일과 패키지 사본의 SHA256은 [source_reports/provenance.json](source_reports/provenance.json)에 있다. CSV는 Excel에서도 한글이 보이도록 UTF-8 BOM을 사용했다.
+
+- [Affogato 초기화 결과](affogato_initialization.csv): Table 10의 완료된 전체 Test 결과.
