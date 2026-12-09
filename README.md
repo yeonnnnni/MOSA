@@ -2,26 +2,26 @@
 
 Team 05 · T14: 3D Affordance Prediction · Jeongyeon Lee, Haechan Lee
 
-[프로젝트 페이지](https://yeonnnnni.github.io/MOSA/) · [논문](https://yeonnnnni.github.io/MOSA/assets/paper.pdf) · [모델 다운로드](https://huggingface.co/yeonnni/MOSA) · [데이터셋](DATASET.md)
+[Project Page](https://yeonnnnni.github.io/MOSA/) · [Paper](https://yeonnnnni.github.io/MOSA/assets/paper.pdf?v=3de66ea98f3d) · [Checkpoints](https://huggingface.co/yeonnni/MOSA) · [Dataset](DATASET.md)
 
-MOSA는 LASO의 단일 물체 기반 affordance grounding을 다중 물체 장면으로 확장한다. Espresso-3D 기반 재구현에서 **다중 물체 추가 학습**과 **local residual feature refinement**의 효과를 같은 초기 가중치·annotation 노출·optimizer update 예산으로 비교한다. 메인 방법은 **Multi-object + Local**이다. 학습 데이터와 공식 encoder 초기화 자산은 별도로 준비하며, 학습된 메인 checkpoint 10개는 Hugging Face에서 제공한다.
+MOSA extends language-guided affordance grounding from isolated LASO objects to multi-object scenes. Using an Espresso-3D-based implementation, we compare **multi-object adaptation** and **local residual feature refinement** under matched initialization, annotation exposure, and optimizer-update budgets. Our main method is **Multi-object + Local**. Training data and official encoder initialization assets are obtained separately; the ten main trained checkpoints are available on Hugging Face.
 
-## 환경
+## Environment
 
-실험 환경은 Python 3.13.9, PyTorch 2.11.0+cu128, CUDA runtime 12.8, NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition이다. 설치 명령은 [environment/INSTALL.md](environment/INSTALL.md), 의존성은 [environment/requirements.txt](environment/requirements.txt), 전체 버전은 `environment/package_versions.json`에 있다.
+The experiments used Python 3.13.9, PyTorch 2.11.0+cu128, CUDA runtime 12.8, and an NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition GPU. See [environment/INSTALL.md](environment/INSTALL.md) for installation commands, [environment/requirements.txt](environment/requirements.txt) for dependencies, and `environment/package_versions.json` for the full package snapshot.
 
-## 저장 결과 재생성
+## Reconstructing Stored Results
 
-저장된 표·그래프는 원본 데이터·가중치·GPU 없이 재생성할 수 있다.
+The stored tables and plots can be reconstructed without the original dataset, checkpoints, or a GPU.
 
 ```bash
 python tools/reproduce_results.py --results-root results --out outputs/reproduced_results
 python tools/export_paper_figures.py --out outputs/paper_figures
 ```
 
-첫 명령은 표본별 metric을 재집계하고 CSV·Markdown 표와 그래프를 출력한다. 두 번째 명령은 최종 논문의 Figure 1–5를 구성하는 원본 이미지를 내보낸다. 원본 점군과 저장 예측으로 다시 렌더링하는 명령, Table 1–11의 수치 파일과 Figure 1–5의 생성 경로는 [REPRODUCIBILITY.md](REPRODUCIBILITY.md#9-논문-표그림과-재현-명령)에 정리되어 있다.
+The first command reaggregates per-sample metrics and exports CSV tables, Markdown tables, and plots. The second exports the original image assets used in Figures 1–5 of the final paper. Commands for rerendering from the original point clouds and stored predictions, together with the source files for Tables 1–11 and Figures 1–5, are listed in [REPRODUCIBILITY.md](REPRODUCIBILITY.md#9-paper-tables-figures-and-reproduction-commands).
 
-## 모델 다운로드
+## Downloading Checkpoints
 
 ```bash
 python tools/download_checkpoints.py --group main --out weights
@@ -29,15 +29,15 @@ export AFFORDANCE_CHECKPOINT_DIR="$PWD/weights"
 export AFFORDANCE_CHECKPOINT_MANIFEST="$PWD/provenance/checkpoints.json"
 ```
 
-Ours의 Seen/Unseen만 받을 때는 다음 명령을 사용한다. 고정 PartField 복원에 필요한 baseline 두 개도 자동으로 포함한다.
+To download only Ours for Seen and Unseen, use the following command. It automatically includes the two source baselines required to restore the frozen PartField encoder.
 
 ```bash
 python tools/download_checkpoints.py   --name E_scene_full_seen_s42 --name E_scene_full_unseen_s42 --out weights
 ```
 
-모델 이름·선택 epoch·원본 baseline 의존성·SHA256은 [CHECKPOINTS.md](CHECKPOINTS.md) 및 `provenance/checkpoints.json`에 있다. 공개 범위는 메인 A/B/C/D/E의 Seen/Unseen 10개이다. 추가 ablation과 Affogato 초기화 보조 실험은 코드와 결과를 제공한다.
+Model names, selected epochs, source-baseline dependencies, and SHA256 hashes are recorded in [CHECKPOINTS.md](CHECKPOINTS.md) and `provenance/checkpoints.json`. The release contains ten main checkpoints: A/B/C/D/E for Seen and Unseen. Code and results are also provided for the additional ablations and the Affogato-initialized auxiliary experiment.
 
-## 데이터·학습·평가
+## Data, Training, and Evaluation
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0
@@ -51,21 +51,21 @@ python -m experiments.scene_dataset_v3   --source "$AFFORDANCE_DATA_ROOT/LASO_da
 python tools/prepare_public_assets.py
 ```
 
-물체당 2,048점을 유지하고 2개 또는 3개 물체를 일렬로 배치한다. 세 가지 간격 조건을 사용하고 장면 전체를 정규화한다. 원본 split과 LASO 질문·대상 soft GT를 유지하며 추가 회전·크기 증강은 적용하지 않는다. 자세한 규칙은 [DATASET.md](DATASET.md)에 있다.
+Each scene contains two or three objects arranged in a line, retaining 2,048 points per object. We use three gap conditions and normalize the entire scene jointly. Source splits, original LASO questions, and target soft labels are preserved. No additional rotation or scale augmentation is applied. See [DATASET.md](DATASET.md) for the construction rules.
 
-각 추가 학습 모델은 같은 설정의 단일 물체 baseline에서 독립적으로 출발한다. 다음 명령은 Seen Ours의 cache 생성·12epoch 추가 학습·validation-selected Test를 실행한다.
+Each adaptation model starts independently from the same single-object baseline for its setting. The following command prepares caches, runs 12 epochs of Seen adaptation for Ours, and evaluates the validation-selected checkpoint on Test.
 
 ```bash
 python tools/run_main.py --condition E --setting seen --gpu 0   --data-root "$AFFORDANCE_DATA_ROOT/LASO_dataset"   --work-root "$AFFORDANCE_WORK_ROOT"   --source-checkpoint "$PWD/weights/A_seen.pt" --execute
 ```
 
-Unseen은 `--setting unseen --source-checkpoint "$PWD/weights/A_unseen.pt"`로 실행한다. `--execute`를 생략하면 실행 계획을 확인할 수 있다. baseline부터 새로 학습하거나 공개 가중치로 추론하는 상세 명령은 [재현 안내](REPRODUCIBILITY.md)에 있다.
+For Unseen, use `--setting unseen --source-checkpoint "$PWD/weights/A_unseen.pt"`. Omit `--execute` to inspect the execution plan. See the [reproduction guide](REPRODUCIBILITY.md) for detailed commands to train a baseline from its encoder initializations or run inference with the released checkpoints.
 
-## 메인 결과
+## Main Results
 
-공통 합성 Test 14,496개에서의 aIoU(%)다. checkpoint는 validation으로 선택했으며, 모든 실험은 seed42 한 번씩 수행했다.
+aIoU (%) on the same 14,496 synthetic Test examples. Checkpoints are selected using validation data. Each experiment uses a single run with seed 42.
 
-| 비교 조건 | 코드 식별자 | Seen | Unseen |
+| Condition | Code identifier | Seen | Unseen |
 |---|---|---:|---:|
 | Single-object baseline | A | 6.1131 | 5.1085 |
 | Single-object adaptation | B | 6.1131 | 5.2328 |
@@ -73,20 +73,20 @@ Unseen은 `--setting unseen --source-checkpoint "$PWD/weights/A_unseen.pt"`로 �
 | Single-object + Local | D | 6.1644 | 5.3822 |
 | **Multi-object + Local (Ours)** | **E** | **16.2208** | **13.5285** |
 
-단일 물체 baseline 학습에서는 PartField·text encoder·grounding head를 학습한다. 이후 모든 추가 학습에서 PartField는 고정한다. B→C는 학습 입력을 단일 물체에서 다중 물체로 바꾼 효과이고 C→E는 같은 다중 물체 학습에서 local을 추가한 효과다. Affogato 초기화 결과는 별도 사전학습 예산이 있는 보조 실험으로 보고한다.
+The single-object baseline jointly trains PartField, the text encoder, and the grounding head. PartField is frozen during all subsequent adaptation experiments. B→C measures the effect of replacing single-object adaptation inputs with multi-object scenes. C→E measures the effect of adding local refinement under the same multi-object training protocol. Affogato-initialized results are reported separately because they include an additional pretraining budget.
 
-## 주요 파일
+## Key Files
 
-| 경로 | 역할 |
+| Path | Purpose |
 |---|---|
-| `espresso/espresso/model.py` | PartField·Recap-CLIP·grounding head |
-| `experiments/scene_dataset_v3.py` | 합성 장면 규칙과 manifest |
-| `experiments/local_field_ablation.py` | local residual adapter |
-| `experiments/train_scene_v3_frozen.py` | local 없는 다중 물체 추가 학습 |
-| `experiments/train_scene_v3_ablation.py` | 단일·다중 및 local ablation 학습 |
-| `experiments/evaluate_scene_v3_test.py` | 고정 checkpoint의 전체 Test 평가 |
-| `tools/` | 자산 준비·다운로드·실행·수치 및 그림 재생성 |
-| `results/` | 완료된 평가 metric·선정 사례 예측·비용 결과 |
-| `assets/paper_figures/` | 최종 논문 Figure 1–5 원본 |
+| `espresso/espresso/model.py` | PartField, Recap-CLIP, and the grounding head |
+| `experiments/scene_dataset_v3.py` | Synthetic scene construction and manifests |
+| `experiments/local_field_ablation.py` | Local residual adapter |
+| `experiments/train_scene_v3_frozen.py` | Multi-object adaptation without local refinement |
+| `experiments/train_scene_v3_ablation.py` | Single-/multi-object adaptation and local ablations |
+| `experiments/evaluate_scene_v3_test.py` | Full Test evaluation of a fixed checkpoint |
+| `tools/` | Asset preparation, downloads, execution, and result/figure reconstruction |
+| `results/` | Completed evaluation metrics, selected-case predictions, and cost measurements |
+| `assets/paper_figures/` | Original assets for Figures 1–5 of the final paper |
 
-코드 출처·원래 설정과의 차이·검증 범위는 [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [PATCHES.md](PATCHES.md), [VERIFICATION.md](VERIFICATION.md)에 있다. 제출 ZIP은 데이터셋·checkpoint·feature cache·가상환경·인증 정보를 포함하지 않는다. 파일 무결성은 `FILE_MANIFEST.sha256`, 배포 ZIP의 Git commit은 `SOURCE_COMMIT.txt`에 기록한다.
+Source provenance, implementation differences, and verification scope are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [PATCHES.md](PATCHES.md), and [VERIFICATION.md](VERIFICATION.md). The submission archive excludes datasets, checkpoints, feature caches, virtual environments, and credentials. File hashes are recorded in `FILE_MANIFEST.sha256`; the Git commit associated with a distributed archive is recorded in `SOURCE_COMMIT.txt`.

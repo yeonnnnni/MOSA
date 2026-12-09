@@ -1,19 +1,19 @@
-# 재현 안내와 결과 추적
+# Reproduction Guide and Result Provenance
 
-## 1. 재현 범위
+## 1. Scope
 
-메인 실험은 LASO-only Espresso-3D 재구현을 출발점으로 한다. 단일 물체 A를 만들 때 PartField/text/decoder를 학습하고, B~E 추가 학습에서는 A의 PartField를 고정한다. B→C는 단일 대비 다중 추가 학습, C→E는 같은 장면 학습에서 local 추가 효과다. 모든 조건은 같은 A에서 독립적으로 출발한다.
+The main experiments start from a LASO-only Espresso-3D-based implementation. The single-object baseline A jointly trains PartField, the text encoder, and the decoder. Adaptation conditions B–E freeze A's PartField encoder. B→C compares single-object and multi-object adaptation; C→E measures the effect of local refinement under the same scene-training protocol. All adaptation conditions start independently from the same A checkpoint for their setting.
 
-Espresso 논문의 공개 세부 설정이 충분하지 않은 부분은 구현 가정으로 기록했다. 공식 Espresso 모델 또는 논문 수치의 완벽 재현이라고 부르지 않는다. 메인 방법은 다중 물체 추가 학습과 local residual refinement로 구성된다.
+Implementation assumptions are documented where the Espresso paper does not provide sufficient detail. This release is a paper-informed implementation, without a claim of equivalence to the authors' code or exact reproduction of all published metrics. The main method combines multi-object adaptation with local residual refinement.
 
-## 2. 코드 출처와 실행 환경
+## 2. Code Provenance and Environment
 
-| 항목 | 기록 |
+| Item | Record |
 |---|---|
-| Espresso 비공식 재구현 source 기반 | https://github.com/LHC0312/espresso-3d-reimplementation , checkout 기준 commit `b33d608d10e1619984cfc90d7b66fb218f9b56bb` |
-| PointRefer 공식 metric 대조 | https://github.com/yl3800/LASO , commit `c412ec376310fd9d2de0d3ea06516dea50b9d4e8` |
-| PartField source | `espresso/partfield/`에 포함된 실제 사용 source; 파일 hash로 식별 |
-| MOSA 공개 코드 | https://github.com/yeonnnnni/MOSA · 배포 ZIP의 정확한 commit은 `SOURCE_COMMIT.txt`에 기록 |
+| Unofficial Espresso implementation used as a source base | https://github.com/LHC0312/espresso-3d-reimplementation , checkout commit `b33d608d10e1619984cfc90d7b66fb218f9b56bb` |
+| Official PointRefer metric reference | https://github.com/yl3800/LASO , commit `c412ec376310fd9d2de0d3ea06516dea50b9d4e8` |
+| PartField source | The source used in the experiments is included in `espresso/partfield/` and identified by file hashes |
+| Public MOSA code | https://github.com/yeonnnnni/MOSA · The exact commit of a distributed archive is recorded in `SOURCE_COMMIT.txt` |
 | Python / PyTorch / CUDA runtime | 3.13.9 / 2.11.0+cu128 / 12.8 |
 | GPU | NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition |
 | NumPy / SciPy / scikit-learn | 2.3.5 / 1.16.3 / 1.7.2 |
@@ -22,25 +22,25 @@ Espresso 논문의 공개 세부 설정이 충분하지 않은 부분은 구현 
 | matplotlib / numba / Pillow | 3.10.6 / 0.62.1 / 12.0.0 |
 | einops / yacs / gdown / wandb | 0.8.1 / 0.1.8 / 6.1.0 / 0.29.0 |
 
-설치 예시는 `environment/INSTALL.md`, 최소 핵심 의존성은 `environment/requirements.txt`, 실행 환경 전체 package snapshot은 `environment/package_versions.json`, 장비/runtime은 `environment/runtime.json`에 있다. 전체 Anaconda package snapshot을 그대로 설치할 필요는 없다. 정확한 source repository 목록은 `provenance/repositories.json`이다.
+Installation examples are in `environment/INSTALL.md`; core dependencies are in `environment/requirements.txt`. The full package snapshot and hardware/runtime records are in `environment/package_versions.json` and `environment/runtime.json`. Installing the entire Anaconda package snapshot is unnecessary. Source repositories are recorded in `provenance/repositories.json`.
 
-Conda 환경명은 원래 장비에서 `LASO`다. GPU를 쓰는 명령은 `CUDA_VISIBLE_DEVICES=0`처럼 한 장을 명시한다. 물리 GPU를 하나 노출하면 Python에서는 `cuda:0`으로 보인다.
+The original machine used a Conda environment named `LASO`. GPU commands explicitly expose one device, for example with `CUDA_VISIBLE_DEVICES=0`. A single exposed physical GPU appears as `cuda:0` inside Python.
 
-원래 `scripts/env.sh`에는 서버 전용 Conda·driver 경로가 있었으므로 재현 장비에서는 패키지의 이식용 `scripts/env.sh`를 사용하거나 `PYTHONPATH="$PWD/espresso:$PWD"`와 실제 HF cache 경로를 직접 지정한다. 패키지 기본 GPU는 0이다. 현재 bundled PartField는 `torch_scatter` 대신 PyTorch 연산을 사용하는 source이며, 별도 `torch-scatter`나 PartField 전체 학습 framework 설치를 필수로 요구하지 않는다. 다른 CUDA/GPU 조합까지 검증했다고 주장하지 않는다.
+The original `scripts/env.sh` contained machine-specific Conda and driver paths. On another machine, use the portable version included in this package, or set `PYTHONPATH="$PWD/espresso:$PWD"` and the actual Hugging Face cache location directly. The package defaults to GPU 0. The bundled PartField source uses native PyTorch operations in place of `torch_scatter`; a separate `torch-scatter` installation or the full PartField training framework is not required. Other CUDA/GPU combinations have not been validated.
 
-새 출력 경로는 `AFFORDANCE_OUTPUT_ROOT`(기본 package의 `outputs/`) 아래에 둔다. `AFFORDANCE_CHECKPOINT_DIR`은 외부에서 받은 checkpoint 위치(기본 `weights/`)다. Compact checkpoint의 source 경로가 달라졌으면 resolver가 같은 SHA256의 원본 A를 `provenance/checkpoints.json`의 이름으로 이 폴더에서 찾는다. 원래 source SHA256 검증을 생략하지 않는다. `AFFORDANCE_SOURCE_ROOT`는 checkpoint와 무관하며, 기존 manifest에 기록된 **LASO_dataset 원본 데이터 폴더**를 옮겼을 때 사용하는 선택적 override다.
+New outputs are written under `AFFORDANCE_OUTPUT_ROOT`, which defaults to the package's `outputs/` directory. `AFFORDANCE_CHECKPOINT_DIR` specifies downloaded checkpoints and defaults to `weights/`. If a compact checkpoint's recorded source path is unavailable, the resolver searches this directory for the original A checkpoint using the file name in `provenance/checkpoints.json` and verifies the same SHA256. Source-hash verification remains enabled. `AFFORDANCE_SOURCE_ROOT` is an optional override for relocating the original **LASO_dataset data directory** recorded in a manifest; it does not specify a checkpoint directory.
 
-## 3. 데이터 다운로드와 split
+## 3. Data Download and Splits
 
-LASO 원본 공개 배포본:
+Original public LASO release:
 
-- 주소: https://drive.google.com/file/d/1P4CwQeSALtUOgzhg1ILCiKovE-tcXlSu/view
-- 다운로드·경로 검사·요약: `python scripts/prepare_laso.py --data-dir "$AFFORDANCE_DATA_ROOT"`
-- 필요한 파일: `anno_{train,val,test}.pkl`, `objects_{train,val,test}.pkl`, `Affordance-Question.csv`.
-- source train/val/test는 분리한다. Seen train 16,120 annotation, Unseen train 11,558 annotation, 공통 Val 1,215, Test 2,416이다.
-- Seen/Unseen은 학습에 포함하는 object–affordance 조합 설정이 다르다. Unseen 전체 Test가 전부 heldout 조합은 아니다.
+- Download: https://drive.google.com/file/d/1P4CwQeSALtUOgzhg1ILCiKovE-tcXlSu/view
+- Download, path validation, and summary: `python scripts/prepare_laso.py --data-dir "$AFFORDANCE_DATA_ROOT"`
+- Required files: `anno_{train,val,test}.pkl`, `objects_{train,val,test}.pkl`, and `Affordance-Question.csv`.
+- Source training, validation, and test splits remain separate. Seen training uses 16,120 annotations; Unseen training uses 11,558. Both settings use the common 1,215-annotation validation split and 2,416-annotation test split.
+- Seen and Unseen differ in the object–affordance combinations included in training. The overall Unseen test split also contains observed combinations; it is not composed exclusively of held-out combinations.
 
-합성 장면 생성:
+Generate synthetic scenes:
 
 ```bash
 python -m experiments.scene_dataset_v3 \
@@ -48,23 +48,23 @@ python -m experiments.scene_dataset_v3 \
   --out "$AFFORDANCE_WORK_ROOT/datasets/scene_v3" --seed 42
 ```
 
-각 물체 2,048점을 유지해 2물체 4,096점, 3물체 6,144점이다. x방향으로 배치하고 전체 bbox 최장변을 1.8로 정규화한다. 개별 추가 회전·크기 증강은 없다. 간격은 해당 장면 물체 bbox 최장변 평균 D에 대해 표면점 사이 최단거리 0D/0.03D/0.20D다. 질문은 기존 LASO 문장을 사용한다. 학습은 원래 질문 선택 schedule, Val/Test는 Question0이다. GT는 대상 물체의 원래 soft [0,1] label을 유지하고 다른 물체점은 0이다. object ID는 생성·분석에만 쓰며 모델 입력에는 넣지 않는다.
+Each object retains 2,048 points, giving 4,096 points for two-object scenes and 6,144 for three-object scenes. Objects are arranged along the x-axis, and the longest side of the full scene bounding box is normalized to 1.8. No additional per-object rotation or scale augmentation is applied. Surface gaps are 0D, 0.03D, or 0.20D, where D is the mean longest bounding-box side of the objects in that scene. Questions retain the original LASO wording. Training follows the original question-selection schedule; validation and test use Question0. Target objects retain their original soft labels in [0,1], and all distractor points receive zero. Object IDs are used for scene construction and analysis only and are not model inputs.
 
-생성되는 `seen_train.json`, `unseen_train.json`, `val.json`, `quick_val.json`, `test.json`과 audit를 함께 보존한다. 기본 메인 Test는 원본 2,416 annotation × 2개 물체 수 × 3개 간격 = **14,496 질문–장면 조합**이다. 이를 독립 물체 14,496개라고 표현하지 않는다. Manifest는 원본 데이터 경로와 hash를 포함하므로 다른 장비에서는 새 경로로 재생성하고 cache도 그 manifest에 맞춰 다시 생성한다.
+Preserve the generated `seen_train.json`, `unseen_train.json`, `val.json`, `quick_val.json`, and `test.json` manifests together with the audit records. The main test suite contains 2,416 source annotations × 2 object counts × 3 gaps = **14,496 question–scene combinations**, rather than 14,496 independent objects. Manifests record source paths and hashes. When relocating the dataset, regenerate manifests for the new location and create matching caches.
 
-## 4. encoder 초기 자산
+## 4. Encoder Initialization Assets
 
-| 자산 | Hugging Face repository | 고정 revision |
+| Asset | Hugging Face repository | Pinned revision |
 |---|---|---|
 | PartField `model_objaverse.ckpt` | `mikaelaangel/partfield-ckpt` | `90b9b1e08b6a12fdcb6ee26b4854a26235e1765f` |
 | Recap-CLIP | `UCSC-VLAA/ViT-L-16-HTxt-Recap-CLIP` | `445500e40a7d73d3f9fde2538c18f7799cc54802` |
 | BERT tokenizer | `bert-base-uncased` | `86b5e0934494bd15c9632b12f734a8a67f723594` |
 
-패키지의 `tools/prepare_public_assets.py`로 위 revision을 고정해 준비한다. `--dry-run`으로 계획을 먼저 볼 수 있고 `--manifest runs/asset_manifest.json --cache-dir <cache_dir>`로 위치를 지정한다. 원래 manifest의 다른 서버 절대 경로를 그대로 두면 안 된다. Main A trainer는 이 manifest에서 공식 encoder 자산을 읽고 decoder를 새로 초기화한다. Manifest의 과거 LHC0312 학습 가중치는 main A 초기화에 쓰지 않는다. 원래 `scripts/prepare_assets.py`는 과거 비공식 학습 가중치까지 받으므로 해당 파일을 main A 초기화의 필수 단계로 오해하지 않는다.
+Use `tools/prepare_public_assets.py` to prepare these assets at the pinned revisions. `--dry-run` displays the plan; `--manifest runs/asset_manifest.json --cache-dir <cache_dir>` selects the output locations. Generate paths appropriate to the current machine. The main A trainer loads the official encoder assets from this manifest and initializes the decoder randomly. Previously trained LHC0312 weights referenced by historical manifests are not used to initialize main A. The legacy `scripts/prepare_assets.py` also downloads those unofficial trained weights and is not a required step for main A initialization.
 
-## 5. A 생성 또는 기존 학습 checkpoint 사용
+## 5. Training A or Using the Released Baselines
 
-원래 main A는 각 설정 50epoch 학습 후 단일 Val-best를 선택했다. Seen epoch 19, Unseen epoch 12다. PartField에는 gradient를 허용하되 BatchNorm/dropout 등은 eval 통계를 유지했다. Main A의 주요 조건은 seed42, global batch64/microbatch32, decoder LR1e-4, text LR5e-6, vision LR1e-5, AdamW weight decay1e-3, warmup300과 cosine, BCE+양성/음성 Dice다.
+The original main baselines were trained for 50 epochs per setting, then selected by single-object validation performance: epoch 19 for Seen and epoch 12 for Unseen. PartField parameters received gradients while its BatchNorm/dropout modules remained in evaluation mode. Main A uses seed 42, global batch size 64, microbatch size 32, decoder learning rate 1e-4, text learning rate 5e-6, vision learning rate 1e-5, AdamW weight decay 1e-3, 300 warm-up steps followed by cosine scheduling, and BCE plus positive/negative Dice losses.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m experiments.train_espresso_vision_finetune \
@@ -77,18 +77,18 @@ CUDA_VISIBLE_DEVICES=0 python -m experiments.train_espresso_vision_finetune \
   --skip-test --save-final-val-predictions --wandb-mode disabled
 ```
 
-Unseen은 `--setting unseen --out "$AFFORDANCE_WORK_ROOT/A_unseen"`으로 독립 실행한다. 원래 실행에는 다중 GPU로 PartField batch를 분담한 후속 trainer `train_espresso_vision_parallel.py` 재개 이력이 있다. 단일 GPU 명령은 동일 모델·학습 조건을 새로 실행하는 명령이며, 하드웨어·BF16 batch 차이를 포함한 bitwise 재현을 보장하지 않는다. 정확한 실행 이력은 보존된 source protocol/selection을 따른다.
+Run Unseen independently with `--setting unseen --out "$AFFORDANCE_WORK_ROOT/A_unseen"`. The original execution history includes a resume with `train_espresso_vision_parallel.py`, which distributed PartField batches across multiple GPUs. The command above starts a fresh single-GPU run with the same model and training settings. Bitwise equivalence across hardware and BF16 batch execution is not guaranteed. Preserved source protocols and selection records document the original execution history.
 
-| 이름 | 원래 로컬 경로(출처 설명) | SHA256 |
+| Name | Original local path, for provenance | SHA256 |
 |---|---|---|
 | A Seen best | `/4T/data/affordance/checkpoints/laso_finetuned_baseline/seen/best.pt` | `0cb03f3e2baf6fc30ad5ac3c9f40c4582371e8cf20bcd84996ae04c42843b393` |
 | A Unseen best | `/4T/data/affordance/checkpoints/laso_finetuned_baseline/unseen/best.pt` | `07bba3215a4571a8f46ceb4de85fe61fe320a35c22a68c281d13bdead9b8c222` |
 
-메인 A/B/C/D/E의 Seen/Unseen checkpoint 10개는 https://huggingface.co/yeonnni/MOSA 에서 제공한다. `python tools/download_checkpoints.py --group main --out weights`로 다운로드하고 SHA256을 검증한다. `AFFORDANCE_CHECKPOINT_DIR="$PWD/weights"`와 `AFFORDANCE_CHECKPOINT_MANIFEST="$PWD/provenance/checkpoints.json"`을 설정하면 compact checkpoint가 참조하는 source A를 파일명과 SHA256으로 찾는다. 공개 파일 목록과 선택 epoch는 [CHECKPOINTS.md](CHECKPOINTS.md)에 있다.
+The ten main A/B/C/D/E checkpoints for Seen and Unseen are available at https://huggingface.co/yeonnni/MOSA. Download and verify them with `python tools/download_checkpoints.py --group main --out weights`. Set `AFFORDANCE_CHECKPOINT_DIR="$PWD/weights"` and `AFFORDANCE_CHECKPOINT_MANIFEST="$PWD/provenance/checkpoints.json"` to resolve a compact checkpoint's source A by file name and SHA256. Released file names and selected epochs are listed in [CHECKPOINTS.md](CHECKPOINTS.md).
 
-## 6. feature와 이웃 cache
+## 6. Feature and Neighbor Caches
 
-예시는 Seen이다. Unseen은 해당 A와 train manifest를 사용해 별도 feature를 추출한다. PartField가 다르므로 Seen/Unseen feature를 공유하지 않는다. 공간 이웃은 xyz가 같으면 공유할 수 있다.
+The examples below use Seen. Extract Unseen features separately using its corresponding A checkpoint and training manifest. Feature caches cannot be shared across settings because the PartField weights differ. Spatial neighbors can be shared when the xyz coordinates are identical.
 
 ```bash
 export SCENE_ROOT="$AFFORDANCE_WORK_ROOT/datasets/scene_v3"
@@ -116,9 +116,9 @@ CUDA_VISIBLE_DEVICES='' python -m experiments.cache_local_neighbors_v3 \
   --mode nearest --view scene --workers 8 --seed 42
 ```
 
-`complete.json`이 있는 cache만 완료로 취급한다. Feature는 source A·manifest·source hash를 검증하고 FP16으로 저장한다. Feature 추출은 GT에 대한 학습이나 checkpoint 선택이 아니다. 기존 source나 manifest를 바꾸면 cache identity를 검증한 뒤 새로 생성해야 한다.
+A cache is complete only when `complete.json` is present. Feature extraction validates the source A checkpoint, manifest, and source hashes, then stores features in FP16. It does not train on ground-truth labels or select checkpoints. When a source or manifest changes, validate cache identity and regenerate the affected caches.
 
-B/D의 단일 feature는 장면 feature를 잘라 쓰지 않고, 같은 A로 원본 단독 물체를 다시 추출한다.
+Single-object features for B/D are extracted from the original isolated objects using the same A checkpoint, rather than cropped from scene features.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m experiments.cache_espresso_snapshot \
@@ -127,11 +127,11 @@ CUDA_VISIBLE_DEVICES=0 python -m experiments.cache_espresso_snapshot \
   --out "$AFFORDANCE_WORK_ROOT/single_cache/seen" --batch-size 16 --threads 4 --seed 42
 ```
 
-해당 도구가 만드는 `train_clean`의 실제 위치를 `--single-cache`로 전달한다. D의 이웃 cache는 같은 train manifest에서 `--view single`로 별도 생성한다. Random ablation은 `--mode random --seed 42`로 별도 생성하고 nearest cache를 전달하지 않는다.
+Pass the actual `train_clean` directory produced by this tool to `--single-cache`. For D, generate a separate neighbor cache from the same training manifest with `--view single`. Generate random-neighbor ablation caches separately with `--mode random --seed 42`; do not supply nearest-neighbor caches to that variant.
 
-## 7. B/C/D/E 및 local ablation 학습
+## 7. Training B/C/D/E and Local Ablations
 
-C의 실제 main 실행은 `experiments.train_scene_v3_frozen`을 사용했다. Protocol의 patience는 3이었으나 12epoch까지 완료했다. B/D/E와 세부 local은 아래 trainer에서 patience0으로 12epoch 수행했다. Quick Val에 초기 epoch0도 포함해 aIoU 최대 checkpoint를 선택하고, 선택된 모델의 전체 Val를 마지막에 평가한다.
+The main C run used `experiments.train_scene_v3_frozen`. Its protocol specified patience 3, but the run completed all 12 epochs. B/D/E and the detailed local ablations used the trainer below with patience 0 for 12 epochs. Checkpoint selection maximizes Quick Val aIoU, including the initial epoch-0 checkpoint. The selected checkpoint is then evaluated on the full validation set.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m experiments.train_scene_v3_ablation \
@@ -146,23 +146,23 @@ CUDA_VISIBLE_DEVICES=0 python -m experiments.train_scene_v3_ablation \
   --lr 1e-4 --text-lr 5e-6 --weight-decay 1e-3 --warmup 300 --wandb-mode disabled
 ```
 
-| 조건 | trainer/인자 변경 |
+| Condition | Trainer / argument changes |
 |---|---|
-| B | ablation trainer; `--train-domain single --variant none --single-cache <train_clean>`; train neighbor 인자 생략 |
-| C | frozen trainer; `--train-domain`, `--variant`, 두 neighbor 인자 생략; `--patience 3` |
-| D | ablation trainer; `--train-domain single --variant full --single-cache <train_clean>`; train neighbor는 single용 |
-| E | 위 full scene 명령 |
-| 중심점만 | ablation trainer; `--variant center_only` |
-| 무작위 이웃 | ablation trainer; `--variant random`; train/val neighbor는 random용 |
-| 8/24개 이웃 | ablation trainer; `--variant k8` 또는 `k24` |
-| 거리 통계 제거 | ablation trainer; `--variant feature_only` (공간 kNN은 유지) |
-| 거리 정보만 | ablation trainer; `--variant distance_only` |
-| mean/max 상세 | ablation trainer; `--variant mean_only` 또는 `max_only` |
-| 추가 feature 상세 | `train_local_feature_ablation_v3`; `--variant no_center/distance_mean/distance_rms/distance_max/absolute_neighbor` |
+| B | Ablation trainer; `--train-domain single --variant none --single-cache <train_clean>`; omit the training-neighbor argument |
+| C | Frozen trainer; omit `--train-domain`, `--variant`, and both neighbor arguments; use `--patience 3` |
+| D | Ablation trainer; `--train-domain single --variant full --single-cache <train_clean>`; use the single-object training-neighbor cache |
+| E | Full scene command above |
+| Center only | Ablation trainer; `--variant center_only` |
+| Random neighbors | Ablation trainer; `--variant random`; use random train/validation neighbor caches |
+| 8 or 24 neighbors | Ablation trainer; `--variant k8` or `k24` |
+| Without distance statistics | Ablation trainer; `--variant feature_only` (spatial kNN is retained) |
+| Distance only | Ablation trainer; `--variant distance_only` |
+| Mean/max pooling variants | Ablation trainer; `--variant mean_only` or `max_only` |
+| Additional feature variants | `train_local_feature_ablation_v3`; `--variant no_center/distance_mean/distance_rms/distance_max/absolute_neighbor` |
 
-모든 조건은 같은 `SOURCE_A`를 사용하고 독립된 `--out`을 지정한다. 같은 annotation 노출/update 수를 맞추는 비교이며 cache 생성시간과 실제 GPU 시간은 다르다. 학습 도중 Test 결과로 checkpoint를 바꾸지 않는다.
+Use the same `SOURCE_A` for all conditions within a setting and a separate `--out` directory for each run. Comparisons match annotation exposure and optimizer-update counts; cache preparation and actual GPU time can differ. Test results are not used to change checkpoint selection during training.
 
-## 8. 전체 Test와 지표
+## 8. Full Test Evaluation and Metrics
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -m experiments.evaluate_scene_v3_test \
@@ -172,28 +172,28 @@ CUDA_VISIBLE_DEVICES=0 python -m experiments.evaluate_scene_v3_test \
   --microbatch 32 --workers 4 --cpu-threads 2 --out "$AFFORDANCE_WORK_ROOT/test/E_seen"
 ```
 
-A는 전체 A checkpoint로, C는 frozen compact loader로 자동 복원한다. Test가 14,496개인지와 checkpoint/source SHA256, source setting, sample 순서를 검증한다. `results.json`, `sample_metrics.npz`, protocol과 완료 표시를 보존한다.
+The evaluator restores A from its full checkpoint and C through the frozen compact-checkpoint loader. It checks the 14,496-sample test count, checkpoint/source SHA256 hashes, source setting, and sample order. Preserve `results.json`, `sample_metrics.npz`, the protocol, and completion records.
 
-- aIoU: GT≥0.5 기준, 예측 threshold 0~1의 20개에서 IoU 평균 후 sample 평균. 단일 threshold0.5 IoU와 다르다.
-- AUC: GT≥0.5에 대한 ROC-AUC.
-- SIM: L1 정규화한 soft map의 histogram intersection.
-- MAE: soft GT와 확률의 평균 절대차.
-- aIoU/AUC/SIM 표는 %, MAE는 raw0~1. aIoU 차이는 %p다.
-- 원본 annotation을 공유하는 여섯 조건을 독립 물체로 보거나 단일 seed 차이에 통계적 유의성이 있다고 주장하지 않는다.
+- aIoU: binarize ground truth at GT≥0.5, average IoU over 20 prediction thresholds from 0 to 1, then average across samples. This differs from IoU at a single threshold of 0.5.
+- AUC: ROC-AUC against GT≥0.5.
+- SIM: histogram intersection of L1-normalized soft maps.
+- MAE: mean absolute difference between soft ground truth and predicted probabilities.
+- Tables report aIoU/AUC/SIM as percentages and MAE on its raw 0–1 scale. Differences in aIoU are expressed in percentage points.
+- The six scene conditions sharing a source annotation are not independent objects. Single-seed differences are not claimed to establish statistical significance.
 
-## 9. 논문 표·그림과 재현 명령
+## 9. Paper Tables, Figures, and Reproduction Commands
 
-아래 번호는 최종 보고서의 Table 1–11 및 Figure 1–5에 대응한다. 정량 결과는 저장된 JSON/NPZ에서 생성하고, 정성 사례의 개별 점수를 전체 평균처럼 쓰지 않는다.
+The mappings below correspond to Tables 1–11 and Figures 1–5 in the final paper. Quantitative outputs are derived from stored JSON/NPZ results. Individual qualitative-example scores are distinct from aggregate test averages.
 
-데이터와 checkpoint 없이 동봉 결과에서 표/그래프를 재생성하는 명령:
+Reconstruct tables and plots from the bundled results without data or checkpoints:
 
 ```bash
 python tools/reproduce_results.py --results-root results --out outputs/reproduced_results
 ```
 
-이 도구는 main/local sample metric을 다시 평균해 저장된 값과 대조한다. 부록 표와 비용은 동봉된 결과 snapshot을 사용한다. `outputs/reproduced_results/verification.json`에 검증 오차·출력 SHA가 기록된다.
+This tool reaverages main/local per-sample metrics and compares them with the stored aggregates. Appendix tables and costs use the bundled result snapshots. Verification errors and output hashes are recorded in `outputs/reproduced_results/verification.json`.
 
-정성 추천6개를 원본 좌표에서 다시 만드는 명령은 다음과 같다. GPU와 모델 checkpoint가 필요 없다. 데이터 파일 hash가 원래 실험에 쓰인 LASO 원본과 같아야 한다.
+Rerender the six recommended qualitative examples from their original coordinates with the following command. No GPU or model checkpoints are required. Data-file hashes must match the LASO release used in the original experiments.
 
 ```bash
 python tools/reproduce_qualitative.py \
@@ -201,38 +201,38 @@ python tools/reproduce_qualitative.py \
   --out outputs/figures/qualitative --indices recommended --views front back
 ```
 
-`--indices all`은 동봉된 85개 사례 전체, `--indices 8724 13836`처럼 지정하면 해당 사례만 렌더링한다. 기본 개별 PNG는 1800×1080이며 `--width`, `--height`로 조정한다. 저장된 예측은 85개 사례의 총313개 model–case 조합이며 모든 사례에 A~E가 전부 있는 것은 아니다. 도구가 Test manifest를 seed42로 재구성하고 sample ID·질문·좌표 SHA·GT SHA·개별 aIoU를 검증한 뒤 shape/GT/각 모델의 개별 원본 PNG와 panel을 만든다. `index.html`과 `verification.json`이 함께 생성된다.
+Use `--indices all` for all 85 bundled cases, or specify individual indices such as `--indices 8724 13836`. Individual PNGs default to 1800×1080; adjust them with `--width` and `--height`. Stored predictions cover 313 model–case combinations across 85 cases; not every case includes all A–E models. The tool reconstructs the test manifest with seed 42 and verifies sample IDs, questions, coordinate hashes, ground-truth hashes, and per-case aIoU. It then renders individual shape, ground-truth, and model images, comparison panels, `index.html`, and `verification.json`.
 
-| 논문 항목 | 수치·그림 원본 | 명령 또는 출력 |
+| Paper item | Source results / images | Command or output |
 |---|---|---|
-| Table 1 · 메인 aIoU | `results/tables/main_A_to_E_test.csv` | `python tools/reproduce_results.py --out outputs/reproduced_results` |
-| Table 2 · 핵심 local ablation | `local_ablation_main.csv`와 `local_ablation_appendix.csv`의 k8/k24 행 | 같은 명령의 `tables/` 출력 |
-| Table 3 · Seen 비용 | `results/cost/cost_summary.csv`의 seen·end_to_end/cached_head 행 | 같은 명령의 `tables/cost_summary.csv`; 새 측정은 10절 |
-| Table 4 · 메인 전체 metric | `results/tables/main_A_to_E_test.csv` | 같은 명령의 `tables/main_A_to_E_test.csv` |
-| Table 5 · 상세 local ablation | `results/tables/local_ablation_appendix.csv` 및 Ours 행 | 같은 명령의 `tables/local_ablation_appendix.csv` |
-| Table 6 · 물체 수·간격·observed/held-out | `results/tables/main_A_to_E_subgroups.csv` | 같은 명령의 동일 이름 CSV |
-| Table 7 · 크기·위치 입력 대조 | `results/tables/scale_position_controls.csv` | 같은 명령의 동일 이름 CSV |
-| Table 8 · count 및 matched singleton | `appendix_count_matrix_seen.csv`, `appendix_count_matrix_unseen.csv`, `appendix_matched_single_matrix_long.csv` | 같은 명령의 `tables/` 출력 |
-| Table 9 · 배치 전이 | `results/tables/appendix_layout_mix.csv` | 같은 명령의 동일 이름 CSV |
-| Table 10 · Affogato 초기화 | `results/tables/affogato_initialization.csv` | 같은 명령의 동일 이름 CSV |
-| Table 11 · Unseen 비용 | `results/cost/cost_summary.csv`의 unseen·end_to_end/cached_head 행 | 같은 명령의 `tables/cost_summary.csv` |
+| Table 1 · Main aIoU | `results/tables/main_A_to_E_test.csv` | `python tools/reproduce_results.py --out outputs/reproduced_results` |
+| Table 2 · Core local ablation | `local_ablation_main.csv` and the k8/k24 rows in `local_ablation_appendix.csv` | `tables/` output from the same command |
+| Table 3 · Seen cost | Seen `end_to_end`/`cached_head` rows in `results/cost/cost_summary.csv` | `tables/cost_summary.csv` from the same command; see Section 10 for new measurements |
+| Table 4 · Full main metrics | `results/tables/main_A_to_E_test.csv` | `tables/main_A_to_E_test.csv` from the same command |
+| Table 5 · Detailed local ablation | `results/tables/local_ablation_appendix.csv` and the Ours row | `tables/local_ablation_appendix.csv` from the same command |
+| Table 6 · Object counts, gaps, and observed/held-out pairs | `results/tables/main_A_to_E_subgroups.csv` | CSV with the same name from the same command |
+| Table 7 · Scale/position input controls | `results/tables/scale_position_controls.csv` | CSV with the same name from the same command |
+| Table 8 · Count transfer and matched singletons | `appendix_count_matrix_seen.csv`, `appendix_count_matrix_unseen.csv`, `appendix_matched_single_matrix_long.csv` | `tables/` output from the same command |
+| Table 9 · Layout transfer | `results/tables/appendix_layout_mix.csv` | CSV with the same name from the same command |
+| Table 10 · Affogato initialization | `results/tables/affogato_initialization.csv` | CSV with the same name from the same command |
+| Table 11 · Unseen cost | Unseen `end_to_end`/`cached_head` rows in `results/cost/cost_summary.csv` | `tables/cost_summary.csv` from the same command |
 | Figure 1 · Teaser | `assets/paper_figures/figure_01_teaser.png` | `python tools/export_paper_figures.py --figure 1 --out outputs/paper_figures` |
-| Figure 2 · 합성 장면 조건 | `assets/paper_figures/figure_02_dataset.png` | 같은 명령의 `--figure 2` |
-| Figure 3 · 메서드 | `assets/paper_figures/figure_03_method.png`, `assets/method/pipeline.png` | 같은 명령의 `--figure 3` 또는 `python tools/export_method_figures.py --out outputs/figures/method` |
-| Figure 4 · 개선 사례 | `assets/paper_figures/figure_04_improvements.png` | 같은 명령의 `--figure 4`; 원본 점군 재렌더링은 아래 명령 |
-| Figure 5 · 실패 사례 | `assets/paper_figures/figure_05_failures.png` | 같은 명령의 `--figure 5`; 원본 점군 재렌더링은 아래 명령 |
+| Figure 2 · Synthetic scene conditions | `assets/paper_figures/figure_02_dataset.png` | The same command with `--figure 2` |
+| Figure 3 · Method | `assets/paper_figures/figure_03_method.png`, `assets/method/pipeline.png` | The same command with `--figure 3`, or `python tools/export_method_figures.py --out outputs/figures/method` |
+| Figure 4 · Improvements | `assets/paper_figures/figure_04_improvements.png` | The same command with `--figure 4`; use the qualitative command above to rerender original point clouds |
+| Figure 5 · Failures | `assets/paper_figures/figure_05_failures.png` | The same command with `--figure 5`; use the qualitative command above to rerender original point clouds |
 
-`export_paper_figures.py`는 최종 논문에 사용된 편집 완료 원본 이미지를 출력한다. 수치 재계산이나 새 추론을 실행하는 명령은 아니다. `tools/reproduce_qualitative.py`는 원본 LASO 좌표와 저장 예측에서 개별 이미지를 다시 렌더링하며, 최종 논문의 수작업 PPT 배치와 구분한다. 합성 장면 원본을 다시 렌더링하려면 `python tools/render_dataset_assets.py --manifest "$SCENE_ROOT/test.json" --out outputs/figures/dataset`을 사용한다. 메서드 연산은 `experiments/local_field_ablation.py`에 구현되어 있다.
+`export_paper_figures.py` exports the final edited image assets used in the paper; it does not recompute metrics or run new inference. `tools/reproduce_qualitative.py` rerenders individual images from original LASO coordinates and stored predictions, separately from the paper's manually edited PowerPoint layouts. To render synthetic scene assets, use `python tools/render_dataset_assets.py --manifest "$SCENE_ROOT/test.json" --out outputs/figures/dataset`. The local method is implemented in `experiments/local_field_ablation.py`.
 
-렌더 도구는 원본 point 좌표·soft GT·저장 예측에서 **직접 렌더링**한다. 기존 panel의 픽셀 crop이 아니다. 회색0→빨강1 공통 범위, 같은 시점/정규화로 비교하며 조명·그림자는 표현만 바꾼다. 선정된 성공/실패는 사례 설명이며 발생 빈도 추정이 아니다.
+Rendering uses original point coordinates, soft ground truth, and stored predictions directly. Images are not cropped from existing panels. Comparisons share the same viewpoint, normalization, and gray-0-to-red-1 score scale. Lighting and shadows affect presentation only. Selected successes and failures illustrate individual cases and do not estimate their prevalence.
 
-`experiments/`의 과거 렌더·queue source 일부에는 원래 `/4T/data/affordance` 경로와 결과 folder명이 고정되어 있다. 이 파일은 source 보존본이므로 새 장비에서는 `tools/`의 인자화된 도구를 우선 사용한다. 실행 가능한 경로 인자를 제공하지 않는 과거 파일을 임의의 절대 경로로 바로 실행해서는 안 된다. 원본 point cloud는 ZIP에서 제외하지만 결과 metric과 선정 사례의 point별 예측은 `results/`에 보존한다. 따라서 표는 데이터 없이 재생성하고, 정성 이미지는 LASO 원본과 같은 manifest를 준비한 뒤 동봉 예측으로 렌더링한다. 패키지 이식 변경 목록은 `PATCHES.md`에 있다.
+Some archived rendering and queue scripts in `experiments/` retain original `/4T/data/affordance` paths and result-directory names. Use the parameterized `tools/` commands on another machine. Legacy scripts without configurable path arguments require path adaptation before execution. Original point clouds are excluded from the archive; metrics and per-point predictions for selected cases are preserved in `results/`. Tables can therefore be reconstructed without data, while qualitative rerendering requires the matching LASO release and manifest. Portability changes are documented in `PATCHES.md`.
 
-Figure 5의 실패 사례는 Seen Test index 8724/13836의 B→C, index5044/1346의 C→E다. 개선 예시는 index3609(B→C), index5641(C→E)다. 개별 사례 선정 후 모델을 재선택하지 않았다.
+Figure 5 uses Seen Test indices 8724/13836 for B→C regressions and 5044/1346 for C→E regressions. Improvement examples are indices 3609 (B→C) and 5641 (C→E). Models were not reselected after choosing these examples.
 
-## 10. C/E 비용 측정
+## 10. Measuring C/E Cost
 
-비용 도구는 저장된 Val-selected C/E를 사용하며 새 학습은 하지 않는다. 같은 GPU, batch1, 물체당2,048점, 같은 6형상/질문, BF16 autocast와 TF32 조건에서 비교한다. 각 형상 warmup3회·측정10회, CUDA synchronize를 포함한 30회 wall-time 중앙값과 PyTorch peak allocated를 보고한다.
+The benchmark uses the stored validation-selected C/E checkpoints without additional training. It compares the same six shapes/questions on the same GPU with batch size 1, 2,048 points per object, BF16 autocast, and the same TF32 settings. Each input receives three warm-ups and ten measured calls. For each object-count group, the report gives the median of 30 CUDA-synchronized wall-time measurements and peak PyTorch allocated memory.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/benchmark_ce_cost.py \
@@ -242,24 +242,24 @@ CUDA_VISIBLE_DEVICES=0 python tools/benchmark_ce_cost.py \
   --out "$AFFORDANCE_WORK_ROOT/ce_cost" --warmup 3 --repeats 10
 ```
 
-`--test-root`의 평가 폴더는 main Test job의 `results.json`과 checkpoint를 가리켜야 한다. `--cache-root` 아래에는 `seen/test`, `unseen/test`가 있다. 제공된 protocol·cost JSON은 실제 실측의 입력과 checkpoint hash를 기록한다. 신규 측정의 결과와 기존 동봉 결과를 구분한다.
+Evaluation directories under `--test-root` must identify the main test jobs' `results.json` files and checkpoints. `--cache-root` contains `seen/test` and `unseen/test`. The bundled protocol and cost JSON files record the actual measurement inputs and checkpoint hashes. Newly collected measurements are separate from the bundled measurements.
 
-- End-to-end: PartField + text + decoder + sigmoid. E는 CPU cKDTree kNN과 이웃 H2D를 포함한다.
-- Cached head: GPU상주 feature/neighbor를 재사용하고 PartField 제거. Text encoder는 매번 실행한다. Feature 추출·디스크 I/O를 제외한 값이므로 전체 모델 latency로 쓰지 않는다.
-- 별도 feature 추출: PartField 시간을 분리한다. 같은 PF source이므로 C/E PF 측정 변동을 구조 차이로 해석하지 않는다.
-- Peak memory: `max_memory_allocated`이며 드라이버 전체 VRAM과 다르다. `max_memory_reserved`도 별도 기록한다.
-- 기존 12epoch 학습시간 C/E Seen14.57/18.46분, Unseen10.75/14.56분은 concurrent 부하가 달랐던 관측값이다. 같은 조건의 새 training benchmark라고 쓰지 않는다.
-- 전체 Test 평균 속도가 아니라 대표 6형상의 반복 추론 측정이다. 모델/data 로딩, 최초 xyz H2D, metric과 디스크 I/O는 제외한다.
+- End-to-end: PartField + text encoder + decoder + sigmoid. E also includes CPU cKDTree kNN and neighbor host-to-device transfer.
+- Cached head: reuses GPU-resident features/neighbors and excludes PartField. The text encoder runs on every call. These measurements exclude feature extraction and disk I/O and therefore do not represent full-model latency.
+- Separate feature extraction: measures PartField time independently. C/E use the same PartField source; variation in these timings does not indicate an architectural difference.
+- Peak memory: `max_memory_allocated`, which differs from total device memory reported by the driver. `max_memory_reserved` is recorded separately.
+- Observed 12-epoch C/E training times were 14.57/18.46 minutes for Seen and 10.75/14.56 minutes for Unseen under different concurrent workloads. These are not controlled training benchmarks.
+- Measurements cover repeated inference on six representative shapes rather than average throughput over the full test set. Model/data loading, initial xyz host-to-device transfer, metrics, and disk I/O are excluded.
 
-## 11. Affogato 초기화 보조 실험
+## 11. Affogato-Initialized Auxiliary Experiment
 
-Table 10은 Affogato 사전학습 후 LASO에서 총 50epoch 미세조정을 완료한 run의 단일 물체 validation-best Seen epoch29 / Unseen epoch17에서 A/B/C/E를 평가한 결과다. B/C/E는 대응 source에서 독립적으로 출발하며 PartField 고정·12epoch·seed42·동일 adaptation update 예산을 사용한다. 별도 사전학습 예산이 있으므로 메인 LASO-only와 같은 전체 학습 비용을 가진 비교로 해석하지 않는다.
+Table 10 evaluates A/B/C/E initialized from the single-object validation-best checkpoints of completed 50-epoch LASO fine-tuning runs after Affogato pretraining: Seen epoch 29 and Unseen epoch 17. B/C/E start independently from their corresponding source checkpoint, using frozen PartField, 12 adaptation epochs, seed 42, and the same adaptation-update budget. This experiment includes an additional pretraining budget and is not an equal-total-compute comparison with the LASO-only main experiments.
 
-전체 Test 14,496개 완료 결과와 source checkpoint SHA256은 `results/affogato_initialization/`에, 표는 `results/tables/affogato_initialization.csv`에 있다. 이전 epoch9/5 초기 checkpoint 실험은 Table 10의 결과가 아니다. 보조 실험 가중치는 공개한 메인 10개에 포함하지 않는다.
+Completed results on all 14,496 test examples and source checkpoint SHA256 hashes are stored in `results/affogato_initialization/`; the table is in `results/tables/affogato_initialization.csv`. Table 10 does not use the earlier epoch-9/5 initialization experiment. Auxiliary weights are not included among the ten released main checkpoints.
 
-## 12. 무결성과 검증 범위
+## 12. Integrity and Verification Scope
 
-- 파일별 SHA256은 `FILE_MANIFEST.sha256`, 배포 코드 commit은 `SOURCE_COMMIT.txt`에 기록한다.
-- 메인 checkpoint 10개의 공개 파일명·선택 epoch·source 의존성·SHA256은 `provenance/checkpoints.json`에 있다.
-- 원본 결과의 서버 경로는 출처 기록이며, 제공된 `tools/` 명령은 인자로 지정한 데이터·출력 위치를 사용한다.
-- 저장 metric 재집계, CPU 검사와 기존 실제 학습·평가 기록을 검증했다. 다른 장비에서 50epoch 학습 전체를 새로 반복한 검증과는 구분한다. 자세한 검사 결과는 [VERIFICATION.md](VERIFICATION.md)에 있다.
+- Per-file SHA256 hashes are recorded in `FILE_MANIFEST.sha256`; distributed code archives record their Git commit in `SOURCE_COMMIT.txt`.
+- Released file names, selected epochs, source dependencies, and SHA256 hashes for the ten main checkpoints are listed in `provenance/checkpoints.json`.
+- Original server paths in result records provide provenance. The supplied `tools/` commands use data and output locations passed as arguments.
+- Verification covers stored-metric reaggregation, CPU checks, and records of completed training and evaluation. It does not constitute a fresh repetition of all 50 training epochs on another machine. See [VERIFICATION.md](VERIFICATION.md) for detailed checks.
